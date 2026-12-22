@@ -10,6 +10,8 @@
 
 我们试把第三个大字也划进“诸事”，对读小字 `262-244-254`。第 30 行可能另加格尾，对读 `262-244-254-341`。**“诸事”是已有译义，这次提出的是词界和两种文字的对应。** 《耶律奴》右下角一度倾向读 341。限定为同样长的字块再查，29 例没有一例支持这个结尾，末字存疑。
 
+如果 269 和 341 是异体，能否先拟读 *-er*？[两卷书里互相冲突的注释和跨碑检验](docs/er.md)给出一个有条件的读法。
+
 [原文与跨碑对照](docs/affairs.md) · [逐行重测](docs/spacing.md) · [图像怎样帮忙，又怎样误导](docs/filter.md)
 
 ## 祸福和四时，后面是不是同一句“无常”？
@@ -94,11 +96,13 @@
 
 ## 先查一条记录
 
+v0.3.2 增加[《耶律奴》的异体字与 -er 试读](docs/er.md)，复核 3,187 处末字，列出原书编号冲突和稳定误报。
+
 v0.3.1 增加[凖志“诸事”的候选词界](docs/affairs.md)、[拓片字距重测](docs/spacing.md)与[字形筛选的反例](docs/filter.md)。
 
 v0.3.0 增加[祸福与四时](docs/fortune.md)、[爵号异读](docs/jing.md)、[单字图像和词义实验](docs/shape.md)，还收录了[未能通过检验的一条预测](docs/virtue.md)。
 
-[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.3.1/khitan-inscriptions-v0.3.1.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
+[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.3.2/khitan-inscriptions-v0.3.2.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
 
 以下命令需 Python 3.10 或更高版本，在仓库根目录运行，仅使用标准库，无需联网，也不用配置模型密钥。CLI 默认输出 JSON，`--pretty` 须置于子命令之前。
 
@@ -138,7 +142,7 @@ python -m unittest discover -s tests
 
 第一条检索命中《道宗哀册》`Dao 30.31` 和《仁懿皇后哀册》`Ren 24.1`。去掉 `--across` 只剩仁懿。道宗这三块在原拓上写在同一列，排印本恰好在其中换行。第二条检索应命中三处。
 
-`v0.3.1` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
+`v0.3.2` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
 
 若系统信任库与 Python 配置不同，可改用 `python -m khitan fetch small --curl`。两种方式都会校验 TLS、字节数与 SHA-256。遇到站点变更、登录限制或版本不符时，请保留报错信息，改放匹配的合法副本，或将其登记为新版。
 
@@ -161,6 +165,6 @@ python3 -m khitan --db local/demo.sqlite screen --scope example
 
 ## 署名与引用
 
-**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.3.1　｜　[MITNC-1.0](LICENSE)
+**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.3.2　｜　[MITNC-1.0](LICENSE)
 
 引用建议见 [CITATION.cff](CITATION.cff)。请同时标出所用提交或标签、层名、碑名、版本、行和块序，并引用原作者与原刊。原创部分依 [MIT + NO CLAUDE License](LICENSE) 提供，第三方材料与历史原文的权利不因本项目整理而改变。

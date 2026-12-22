@@ -4,7 +4,7 @@
 
 |命令后缀|输入|最容易误读的结果|
 |---|---|---|
-|`study affairs`|extended、凖志印字与拓片，另查《仁先》《弘用》《奴》|[“诸事”](affairs.md)试在 19.23 收尾。第二处的第四字、[字距敏感性](spacing.md)、[形似误报](filter.md)须一起看|
+|`study affairs`|extended、凖志印字与拓片，另查《仁先》《弘用》《奴》|[“诸事”](affairs.md)试在 19.23 收尾。第二处的第四字、[字距敏感性](spacing.md)、[形似误报](filter.md)与[异体说](er.md)须一起看|
 |`study fortune`|extended，另读《副部署》32|[祸、福之后](fortune.md)试作“常〔带尾〕＋无”。第 33 行的图像检验失败|
 |`study season`|extended 与《副部署》两块|[《详稳》34.17–18](season.md)是唯一近例。两处异字和真伪未决|
 |`study ling`|extended，另校《韩敌烈》《弘用》|[圣宗拟作的借词](ling.md)仍未定。“名”前的[末字对照](endings.md)不能推出普遍性数规则|

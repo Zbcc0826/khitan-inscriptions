@@ -190,6 +190,8 @@ WHERE a.original='-' OR a.all215='-';
 |terms、survey、peak、review|扫描词表、20 个查询逐页留存数、前列识别结果、长短形各前 20 处人工复查。`x,y,size` 为 PDF 点，中心和原字尺度。|
 |cuts、frames、slots|手选区域、上下文和核对材料、在原裁框及周围 24 种裁法下的分类排名。`trial` 只是待检编号。|
 |boxes、lines|核图框、原刊横线。页码从 1 起，框为 PDF 左上原点的 x0,y0,x1,y1。|
+|er_pairs、er_tails|[269 与 341](er.md)的逐处替换和字头交集。`elsewhere、works、examples` 排除原位置所在作品组。`held` 排除 Xu 和 KL 两组。|
+|er_hold、er_nu|前表是三篇留出的全部 3,187 处，后表是《奴》同页五处。`top、first5` 为中央框，`top269` 等为 25 次平移各编号的首选次数。`reference` 按底表，六个关注编号以外的写为 `other`。|
 |gaps、calibration、segments、boundaries、repeats|印本紧排宽排与拓片间距，分行次序一致率，全碑候选窗口，指定起点比较，重复三字串的成对结果。净空及中心距单位为像素。|
 |blanks、stability、held|135 组参数每处得分、按目标行外的排空排序、逐行再留出。`test2` 为成对比较分数的两倍，除以两倍 `test_pairs` 得该行得分。|
 |visual、split、neighbors|近形排名、二对七的全部划分、不同最低例数下相互选中的数量。`ink` 为拓片，`print` 为印字。|

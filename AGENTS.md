@@ -9,6 +9,7 @@
 |找原图、录文、书目|`python3 -m khitan build` 后用 `catalog 萧仲恭` 和 `item sm23`|
 |一处校勘靠什么|`python3 -m khitan evidence Gao 15 15`。看 `changes`、`pair_audit` 和 `references`，必要时按 [图像指南](docs/vision.md) 调 `render`|
 |统计原字或连续块|按 [README](README.md) 重建七层，`build --layer extended` 后使用 `search`、`freq` 或 SQL|
+|复核《奴》末字|读[异体、读音与格义](docs/er.md)。逐字保留 269、341、252 等读法。档案记录不得全局替换。先运行 `python3 -m unittest discover -s tests -p test_er.py`。|
 |检验“诸事”两种词形|先读[断词与前人成果](docs/affairs.md)、[拓片字距](docs/spacing.md)、[字形误判](docs/filter.md)。重建后用 `python3 -m khitan study affairs`。新录文检查 `affairs_windows` 和 `hits`。凖、仲恭、弘用、奴及仁先已参与观察，重印不另计。不要把 PDF 私用码移到另一字体。|
 |复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children`、`study 343`、`study burial` 或 `study nu`。这些读取指定的冻结层，忽略自加材料和 `--db`|
 |检验“祸福／四时”后的两个长字组|先看[试读](docs/fortune.md)与[保留的反例](docs/season.md)。复算用 `python3 -m khitan study fortune` 和 `python3 -m khitan study season`。在自己的数据库用 `screen --scope added` 检查 `season_pairs`。旧材料 UMR、Xiang 和它们的重印不能当作独立验证|

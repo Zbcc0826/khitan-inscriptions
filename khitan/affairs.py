@@ -187,6 +187,59 @@ def lengths(rows):
         )
 
 
+def er_patterns(rows):
+    """Ask which exact substitutions also occur elsewhere. No glyph is normalised."""
+    pool = defaultdict(list)
+    for row in rows:
+        word = complete(row)
+        if word != "□":
+            pool[word].append(row)
+    pairs = []
+    targets = [t for rs in pool.values() for t in rs if "269" in t["num"].split("-")]
+    for row in targets:
+        w = row["num"]
+        for c in ("341", "311", "252", "347", "107"):
+            other = "-".join(c if part == "269" else part for part in w.split("-"))
+            all_rows = pool.get(other, [])
+            away = [t for t in all_rows if t["work"] != row["work"]]
+            pairs.append(
+                dict(
+                    at=at(row),
+                    group=row["work"],
+                    original=w,
+                    substitute=c,
+                    candidate=other,
+                    total=len(all_rows),
+                    groups=len({t["work"] for t in all_rows}),
+                    elsewhere=len(away),
+                    works=len({t["work"] for t in away}),
+                    examples=" | ".join(at(t) for t in away),
+                )
+            )
+    final = [r for r in targets if r["num"].endswith("-269")]
+    heads = sorted({r["num"].rsplit("-", 1)[0] for r in final})
+    excluded = {r["work"] for r in final}
+    tails = []
+    for mode, skip in [("all", set()), ("held", excluded)]:
+        for head in heads:
+            for word, subset in sorted(pool.items()):
+                if len(word.split("-")) != 2 or not word.startswith(head + "-"):
+                    continue
+                subset = [t for t in subset if t["work"] not in skip]
+                if subset:
+                    tails.append(
+                        dict(
+                            mode=mode,
+                            head=head,
+                            tail=word.split("-")[-1],
+                            count=len(subset),
+                            works=len({t["work"] for t in subset}),
+                            first=at(subset[0]),
+                        )
+                    )
+    return pairs, tails
+
+
 def tables(rows):
     rows = list(map(normalize, rows))
     all_words = defaultdict(list)
@@ -238,6 +291,7 @@ def tables(rows):
             )
         )
     spans, matches = large()
+    er_pairs, er_tails = er_patterns(rows)
     joined = []
     for key, s, w in PAIRS:
         items = all_words[w]
@@ -259,6 +313,8 @@ def tables(rows):
         preceding=left,
         alternatives=list(alternatives(rows)),
         lengths=list(lengths(rows)),
+        er_pairs=er_pairs,
+        er_tails=er_tails,
         large=spans,
         bridge=joined,
         windows=w,
