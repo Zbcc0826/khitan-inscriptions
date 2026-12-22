@@ -22,7 +22,7 @@ Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的�
 
 ## 首页字形图
 
-[三处对照图](docs/119.svg)和[葬地三例](docs/burial.svg)用 [Noto Serif Khitan Small Script](https://github.com/google/fonts/tree/main/ofl/notoserifkhitansmallscript) 1.000 排写，© 2022 The Noto Project Authors，见 [SIL Open Font License 1.1](licenses/Noto-OFL.txt)。未分发字体文件。使用者可将匹配的 TTF 交给 [figure_119.py](tools/figure_119.py) 或 [figure_burial.py](tools/figure_burial.py) 复算排版。图中仅为标准字形，原拓位置见[札记](docs/119.md)。
+[三处对照图](docs/119.svg)、[葬地三例](docs/burial.svg)和[《耶律奴》对读](docs/nu.svg)用 [Noto Serif Khitan Small Script](https://github.com/google/fonts/tree/main/ofl/notoserifkhitansmallscript) 1.000 排写，© 2022 The Noto Project Authors，见 [SIL Open Font License 1.1](licenses/Noto-OFL.txt)。未分发字体文件。使用者可将匹配的 TTF 交给 [figure_119.py](tools/figure_119.py) 或 [figure_burial.py](tools/figure_burial.py) 复算排版。图中仅为标准字形，原拓位置见[札记](docs/119.md)。
 
 ## 小字图像检索
 

@@ -56,6 +56,7 @@ TABLES["doubles"] = DATA / "studies" / "343" / "full_four.tsv"
 for study, tables in (
     ("burial", ("reference", "locations", "external", "related")),
     ("finder", ("classes", "pages", "anchors")),
+    ("nu", ("windows", "halves", "within", "font_scores", "frames")),
 ):
     TABLES.update({study + "_" + x: DATA / "studies" / study / (x + ".tsv") for x in tables})
 

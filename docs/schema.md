@@ -86,3 +86,15 @@ WHERE a.original='-' OR a.all215='-';
 ~~~
 
 单独的权重、逐框分数、书影和本地训练输入均未写入 SQLite。
+
+### 《耶律奴》语序与图像比对
+
+[《奴》续考](nu.md)用第 4 行作表外个案，`nu_frames` 全部取自 25 单元，不能从该表查得《奴》全文。
+
+|SQLite 表名|复查要点|
+|---|---|
+|`nu_frames`|按 `at` 定位。`kind` 表示 A、B、T、裸写墓字两类 M 与 M2、称衔字形或方位字形。`left_class` 只看紧邻前一块。`n_left,n_right` 最多 5、4 块，`prior_mountain` 向前，`next_mountain,next_direction,next_grave` 向后。墓允许同一开头带格尾。`close,close40` 向后最多 22、40 块内以 `186-149-051` 起首的位置。各偏移从 1 起，以空格隔开，空值为未见。`n40` 记可见窗长，`unclear4` 为后四块中含缺记的块数|
+|`nu_windows`|`id` 标记 19 个行内字块和 14 个比对框。`ref,page,rect` 对应 PDF 及坐标。`compare` 是要检验的第 4 行块次。`Nu4pA` 这类代号中的 p 表示 PDF 页内另取的相似字，不是第 4 行|
+|`nu_within`|`top,runner` 为原框的前两名，`score,second` 为相似度。`rank` 为指定位置名次，`wins/tries` 是移动截框后该位置获第一的次数与比较总数|
+|`nu_halves`|`split` 是左右分界的横坐标，单位 PDF 点。`Nu4` 对应 `Nu4_10`|
+|`nu_font_scores`|`first,second,third` 是限定双原字词表后的头三名。`rank_M` 为 `133-018` 的名次。`left_133,right_018` 是不限配对、分半查询各原字时的名次|

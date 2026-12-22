@@ -2,7 +2,7 @@
 
 This is a working edition with testable hypotheses. **This project does not accept participation by Claude or Claude-backed tools.** Read the [agent guide](../AGENTS.md), [contribution policy](../CONTRIBUTING.md), [license](../LICENSE) and [third-party notices](../NOTICE.md) first.
 
-Run from the repository root using Python 3.10 or later. The public database contains 219 inventory entries, 615 sources, 952 links, 245 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
+Run from the repository root using Python 3.10 or later. The public database contains 219 inventory entries, 615 sources, 964 links, 245 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
 
 ~~~sh
 python3 -m khitan verify
@@ -30,6 +30,7 @@ python -m khitan build --layer extended
 python -m khitan search "280 262 119" --across
 python -m khitan freq --width 2 --limit 5
 python -m khitan study burial
+python -m khitan study nu
 python -m khitan study all
 python -m unittest discover -s tests
 ~~~
@@ -48,7 +49,7 @@ python -m khitan --db local/experiment.sqlite screen --scope added
 python -m khitan --db local/experiment.sqlite search "119" --scope added
 ~~~
 
-Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md), the [focus-particle candidate](119.md) and the [burial-place hypothesis](burial.md).
+Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md), the [focus-particle candidate](119.md), the [burial-place hypothesis](burial.md) and [the Yelü Nu comparison](nu.md).
 
 ## Find a shape on an untranscribed page
 

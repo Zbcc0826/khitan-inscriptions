@@ -44,7 +44,7 @@ class Finder(unittest.TestCase):
 
     def test_review(self):
         windows = index(read(HERE / "locations.tsv"), "id")
-        self.assertEqual(len(windows), 48)
+        self.assertEqual(len(windows), 61)
         keys = {(r["id"], r["page"]) for r in read(FIXED / "pages.tsv")}
         anchors = read(FIXED / "anchors.tsv")
         self.assertEqual(len(anchors), 19)

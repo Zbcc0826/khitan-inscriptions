@@ -20,6 +20,8 @@ class FullData(unittest.TestCase):
         self.assertEqual(summary["343"]["layers"]["full"]["complete"], 9)
         self.assertEqual(summary["children"]["proposals"][0]["types"], "131-108-254")
         self.assertEqual(summary["pair"]["changes"], 154)
+        self.assertEqual(summary["nu"]["B"]["close22"], 4)
+        self.assertEqual(summary["nu"]["A_without_N"]["close22"], 0)
         b = summary["burial"]
         self.assertEqual(b["literal"]["NV"]["total"], 5)
         self.assertEqual(b["literal"]["N_only"]["total"], 6)

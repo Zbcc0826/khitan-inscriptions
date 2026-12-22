@@ -6,6 +6,8 @@ Zbcc0826 与 Codex（契丹文字破译项目） · 2026 年 12 月 22 日 · �
 
 ![铭石、镇国和永宁的三个窗口。前两行有相同的两个字组，末行右列两原字待核。](burial.svg)
 
+**续考**　[《耶律奴》在“墓”后面写了什么](nu.md)。原刊已说祖父宋国王的先茔。新线索在第 4 行的字序，促使我们下调把 B 单独等同于“墓”的解释。
+
 [位置与原刊页码](../data/studies/burial/locations.tsv) · [电子底本中全部候选和对照](../data/studies/burial/reference.tsv) · [表外八篇](../data/studies/burial/external.tsv) · [扫描程序](../khitan/burial.py) · [在本地看原页](#复查方法)
 
 ## 哪一步是本次提出的
@@ -97,7 +99,7 @@ Zbcc0826 与 Codex（契丹文字破译项目） · 2026 年 12 月 22 日 · �
 
 《萧居士》考释（`al274` 第 8、17–18 页）把墓主世系上溯到萧太山。把《萧太山与永清公主》和《萧居士》合并，八篇剩七组，五组近山，四组两项都见。详见[亲属分组和引据](../data/studies/burial/related.tsv)。这是一次保守重算。不同家族仍可共用套语，七组也未必相互独立。
 
-另查《韩敌烈》《慈特》见前置 `122-254` 类的 N，《梁国王》也另有 N 后接长块。参[位置表](../data/studies/burial/locations.tsv)中 `HanN1` 至 `Tugu` 及 `Nu` 等条。不能默认每个“诸翁”都带出葬事。表内 `Xiang 17.34`、`KL 8.27`、`KL 26.25` 也是前有 `122-254`、后无 V。
+《耶律奴》在第 4 行葬地段另见疑似“墓”接 B，前面没有完整 N。它不在八篇的分母中。另查《韩敌烈》《慈特》见前置 `122-254` 类的 N，《梁国王》也另有 N 后接长块。参[位置表](../data/studies/burial/locations.tsv)中 `HanN1` 至 `Tugu` 等条。不能默认每个“诸翁”都带出葬事。表内 `Xiang 17.34`、`KL 8.27`、`KL 26.25` 也是前有 `122-254`、后无 V。
 
 **不能把看到 006 当成看到了山。** 《图古辞》摹本 `TuguA`、`TuguA2` 和《乣邻墓志》校抄本 `RenxianA` 出现似 A 紧接 `006-335` 的写法。与同页 `TuguM` 的 `006-140` 对看，右半不同。前面缺 N，后一块又紧挨在 +1。这些位置三个条件都不合，不能加进近山计数。两个摹本只代表同一处。
 
@@ -133,9 +135,10 @@ python -m khitan screen --scope reference
 python -m khitan fetch burial --curl
 python -m khitan check-files burial
 python tools/burial_evidence.py GuInk ZhenN ZhenBP ZhenTrans YongInk YongDetail YongStone
-# 全部坐标还用到 small、evidence 和 finder 中的文件
+# 全部坐标还用到 small、evidence、finder 和 nu 中的文件
 python -m khitan fetch evidence --curl
 python -m khitan fetch finder --curl
+python -m khitan fetch nu --curl
 python tools/burial_evidence.py
 ~~~
 

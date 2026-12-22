@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from . import burial, doubles, focus, mask
+from . import burial, doubles, focus, mask, nu
 from .core import APP, CORPUS, LOCAL, position, read, require, write
 from .database import load_layer
 from .query import concordance, corpus
@@ -119,6 +119,7 @@ def run(name):
         "children": child_study,
         "343": double_study,
         "119": focus_study,
+        "nu": lambda out: nu.run(load_layer("extended"), out),
         "burial": lambda out: burial.run(load_layer("extended"), out),
     }
     selected = list(methods) if name == "all" else [name]
@@ -150,6 +151,10 @@ def screen(con, scope="added", doc=None):
         "082.1-172-236",
         "081-172-236",
         "?-108-254 311-151-290",
+        "133-018 139-098-151",
+        "133-018 189-098-151",
+        "133-018-205-339 364 131-236",
+        "139-098-151 001 131-236",
         "342-341",
         "343-341",
     ):

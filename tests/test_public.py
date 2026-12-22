@@ -30,7 +30,7 @@ class PublicData(unittest.TestCase):
     def test_metadata(self):
         meta = verify()
         self.assertEqual(
-            (meta["items"], meta["sources"], meta["links"], meta["images"]), (219, 615, 952, 245)
+            (meta["items"], meta["sources"], meta["links"], meta["images"]), (219, 615, 964, 245)
         )
         self.assertEqual(self.counts["cells"], 1433 + 11 + 5)
 
@@ -104,7 +104,8 @@ class PublicData(unittest.TestCase):
         groups = selected("small") + selected("large") + selected("evidence")
         groups += selected("burial")
         groups += selected("finder")
-        self.assertEqual(len(groups), 40)
+        groups += selected("nu")
+        self.assertEqual(len(groups), 42)
         for entry in groups:
             permitted(entry["url"])
         for url in (

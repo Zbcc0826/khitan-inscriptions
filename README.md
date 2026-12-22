@@ -20,6 +20,8 @@
 
 《故耶律氏铭石》写到宰相，《镇国上将军墓志》写到“诸翁”，随后两块字相同，后面都接“掩闭”。在《耶律永宁郎君墓志铭》里，邻近“父太师之”的一块有疑字。三处能否合读为“某人安葬的地方”？[对照字形、读法和反例](docs/burial.md) · [八篇表外核验](data/studies/burial/external.tsv)
 
+[续考《耶律奴》](docs/nu.md)中，疑似“墓”的一块恰好在这段短语的第一块之前。“墓所在的某山”能否比“长者会集”解释更多字序？可把[同碑逐块比对](data/studies/nu/within.tsv)与[标准字体排名](data/studies/nu/font_scores.tsv)放在一起查。
+
 ## 从哪里开始
 
 |想做的事|可以先看|
@@ -38,7 +40,7 @@
 | 内容 | 规模 | 入口 |
 | --- | ---: | --- |
 | 实物、分目与对照条目 | 219 | [逐件目录](data/catalog/items.tsv) · [缺项](data/catalog/missing.tsv) · [同物关系](data/catalog/relations.tsv) |
-| 文献及其他来源 / 逐件引据 | 615 / 952 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
+| 文献及其他来源 / 逐件引据 | 615 / 964 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
 | 影像著录 | 245 | [出处、作者、许可、摘要](data/catalog/images.tsv) |
 | 小字可重建底本 | 25 个文本单元、21 个分组 | [文本](data/corpus/documents.tsv) · [七版校验值](data/corpus/snapshots.tsv) |
 | 逐处校勘记录 | 2,325 | [改动表](data/apparatus/changes.tsv) · [《韩高十墓志》九例](data/apparatus/gao9.tsv) · [174 与 175](data/apparatus/pair_audit.tsv) |
