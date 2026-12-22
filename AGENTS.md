@@ -11,6 +11,7 @@
 |统计原字或连续块|按 [README](README.md) 重建七层，`build --layer extended` 后使用 `search`、`freq` 或 SQL|
 |复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children`、`study 343`、`study burial` 或 `study nu`。这些读取指定的冻结层，忽略自加材料和 `--db`|
 |新碑、新版本、反例|阅读 [docs/add.md](docs/add.md)，先 `add 文件 --check`。使用独立 `--db local/new.sqlite` 编译和测试，保留原始版本|
+|在原刊查任意小字组合|看[按编号查词](docs/tiles.md)，先用 `python3 tools/tiles_check.py` 复核基准。执行 `python tools/tiles_scan.py --pdf local/my.pdf --words 162-362-118-262 339-235 --run new1`。连写、分写分开查，空查也可能出图|
 |在自己的 PDF 上找小字|按[小字检索说明](docs/finder.md)装可选依赖，执行 `python tools/kss_finder.py --pdf local/my.pdf --labels 1,2,3 --run first`。核对实际字形和残缺，不用高分代替人工读图|
 |大字爵号的“晋／荆”异读|读[异读札记](docs/jing.md)，运行 `python3 tools/jing_check.py`，查看并保留重切失败表|
 |核实“知州”与在场断句|读[事前预测](docs/gather-prediction.md)和[七处对读](docs/gather.md)。运行 `python3 -m khitan study gather`，新电子录文查 `screen` 的 `gather_windows`。两套模型的类别有别，扫描时保留误报。|

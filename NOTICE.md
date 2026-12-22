@@ -26,7 +26,7 @@ Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的�
 
 ## 小字图像检索
 
-[通用检索](docs/finder.md)与[丧礼句检索](docs/gather.md)训练时在本地使用 [Andrew West 的小字字体](https://www.babelstone.co.uk/Fonts/KhitanSmall.html)、上列 Noto 字体、mkpoli 整理的编号映射和四种研究本的字形或背景。见[版次及下载入口](data/studies/finder/training.tsv)和[原刊记录](data/corpus/sources.lock.tsv)。丧礼句另列[复核原件](data/studies/gather/inputs.tsv)与[检索增量](data/studies/gather/extra.tsv)。本库发布自训网络的数值参数、算法、分类目标及原件定位。未附字体、裁图片、原页或训练样本库。请按各原站说明取得与使用第三方资料。
+[通用检索](docs/finder.md)与[丧礼句检索](docs/gather.md)训练时在本地使用 [Andrew West 的小字字体](https://www.babelstone.co.uk/Fonts/KhitanSmall.html)、上列 Noto 字体、mkpoli 整理的编号映射和四种研究本的字形或背景。见[版次及下载入口](data/studies/finder/training.tsv)和[原刊记录](data/corpus/sources.lock.tsv)。[按原字检索](docs/tiles.md)用同表的字体与映射，研究本只用 `al116` 和 `RTref2` 训练。丧礼句另列[复核原件](data/studies/gather/inputs.tsv)与[检索增量](data/studies/gather/extra.tsv)。本库发布自训网络的数值参数、算法、分类目标及原件定位。未附字体、裁图片、原页或训练样本库。请按各原站说明取得与使用第三方资料。
 
 ## 研究分工
 

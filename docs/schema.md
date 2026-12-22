@@ -124,3 +124,16 @@ WHERE a.original='-' OR a.all215='-';
 |`anchors`、`scores`|`view` 接 `locations.id`。区域中心 `x,y` 和半径 `r` 均为 PDF 点。每个指定标签取圆内保留下来的最高分。未检出为空。|
 |`discovery_DW`、`recheck_DW`、`recheck_QW`、`review`|`direction` 为垂直或水平，`s1,s2` 是检测分数。`review.series` 加从 1 起算的数据行号指回首三表，`view` 为短横线时是应剔除的误报。|
 |`pieces`、`rankings`、`whole`|字块框的 `code` 是待检验的对应，不是标注真值。`check`、`query` 分别为拆开与整块比时要查的字组。`wins` 是不同切法中排第一的次数。`seen` 是整块候选库中该词的例数，没有时名次留空。`H_better` 是 `340-127` 优于 `*-327-073` 的配对数，`H_vs_X` 只与 `340-327-073` 比。`ext_rank` 为所有该字尾写法中最佳名次。|
+
+## 原字模型和整页检索
+
+见[操作与判分](tiles.md)。`data/studies/tiles/` 下除两份权重外均编入数据库。键 `doc,line,slot` 按 `extended` 的 `doc,edition,slot`，行号指对应底表的排印行。查询内用连字符连接原字编号。
+
+|表|记录内容|
+|---|---|
+|`tiles_hold`|`length,guess` 为已知、估计的个数。`word_seen` 表示训练三篇曾有同一块。`seen` 每位一原字，0 为训练三篇正文未见。`ranks` 是在给定个数下依次取得的名次，`auto_ok` 为自估长度整块正确标记|
+|`tiles_hold_scores`|`doc,slice` 汇总。`known_ok` 为给定个数整块正确数。`unseen_sign` 行的块数指含稀见原字的块，`signs,top,top5` 只计这些未见过的原字位置|
+|`tiles_samples`|`ref,page` 为复核的十页，关联 `sources.id` 与从 1 起的 PDF 页码|
+|`tiles_anchors`|每一行对应一个查询。`x,y,radius` 单位为 PDF 点。`position` 为例号，可跨版重复。`rank` 是页内同词名次或缺失标记 `-`|
+|`tiles_search`|留出三篇中目标字块在本页的 `rank,score`。`controls` 是其他等长词的查询个数，`ctrl1,ctrl7` 记录这些词误碰同一目标框的次数|
+|`tiles_cuts`|`length` 为 0 全部、1 独字、2 二字、3 三字及以上。`minimum` 为分数下限或 `all`，`limit` 为每页同词名次上限。`targets,windows,matched` 为参考位置数、返回框数和命中数。`no_label` 为该页三篇范围内无对应完整块时的返回框数|

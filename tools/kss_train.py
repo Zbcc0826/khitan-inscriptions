@@ -114,10 +114,10 @@ def fp(X):
     return torch.as_tensor(np.stack(X)).float().unsqueeze(1) / 128.0 - 0.35
 
 
-def mkfonts():
+def mkfonts(*, with_backgrounds=True):
     for row in read(FINDER / "training.tsv"):
         require(sha(F / row["name"]) == row["sha256"], row["name"])
-    for ref in ("al116", "al450", "al456", "RTref2"):
+    for ref in ("al116", "al450", "al456", "RTref2") if with_backgrounds else ("al116", "RTref2"):
         checked(locks[ref], F)
     a = reference_rt()
     return [

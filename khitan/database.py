@@ -82,6 +82,7 @@ for study, tables in (
         ),
     ),
     ("finder", ("classes", "pages", "anchors")),
+    ("tiles", ("hold", "hold_scores", "anchors", "samples", "search", "cuts")),
     ("jing", ("witnesses", "recut", "signctrl", "signtest")),
     (
         "shape",

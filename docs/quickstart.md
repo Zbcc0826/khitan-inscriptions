@@ -64,3 +64,7 @@ Review `local/finder/trial/ranking.tsv` and the PNG contact sheets. The PDF coor
 ## Who was at the funeral?
 
 [Seven aligned passages](gather.md) test whether `162-067 189-122` can describe people being present together. One predicted gap was wrong and one remains unresolved. Run `python3 -m khitan study gather` after rebuilding `extended`. For additional PDFs use `python3 tools/gather_cv.py --pdf local/my.pdf` with the finder dependencies. Start from `local/gather/input/recheck/DW.tsv` and check the images yourself. [False detections in our runs](../data/studies/gather/review.tsv) include Chinese commentary and signs in adjacent columns. Treat both presence and place-name readings as open questions.
+
+## Search by small-script signs
+
+Use [the 470-sign search tool](tiles.md) with your own PDF. Install `requirements-finder.txt` in a Python 3.12 virtual environment, then run `python tools/tiles_scan.py --pdf local/my.pdf --words 162-362-118-262 339-235 --run han1`. Use CWJ codes from [the mapping](../data/corpus/codepoints.tsv). Check page coordinates and thumbnails in `local/tiles/user/han1/`. No remote inference or model download. The scores are uncalibrated. `python3 tools/tiles_check.py` recounts the held-out experiment without a neural runtime.
