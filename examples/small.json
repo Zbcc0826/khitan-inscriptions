@@ -1,0 +1,16 @@
+{
+  "id": "DemoSmall",
+  "script": "small",
+  "title": "小字导入测试，人工拼接",
+  "edition": "synthetic-v1",
+  "source": "本库演示，非文物记录",
+  "locator": "样例 1",
+  "rights": "project example, MITNC-1.0",
+  "contributor": "Zbcc0826 and Codex",
+  "group": "example",
+  "scope": "example",
+  "lines": [
+    {"line": 1, "blocks": ["280", "262", "119", "□", "□-108-254", "311-151-290"]},
+    {"line": 2, "blocks": ["𘬣", "𘱆", "𘲌", "067-366-112-341", "※"]}
+  ]
+}

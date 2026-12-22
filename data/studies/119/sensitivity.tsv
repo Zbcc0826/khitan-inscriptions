@@ -1,0 +1,10 @@
+version	contexts	single	one_el_NX	distinct_after_280	sites
+all	92	6	262 119	7	Dao 30.31 | Ren 24.1 | Zhong 34.6
+unmarked_one	92	6	262 119	7	Dao 30.31 | Ren 24.1 | Zhong 34.6
+line_only	87	6	262 119	4	Ren 24.1 | Zhong 34.6
+no_end_insertions	91	6	262 119	6	Ren 24.1 | Zhong 34.6
+drop_Dao	90	5	262 119	5	Ren 24.1 | Zhong 34.6
+drop_Ren	87	5	262 119	7	Dao 30.31 | Zhong 34.6
+drop_Zhong	80	5		6	Dao 30.31 | Ren 24.1
+drop_BOTH_eulogies	85	4		4	Zhong 34.6
+no_restorations	61	5		4	Ren 24.1

@@ -1,0 +1,50 @@
+# Khitan inscriptions · reproducible research kit
+
+This is a working edition with testable hypotheses. **This project does not accept participation by Claude or Claude-backed tools.** Read the [agent guide](../AGENTS.md), [contribution policy](../CONTRIBUTING.md), [license](../LICENSE) and [third-party notices](../NOTICE.md) first.
+
+Run from the repository root using Python 3.10 or later. The public database contains 219 inventory entries, 615 sources, 952 links, 245 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
+
+~~~sh
+python3 -m khitan verify
+python3 -m khitan build
+python3 -m khitan --pretty item sm23
+python3 -m khitan evidence Gao 15 15
+python3 -m khitan search A976 --script large
+python3 tools/zhun_check.py
+python3 -m unittest discover -s tests
+~~~
+
+Outputs are local. Files under `local/` never belong in a public commit. A plain `build` replaces the selected project database with the public tables. Use `--db local/other.sqlite` before the subcommand to preserve another build. SQLite tables include `items`, `sources`, `images`, `links`, `changes`, `units`, `cells` and the views `corpus` and `bibliography`.
+
+## Rebuild continuous small-script texts
+
+Check the rights to each source. Use lawfully obtained copies matching [this manifest](../data/corpus/sources.lock.tsv), or explicitly request the three public downloads. No credentials, OCR service or AI key are needed. On macOS or Linux with Python 3.12, run
+
+~~~sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-small.txt
+python -m khitan fetch small --curl
+python -m khitan rebuild
+python -m khitan build --layer extended
+python -m khitan search "280 262 119" --across
+python -m khitan freq --width 2 --limit 5
+python -m khitan study all
+python -m unittest discover -s tests
+~~~
+
+The search returns Dao 30.31 and Ren 24.1. Without `--across` it returns only Ren. `extended` contains 21,234 slots, 19,977 complete blocks, 25 textual units and 21 holdout groups. A hyphen separates signs within a block. A space separates blocks. `?` matches one sign or placeholder. `□` denotes a missing sign. `※` denotes an unmapped sign. Numeric strings preserve leading zeroes. The matcher never skips a gap. Hypotheses are separated from edited readings.
+
+## Add an independent witness
+
+Copy [small.json](../examples/small.json) or [large.json](../examples/large.json) into `local/` and replace the synthetic example. Use a new `id` and the same `group` for a re-edition of the same object. Set `scope` to `excerpt` or `full` for actual text. Preserve an edition, locator, attribution and rights. A new object may omit `item`. One array element is one written block or one large-script position.
+
+~~~sh
+python -m khitan add local/my-edition.json --check
+python -m khitan add local/my-edition.json
+python -m khitan --db local/experiment.sqlite build --with-local --layer extended
+python -m khitan --db local/experiment.sqlite screen --scope added
+python -m khitan --db local/experiment.sqlite search "119" --scope added
+~~~
+
+Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md) and the [focus-particle candidate](119.md).

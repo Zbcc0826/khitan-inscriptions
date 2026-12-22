@@ -1,0 +1,52 @@
+"""Run locally after rebuild. Never request data from a test."""
+
+import unittest
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from khitan.core import LOCAL
+from khitan.database import build, connect, load_layer
+from khitan.query import concordance, corpus
+from khitan.studies import run
+
+
+@unittest.skipUnless((LOCAL / "layers/extended.tsv").is_file(), "optional local snapshots")
+class FullData(unittest.TestCase):
+    def test_four_studies(self):
+        summary = run("all")
+        self.assertEqual(summary["119"]["shared"][0]["one"], "Zhong 34.6")
+        self.assertEqual(summary["119"]["conditional_if_all"], "1/120")
+        self.assertEqual(summary["343"]["layers"]["full"]["complete"], 9)
+        self.assertEqual(summary["children"]["proposals"][0]["types"], "131-108-254")
+        self.assertEqual(summary["pair"]["changes"], 154)
+
+    def test_known_counts_and_line_control(self):
+        with TemporaryDirectory() as folder:
+            db = Path(folder) / "corpus.sqlite"
+            stats = build(db, "extended")
+            self.assertEqual(stats["cells"], 21234 + 1433)
+            with closing(connect(db)) as con:
+                rows = corpus(con, "small")
+                self.assertEqual(len(concordance(rows, "small", "280 262 119")), 1)
+                self.assertEqual(len(concordance(rows, "small", "280 262 119", True)), 2)
+                self.assertEqual(len(concordance(rows, "small", "026 262 119", True)), 1)
+                hit = concordance(rows, "small", "119")
+                self.assertEqual(len(hit), 6)
+                self.assertEqual(next(i for i in hit if i["doc"] == "Xuan")["edition_line"], 27)
+                self.assertEqual(len(concordance(rows, "small", "□-108-254 311-151-290")), 1)
+                self.assertEqual(len(concordance(rows, "small", "?-108-254 311-151-290")), 3)
+
+    def test_ambiguous_and_excluded(self):
+        rows = load_layer("extended")
+        by = {(r["doc"], r["line"], r["slot"]): r for r in rows}
+        self.assertEqual(by["Ye", "9", "29"]["num"], "□-108-254")
+        self.assertEqual(by["Xu", "62", "12"]["ok"], "0")
+        self.assertEqual(by["Dao", "30", "32"]["num"], "262")
+        self.assertFalse(any(r["doc"] == "HU" for r in rows))
+        self.assertNotIn(("Xuan", "2", "1"), by)
+        self.assertEqual(len({r["work"] for r in rows}), 21)
+
+
+if __name__ == "__main__":
+    unittest.main()

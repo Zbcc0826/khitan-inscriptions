@@ -1,0 +1,23 @@
+[project]
+name = "khitan-inscriptions"
+description = "Local apparatus and reproduction tools for Khitan inscriptions"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Zbcc0826"},
+    {name = "Codex（契丹文字破译项目）"},
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py310"
+line-length = 104
+exclude = ["local", "build", ".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E731", "E741", "E402"]

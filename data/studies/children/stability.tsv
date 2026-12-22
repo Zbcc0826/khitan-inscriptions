@@ -1,0 +1,7 @@
+test	docs	groups	blocks	total	none	many	correct	wrong	proposals	keys	target	evidence	tested
+main	25	21	21079	3908	3373	29	449	57	0	3450	131-108-254	Zhong43.36	A B Cha Dao DiX Gao Gu Hu JU KC KL Lang Ling Mir Nan PC PU Ren Shi Xiang Xing Xu Xuan Ye Zhong
+dispute	20	16	14136	2372	2126	14	199	33	0	2134	131-108-254	Zhong43.36	A B Dao Gao Gu KC KL Lang Ling Mir Nan PC PU Ren Shi Xing Xu Xuan Ye Zhong
+book	16	14	12371	1963	1789	2	151	21	0	1794	131-108-254	Zhong43.36	A B Dao Gao Gu Lang Ling Mir Nan Ren Shi Xing Xu Xuan Ye Zhong
+five	5	4	5585	803	785	2	13	3	0	759	131-108-254	Zhong43.36	Dao Xing Xuan Ye Zhong
+two	2	2	3008	428	415	0	11	2	0	401	131-108-254	Zhong43.36	Ye Zhong
+no_Zhong	24	20	18643	3605	3112	25	420	48	0	3184			A B Cha Dao DiX Gao Gu Hu JU KC KL Lang Ling Mir Nan PC PU Ren Shi Xiang Xing Xu Xuan Ye

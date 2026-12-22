@@ -1,0 +1,15 @@
+layer	query	word	next	size	known	result	answers	sources
+base	JU14.44	□-097	188-169	2	0	proposal	067-097	Hu24.10
+base	JU39.46	□-041	146	2	0	proposal	178-041	Shi12.15 Xing11.20 Xu47.31
+base	JU44.47	□-341	131-236	2	0	proposal	319-341	Xuan12.4
+base	Ye9.29	□-108-254	311-151-290	3	0	proposal	131-108-254	Zhong43.36
+top1	JU14.44	□-097	188-169	2	0	proposal	067-097	Hu24.10
+top1	JU25.51	□-341	241	2	0	proposal	162-341	Zhong6.15
+top1	JU39.46	□-041	146	2	0	proposal	178-041	Shi12.15 Xing11.20 Xu47.31 Zhong15.31 Zhong31.47
+top1	JU44.47	□-341	131-236	2	0	proposal	319-341	Xuan12.4
+top1	Ye9.29	□-108-254	311-151-290	3	0	proposal	131-108-254	Zhong43.36
+full	JU14.44	□-097	188-169	2	0	proposal	067-097	Hu24.10
+full	JU25.51	□-341	241	2	0	proposal	162-341	Zhong6.15
+full	JU39.46	□-041	146	2	0	proposal	178-041	Shi12.15 Xing11.20 Xu47.31 Zhong15.31 Zhong31.47
+full	JU44.47	□-341	131-236	2	0	proposal	319-341	Xuan12.4
+full	Ye9.29	□-108-254	311-151-290	3	0	proposal	131-108-254	Zhong43.36

@@ -1,0 +1,156 @@
+"""Re-run exploratory research on named snapshots or test frozen motifs on a new edition."""
+
+from collections import Counter
+
+from . import doubles, focus, mask
+from .core import APP, CORPUS, LOCAL, position, read, require, write
+from .database import load_layer
+from .query import concordance, corpus
+
+
+def pair_study():
+    rows = read(APP / "pair_audit.tsv")
+    changes = [r for r in rows if r["v5"] != r["applied"]]
+    fixed = [r for r in changes if r["doc"] == "Gao"]
+    require(len(fixed) == 9 and len(changes) == 154, "pair audit counts differ")
+    answer = {}
+    for layer in ("raw", "gao", "pair"):
+        seq = load_layer(layer)
+        table = {position(r): r["token"] for r in seq}
+        for z in changes:
+            edited = layer == "pair" or (layer == "gao" and z["doc"] == "Gao")
+            expected = z["applied"] if edited else z["v5"]
+            require(table[position(z)] == expected, f"wrong reading in {layer}: {z['loc']}")
+        cnt = Counter(c for r in seq if r["ok"] == "1" for c in r["num"].split("-"))
+        answer[layer] = {k: cnt[k] for k in ("174", "175")}
+    require(answer["pair"] == {"174": 244, "175": 56}, "unexpected 174/175 count")
+    return dict(
+        changes=len(changes),
+        gao=len(fixed),
+        sites=Counter(r["doc"] for r in changes),
+        readable_only=answer,
+    )
+
+
+def child_study(out):
+    rows = load_layer("gao")
+    tokens = {position(r): r["token"] for r in rows}
+    groups = {r["doc"]: r["work"] for r in rows}
+    attempts = list(mask.trials(tokens, groups))
+    hidden = [r for r in attempts if r["known"] and r["length"] == 3]
+    unknown = [r for r in attempts if not r["known"] and r["length"] >= 3]
+    counts = mask.summary(hidden)
+    require(
+        [counts[k] for k in ("total", "correct", "wrong", "many", "none")] == [3908, 449, 57, 29, 3373],
+        "masking regression",
+    )
+    choices = [r for r in unknown if r["status"] == "propose"]
+    require([t["loc"] for t in choices] == ["Ye9.29"], "proposal regression")
+    write(out / "trials.tsv", hidden)
+    write(out / "gaps.tsv", unknown)
+    return dict(counts=counts, proposals=choices, children=mask.compare(tokens))
+
+
+def double_study(out):
+    results, tests = {}, []
+    for layer in ("base", "top1", "full"):
+        mapped = [
+            dict(
+                r,
+                numbers=r["num"],
+                holdout=r["work"],
+                edition_line=r["edition"],
+                action="" if r["status"] in ("底表", "gao9", "swap", "swap+order") else r["status"],
+                source=r["origin"],
+            )
+            for r in load_layer(layer)
+        ]
+        lines = doubles.rowset(mapped)
+        e, f, m, g = doubles.stats(lines)
+        write(out / (layer + "_four.tsv"), m)
+        results[layer] = dict(
+            double=len(e),
+            pairs=len(f),
+            offset_four=len(m),
+            complete=sum(r["complete"] for r in m),
+            ditto=len(g),
+        )
+        cases = [(layer, {}), (layer + ".excludeYZ", dict(omit=("Ye", "Zhong")))]
+        if layer == "full":
+            cases += [
+                ("runs", dict(split=True)),
+                ("parity", dict(phase=2)),
+                ("same_mod4", dict(phase=4)),
+                ("visible", dict(storage="实")),
+                ("ditto", dict(storage="〃")),
+                ("no_DX", dict(omit=("Dao", "Xuan"))),
+                ("trim", dict(omit=("Dao", "Xuan", "Ye", "Zhong"))),
+                ("no_JU", dict(omit=("JU",))),
+                ("no_YE", dict(omit=("Ye",))),
+                ("no_ZH", dict(omit=("Zhong",))),
+                ("no_WU", dict(omit=("JU", "KC", "PC", "KL", "PU"))),
+                ("no_DXWUYZ", dict(omit=("JU", "KC", "PC", "KL", "PU", "Dao", "Xuan", "Ye", "Zhong"))),
+            ]
+        for name, options in cases:
+            tests.extend(dict(model=name, **t) for t in doubles.calc(lines, **options))
+    write(out / "permutations.tsv", tests)
+    p4 = {r["model"]: r["adj"] for r in tests if r["d"] == 4}
+    require(
+        results["full"]["offset_four"] == 11 and 0.058 < p4["same_mod4"] < 0.06,
+        "double-block regression",
+    )
+    return {"layers": results, "adjusted_p_for_d4": p4}
+
+
+def focus_study(out):
+    rows = load_layer("extended")
+    result = focus.run(rows, out)
+    require(
+        result["comparators"] == 308 and result["comparators_with_patterns"] == 1,
+        "matched frequency results differ",
+    )
+    return {k: v for k, v in result.items() if k not in ("context119", "head262", "doc_controls")}
+
+
+def run(name):
+    require(__debug__, "Do not use -O for research checks")
+    methods = {
+        "pair": lambda out: pair_study(),
+        "children": child_study,
+        "343": double_study,
+        "119": focus_study,
+    }
+    selected = list(methods) if name == "all" else [name]
+    return {k: methods[k](LOCAL / "studies" / k) for k in selected}
+
+
+def screen(con, scope="added", doc=None):
+    """Frozen hypotheses. No candidate in an added text is treated as a reference."""
+    rows = corpus(con, "small", scope, doc)
+    work = {d["holdout"] for d in read(CORPUS / "documents.tsv")}
+    groups = sorted({r["holdout"] for r in rows})
+    hits = {}
+    for key in (
+        "280 262 119",
+        "026 262 119",
+        "027 262 119",
+        "280-140 119",
+        "119",
+        "280 262",
+        "026 262",
+        "027 262",
+        "262 067-222",
+        "?-108-254 311-151-290",
+        "342-341",
+        "343-341",
+    ):
+        hits[key] = concordance(rows, "small", key, across=True)
+    return dict(
+        scope=scope,
+        n=len(rows),
+        groups=groups,
+        known_groups=sorted(set(groups) & work),
+        eligible_new_groups=sorted(set(groups) - work) if scope != "example" else [],
+        hits=hits,
+        warning="由人工核查版本、反例、同物和套用关系。命中不证明释义。",
+    )

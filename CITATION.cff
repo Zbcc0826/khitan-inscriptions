@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the data release, the layer, inscription and textual edition. Cite the original source separately."
+title: "契丹文字破译 · 碑刻、校勘与释读实验"
+type: software
+authors:
+  - name: "Zbcc0826"
+  - name: "Codex（契丹文字破译项目）"
+version: "0.1.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/Zbcc0826/khitan-inscriptions"
+license-url: "https://github.com/Zbcc0826/khitan-inscriptions/blob/main/LICENSE"
+keywords:
+  - Khitan
+  - epigraphy
+  - computational linguistics
+  - textual criticism

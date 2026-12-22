@@ -1,0 +1,2 @@
+# Only needed to recover typeset source text and render page evidence.
+PyMuPDF==1.27.2.3

@@ -1,0 +1,7 @@
+# Optional. Use Python 3.12 for the tested image pipeline.
+-r requirements-small.txt
+numpy==2.3.5
+Pillow==13.0.0
+scipy==1.17.1
+opencv-python-headless==4.13.0.92
+fonttools==4.69.1

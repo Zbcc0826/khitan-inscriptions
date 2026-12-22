@@ -1,0 +1,34 @@
+# Local sources, staging databases, reports and contributor corpora
+/local/
+/build/
+/dist/
+/inbox/
+/private/
+/tmp/
+*.pdf
+*.epub
+*.ttf
+*.woff*
+*.jpg
+*.png
+*.tif*
+*.npz
+*.zip
+*.db
+*.sqlite*
+*.html
+# Local machine and environment
+.DS_Store
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+*.log
+*.egg-info/
+.ideas/
+.idea/
+.vscode/
+*~

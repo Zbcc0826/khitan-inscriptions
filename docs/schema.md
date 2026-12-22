@@ -1,0 +1,64 @@
+# 数据字典与版本
+
+## 目录与证据
+
+原始共享表采用 UTF-8、制表符分隔和 LF。用 `csv.DictReader(stream, delimiter="\t")` 读取。编号、年份、格次和字组须保留前导零，禁止交给电子表格自动转日期。SQLite 从这些表生成，多数导入字段为 TEXT，按数值排序时使用 `CAST`。
+
+|位置|检索键及含义|
+|---|---|
+|[items](../data/catalog/items.tsv)|`id` 为实物、分目或对照条目 ID。`script` 分小字、大字、待分、辨伪、汉文。`parent` 指上层条目。`aliases` 保留异名。`docs` 是对应的小字单元列表，可能为空|
+|[relations](../data/catalog/relations.tsv)|`a, b, relation` 记录分目、疑同物和对照，关系的证据强弱有别|
+|[sources](../data/catalog/sources.tsv)|`id` 用于跨表引用。`pages` 为文件页数。`sha256` 是整理时核过的文件摘要。`duplicate` 指同一文件的在先记录，空白不保证不同材料。`access` 为整理时能查到的形式|
+|[links](../data/catalog/links.tsv)|`key → items.id`，`ref → sources.id`，`role` 是引据用途。`start/end` 为从 1 起的 PDF 页，闭区间。空页码只支持书目级关联。`pdf` 为便于阅读的说明|
+|[images](../data/catalog/images.tsv)|`key → items.id`，`image` 是图像 ID。`source` 为出处页，`download` 为原站当时文件地址。`width/height`、`sha256` 协助识别复本。六件只通过本表定位|
+|[missing](../data/catalog/missing.tsv)|`gaps` 表示本次未取得或未确认的内容。不可据此认定从未发表|
+|[documents](../data/corpus/documents.tsv)|`doc` 为分析单元。`key` 关联目录。`holdout` 为留出分组。`original_id` 关联上游 v5。`slots/full/signs` 取最新的 extended 层|
+|[changes](../data/apparatus/changes.tsv)|主键 `doc + line + slot`。`before/after` 是整块原字号，空的 before 只用于追加。`ref, page, rect` 指证据。`word_table, index_ids` 保留另两表位置。`top1` 仅在 restore 记录中区分子集|
+|[printed_positions](../data/apparatus/printed_positions.tsv)|1985 年排印本 8,514 处正文框。方框可含不可认字，不能直接充当可读数|
+|[pair_audit](../data/apparatus/pair_audit.tsv)|174／175 审核含 154 处改动、39 处当时未校全的位置和 14 处对照。之后的层可能补出旧空位。`figure` 关联证据编号|
+|[大字对齐](../data/apparatus/zhun/zchosen.tsv)|`addr` 指原印位置或拟补间隙。`line,pos` 指含三处拟补的对齐次序。`old` 是字表 A 的近形号。`grade=?` 仍为空位|
+
+`items.image/printed` 含图版或成段录文的证据标记，局部及摹本可能计入。`photo_count` 只统计独立图像著录。`study_checked` 表示整理时核到专题资料。`frozen_slots` 沿用 21,079 位的早期小字层。`date_count`、`other`、`CWJ_photo`、`CWJ_text`、`West`、`WG` 等是旧目录对照或摘要，细查须回原刊。公开版不提供原书全文检索。
+
+## 小字的七个版本
+
+|层|位置|完整块|构造|
+|---|---:|---:|---|
+|raw|21,079|17,847|v5 的 19 个文本单元，另取吴本五个单元和娘子志。已排除重录|
+|gao|21,079|17,847|只改韩高十九处。用于重放最早的缺字实验|
+|pair|21,079|17,847|在 raw 上共改 154 处，包含前九处|
+|base|21,079|17,845|屏蔽 `Xing 8.21`、`Xu 23.4` 两处。位置保留作屏障|
+|top1|21,079|19,429|base 加 1,584 处首选补录和 8 处改校，作为较保守的比较层|
+|full|21,079|19,851|base 加 2,006 处补录和 8 处改校。双叠实验主层|
+|extended|21,234|19,977|full 加 126 处可读行末块、28 个保留空位和 `Xu 62.12` 一个序号断点。119 实验用此层|
+
+2,325 条记录是操作总数。屏蔽和保留空位也在其中。两种待核资料另见[表外位置](../data/apparatus/open_positions.tsv)和[分歧](../data/apparatus/reading_disputes.tsv)。`Xing 8.21` 及 `Xu 62.12` 没有可裁的独立印字框。
+
+[各版 SHA-256](../data/corpus/snapshots.tsv) 按文本单元固定顺序，单元内依行和块序，每格取 `doc TAB line TAB slot TAB token LF` 的 UTF-8 字节。实验的首选层不随用户 additions 改变。`data/corpus/sources.lock.tsv` 核验上游版次，根目录 `SHA256SUMS` 核验公开输入，二者用途不同。
+
+### 坐标与字符
+
+小字的 `line` 是电子行，`slot` 为本行从 1 起的块号，包含缺块。`edition` 在 cells 内表示原版行。宣懿去掉电子第 2 行后，电子 3 起原版行减 1。`box` 采用 PyMuPDF 页序及左上为原点的 `x0,y0,x1,y1` 点值。一些框只圈住目标原字。大字拓片对齐使用[另外一套像素坐标](vision.md)。
+
+`num` 用 `-` 分隔块内原字。`token` 是 Unicode 线性串，不含二维排版控制字符。`□` 和 `※` 使整块 `ok=0`。号表以 Róna-Tas 对应关系为基础，其余用 x 加提案序号。1985 原书的 215 在库内按 x460 查询。已保留字组表及原字索引的原始写法。U+18BE1 对 174，U+18BE2 对 175。不要从旧的私用码按偏移量批量推断。
+
+`work/holdout` 指留出组。Dao 与 Xuan、KC 与 KL、PC 与 PU、A 与 B 各合一组。吴本 HU 与 v5 Hu 指同一志，当前取 Hu。皇家哀册有共用套语，检验 119 时还要额外合并道宗与仁懿作为一种文体来源。大字 `Zhun` 独立统计。
+
+### SQL 例子
+
+执行 `python3 -m khitan build --layer extended` 后可用系统 SQLite 或 Python 的 `sqlite3`。去掉层参数编公众版也能运行第一和第三条。详情见 [database.py](../khitan/database.py)。
+
+~~~sql
+SELECT source_id, role, pages, url FROM bibliography WHERE item='sm23';
+
+SELECT num, count(*) AS n, count(DISTINCT holdout) AS groups_seen
+FROM corpus
+WHERE script='small' AND scope='reference' AND ok=1
+GROUP BY num ORDER BY n DESC LIMIT 20;
+
+SELECT doc, line, slot, before, after, page, rect
+FROM changes WHERE action='gao9'
+ORDER BY CAST(line AS INTEGER), CAST(slot AS INTEGER);
+~~~
+
+`units` 按 doc 存版本、出处、范围和留出组。`cells` 以 doc、line、slot 为主键。`corpus` 合并两者。`documents` 保留冻结版信息，无论本次是否加载完整语料。`metadata.small_layer` 的实际取法为 `SELECT value FROM metadata WHERE name='small_layer'`。大字 `ok=1` 表示较可靠的字形对齐，小字 `ok=1` 只表示完整编码。数据库中 `status` 的意义依页别和来源而异，不能混成统一的释读概率。

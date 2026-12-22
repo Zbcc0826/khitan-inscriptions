@@ -1,0 +1,25 @@
+# 许可、署名与来源边界
+
+## 原创贡献
+
+Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的原创代码、研究说明、数据整理成果和测试材料按 [MITNC-1.0](LICENSE) 提供。自定义 SPDX 表达式为 `LicenseRef-MITNC-1.0`。采用 [the-shop/mitnc 的固定提交](https://github.com/the-shop/mitnc/tree/c60939f0d38bcd3368c16680de33d2cf96adb87a)，仅替换版权署名。上游原件 SHA-256 为 `2090f6c6012b88de074e5c60de0a0fcd54bccae4b6250be747ebe0e90c9dfb71`。
+
+本项目不接受 Claude 参与的贡献，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。这是项目对协作方式的要求。标准许可证第 2(c) 节单独说明独立第三方用户选择工具的情形。公开可见性无法阻止未经同意的抓取。不要将本项目称为无条件 MIT 授权。
+
+以下来源各有其权利和引用要求。仓库的许可只作用于贡献者有权授权的部分。对史料本身、个人版本和第三方字表的权利不作统一声明。
+
+## 引用链
+
+|来源|本库怎样使用|保留项|
+|---|---|---|
+|[Kuba Fracek 的 v5 电子语料](https://github.com/KubaFracek/khitan-small-script-decipherment-lab/tree/ca796d625107bfb524b863544e236cd3df84f915)|只取 19 个单元的行、含缺块序列和重行标记，本地重建。保留 `doc_id` 及电子位置，另列校订。未打包上游 JSON|[作者许可](licenses/KubaFracek-MIT.txt)和[第三方声明](licenses/KubaFracek-NOTICE.md)。上游标明 Wikisource 录文适用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。注意各子来源异同|
+|[mkpoli / khitan-input](https://github.com/mkpoli/khitan-input/tree/5a33c5655bea6d79a56484051ef1bf314960779d)|对读铭文标识、年地和出版记录。本库另整理 470 个码位与编号的对照、异码和版间例外|[作者许可](licenses/mkpoli-MIT.txt)及[原始资料逐项说明](https://github.com/mkpoli/khitan-input/blob/5a33c5655bea6d79a56484051ef1bf314960779d/data/sources.tsv)。Kane、West、大竹、Róna-Tas 等原作另有出处|
+|清格尔泰等《契丹小字研究》1985、吴英喆与 Janhunen 2010、吴英喆 2012、彭鞑茹罕 2025、Róna-Tas 2026|页码、版面坐标、印字与索引差异、校订和少量论证片段。完整底本从使用者自己取得的材料在本地重建|`al116`、`al456`、`al450`、`Yeluniangzi`、`RTref1/2` 见[原刊表](data/catalog/sources.tsv)|
+|[Wu, Jiruhe & Peng 2017](https://doi.org/10.1556/062.2017.70.2.5)、[N4631](https://www.unicode.org/wg2/docs/n4631%201of5.pdf)、[N5319](https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf)|自行测量 PDF 内的字模、图片索引、位置、哈希及视觉匹配结果。原图和嵌入字体不分发|`WuZhun` 以及 [7 份锁定来源](data/corpus/sources.lock.tsv)，原刊释文、字表及图形权利归原作者与权利人|
+|[Andrew West](https://www.babelstone.co.uk/Blog/2012/10/khitan-seals.html)、[井黒忍](https://pub.sgu.ac.jp/~siberia/pdf/2004/2004_04siryou.pdf)、[东洋文库](https://app.toyobunko-lab.jp/assets/takuhon20260107.pdf)、Wikimedia Commons、各原刊及考古机构|本库整理的条目关联、对照、图像指针与缺项|[逐图署名和许可入口](data/catalog/images.tsv)与[逐件引据](data/catalog/links.tsv)。元数据可能更新，使用前回原页核实|
+
+非本库创作的许可声明按原文保留。文献表中的“已核”指整理阶段依据的版本，可能只核过某一页或元数据。下载链接仅供查找，链接存在不代表获准转发。使用者再分发自行恢复的内容前，应分别核查原作和各录文的许可，不可将本仓库许可附加到不相容的第三方材料上。
+
+## 研究分工
+
+Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契丹文字破译项目）整理数据、编写工具、提出和核验候选。Cursor Grok 协助部分计数和盲测，Gemini 参与候选讨论和反例评议。反馈经可定位材料复核后才进入说明。模型间意见相同不增加例证数。

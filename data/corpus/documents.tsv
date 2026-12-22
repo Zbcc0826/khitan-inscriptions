@@ -1,0 +1,26 @@
+doc	key	title	holdout	source_id	original_id	base_edition	lines	slots	full	signs
+Nan	sm26	耶律迪烈王墓志	Nan	dbLab	Epitaph_for_Yelü_Dilie	dbLab	41	1713	1659	4175
+Hu	sm12	萧胡睹堇墓志	Hu	dbLab	Epitaph_for_Xiao_Hudujin	dbLab	39	1570	1532	3760
+Xuan	sm07	宣懿皇后哀册	D+X	dbLab	Epitaph_for_Empress_Xuanyi	dbLab	30	621	621	1683
+Shi	sm11	撒懒室鲁太师墓志	Shi	dbLab	Epitaph_for_Grand_Preceptor_Shilu	dbLab	14	160	144	345
+Lang	sm39	大金皇弟都统经略郎君行记	Lang	dbLab	大金皇弟都統經略郎君行記	dbLab	6	92	92	225
+Mir	so03	开城镜铭	Mir	dbLab	Kaesong_mirror_inscription	dbLab	7	28	28	77
+A	so15	呼和浩特白塔题记甲	AB	dbLab	Khitan_inscription_A_on_the_White_Pagoda	dbLab	4	32	31	63
+B	so16	呼和浩特白塔题记乙	AB	dbLab	Khitan_inscription_B_on_the_White_Pagoda	dbLab	3	37	34	55
+Gao	sm28	韩高十墓志	Gao	dbLab	Epitaph_for_Yelü_Han_Gaoshi	RTref1	26	749	744	1715
+DiX	sm19	萧敌鲁副使墓志	DiX	dbLab	Epitaph_for_Xiao_Dilu	al456	51	1135	974	2516
+Xiang	sm35	耶律详稳墓志	Xiang	dbLab	Epitaph_for_Yelü_Xiangwen	al456	48	1604	1417	3509
+Dao	sm04	道宗皇帝哀册	D+X	dbLab	Epitaph_for_Emperor_Daozong	al116	37	1134	1095	3005
+Ren	sm06	仁懿皇后哀册	Ren	dbLab	Epitaph_for_Empress_Renyi	al116	32	577	557	1407
+Xing	sm05	兴宗皇帝哀册	Xing	dbLab	Epitaph_for_Emperor_Xingzong	al116	36	861	821	2161
+Ling	sm20	萧令公墓志	Ling	dbLab	Epitaph_for_Xiao_Linggong	al116	32	603	549	1289
+Xu	sm17	许王墓志	Xu	dbLab	Epitaph_for_Prince_of_Xu	al116	64	2197	1965	4737
+Zhong	sm23	萧仲恭墓志	Zhong	dbLab	Epitaph_for_Xiao_Zhonggong	al116	50	2454	2355	6013
+Gu	sm10	故耶律氏铭石	Gu	dbLab	Epitaph_for_Gu_Yelu	al116	25	696	673	1725
+Cha	sm44	萧查剌相公墓志节录	Cha	dbLab	Epitaph_for_Xiao_Chala_Excerpt	dbLab	2	84	84	204
+JU	sm31	耶律玦墓志铭	JU	al450		al450	46	2550	2452	6342
+KC	sm43	萧回琏墓志盖	KL	al450		al450	3	14	14	38
+KL	sm43	萧回琏墓志铭	KL	al450		al450	32	838	800	2074
+PC	sm42	耶律蒲速里墓志盖	PU	al450		al450	2	26	26	37
+PU	sm42	耶律蒲速里墓志碑铭	PU	al450		al450	25	887	802	1917
+Ye	sm47	耶律娘子墓志铭	Ye	Yeluniangzi		Yeluniangzi	20	572	508	1261

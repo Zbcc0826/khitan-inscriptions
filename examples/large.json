@@ -1,0 +1,15 @@
+{
+  "id": "DemoLarge",
+  "script": "large",
+  "title": "大字导入测试，人工拼接",
+  "edition": "synthetic-v1",
+  "source": "本库演示，非文物记录",
+  "locator": "样例 2，A 指 N4631，P 指本例自有私用区",
+  "rights": "project example, MITNC-1.0",
+  "contributor": "Zbcc0826 and Codex",
+  "group": "example",
+  "scope": "example",
+  "lines": [
+    {"line": 1, "blocks": ["A976", "□", "A2094", "PE399", "※"]}
+  ]
+}
