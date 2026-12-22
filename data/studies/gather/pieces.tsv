@@ -1,0 +1,37 @@
+id	view	ref	page	rect	split	code	status
+QingF	qing0	al478	13	467,570,486,593		162-339-033	comparison
+QingK	qing0	al478	13	467,594,486,613	476.9	142-341	comparison
+QingD	qing1	al478	13	430,129,446.6,148	438.8	162-067	comparison
+QingW	qing1	al478	13	431,148,447,164.6	439.0	189-122	comparison
+QingR	qing1	al478	13	432,165,447,182		373	comparison
+QingC	qing1	al478	13	429,183,449,201	439.2	057-220	comparison
+QingS	qing1	al478	13	431,202,449,215		233	comparison
+YeF	ye	Yeluniangzi	9	320,342,356,355		162-339-033	transcript
+YeK	ye	Yeluniangzi	9	358,342,382,355	370	142-341	transcript
+YeW	ye	Yeluniangzi	9	385,342,408,355	396.5	189-122	transcript
+YeR	ye	Yeluniangzi	9	411,342,423,355		373	transcript
+YeC	ye	Yeluniangzi	9	426,342,450,355	438	057-220	transcript
+YeS	ye	Yeluniangzi	9	452,342,466,355		233	transcript
+JueK	ju1	al450	199	440,186,473,204	456.5	142-341	transcript
+JueQ	ju1	al450	199	440,211,473,244		026-244-334	transcript
+JueW	ju1	al450	199	440,252,473,269	456.5	189-122	transcript
+JueR	ju1	al450	199	448,277,465,294		373	transcript
+JueC	ju1	al450	199	440,302,473,318	456.5	065-220	transcript
+NanK	nan1	al378	5	797,412,814,430	806.7	142-341	transcript
+NanD	nan1	al378	5	797,432,814.5,449	805.9	162-067	transcript
+NanW	nan1	al378	5	800,456,815,473	806.9	189-122	transcript
+NanR	nan1	al378	5	799,474,815,491		373	transcript
+NanC	nan1	al378	5	798,493,817,523		057-220-341	transcript
+HanD	han1	al354	16	322,229,341,253	330.6	162-067	comparison
+HanW	han1	al354	16	323,257,345,283	333	189-122	comparison
+GuiD	gui1	al356	28	398.4,186,418,215	407.5	162-067	comparison
+GuiW	gui1	al356	28	397,224,418,246	407.2	189-122	comparison
+JiaoH	jiao	al336	13	61,207,97,245	77.5	340-127	rival
+JiaoD	jiao	al336	13	64,251,95.3,291	80	162-067	comparison
+JiaoW	jiao	al336	13	63,299,98,344	81.4	189-122	comparison
+XuH	xu4	al116	573	865,835,943,902	896	340-127	transcript
+JiaoH2	jiao2	al336	12	108,409,143,441	123	340-127	comparison
+HanX	han5	al354	16	462,363,479.6,393		340-327-073	comparison
+MenX	men	al274	19	311.9,250,344.6,292		340-327-073	comparison
+GuH	gu	al116	590	663,970,754,1035	703	340-127	transcript
+DaoX	dao	al116	528	1293,1415,1384,1505		340-327-073	transcript

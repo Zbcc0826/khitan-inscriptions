@@ -61,3 +61,6 @@ python tools/kss_finder.py --pdf local/my.pdf --first 1 --last 1 --labels 1,2,3,
 ~~~
 
 Review `local/finder/trial/ranking.tsv` and the PNG contact sheets. The PDF coordinates start at the top left, in points. Each new run needs a fresh name. The program proposes positions even on unrelated pages. Check the surrounding inscription by eye, retain damaged readings and document misses. See [retraining and rank checks](finder.md) for two runs with different results on the same pages.
+## Who was at the funeral?
+
+[Seven aligned passages](gather.md) test whether `162-067 189-122` can describe people being present together. One predicted gap was wrong and one remains unresolved. Run `python3 -m khitan study gather` after rebuilding `extended`. For additional PDFs use `python3 tools/gather_cv.py --pdf local/my.pdf` with the finder dependencies. Start from `local/gather/input/recheck/DW.tsv` and check the images yourself. [False detections in our runs](../data/studies/gather/review.tsv) include Chinese commentary and signs in adjacent columns. Treat both presence and place-name readings as open questions.

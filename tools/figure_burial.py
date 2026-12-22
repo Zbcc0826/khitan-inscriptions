@@ -1,4 +1,4 @@
-"""python tools/figure_burial.py /path/to/NotoSerifKhitanSmallScript-Regular.ttf [--nu]"""
+"""python tools/figure_burial.py /path/to/NotoSerifKhitanSmallScript-Regular.ttf [--nu | --gather]"""
 
 import hashlib
 import sys
@@ -16,7 +16,7 @@ OBS = [
 ]
 
 
-def make(font, nu=False):
+def make(font, nu=False, gather=False):
     codes = {r["CWJ"]: ord(r["sign"]) for r in rows("corpus/codepoints.tsv")}
     face = TTFont(font)
     cmap = face.getBestCmap()
@@ -64,6 +64,74 @@ def make(font, nu=False):
             out.append(
                 f'<path fill="{col}" transform="translate({cx} {cy}) scale({s:.6f} {-s:.6f}) translate({-dx} {-dy})" d="{pen.getCommands()}"/>'
             )
+
+    if gather:
+        from khitan.gather import D, F, K, Q, R, W
+
+        out[:] = [
+            """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 865" width="1080" height="865" role="img" aria-labelledby="t d">
+<title id="t">亲属与相识之后的三种接续</title>
+<desc id="d">在的前面，迪烈王和太山写 D，玦和仲恭写 Q，娘子不加字。韩敌烈和耶律贵在亲属后直接写 D W。对读只比较字序。</desc>
+<rect width="1080" height="865" fill="#faf8f1"/>
+<rect x="484" y="19" width="126" height="737" rx="6" fill="#f3e2cf"/>
+<rect x="624" y="19" width="118" height="737" rx="6" fill="#dfede7"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">"""
+        ]
+        positions = (309, 427, 547, 683, 814, 960)
+        text(30, 57, "篇名与行次", 21, dark, "start", 600)
+        for x, tag in zip(positions, ("上文", "紧前一块", "比较处", "在", "下文", "再下一块")):
+            text(x, 56, tag, 20, red if x == 547 else teal if x == 683 else dark, "middle", 600)
+        grid = [
+            ("耶律迪烈王", "28.2–7", "028-335", K, D, W, R, "057-220-341"),
+            ("太山与永清", "19 · 跨刊本栏", F, K, D, W, R, "057-220"),
+            ("耶律玦", "34.45–50", "?-?-341", K, Q, W, R, "065-220"),
+            ("耶律娘子", "9.7–11", F, K, "∅", W, R, "057-220"),
+            ("萧仲恭", "43.20–25 · 据图", F, K, Q, W, D, "218-341"),
+            ("韩敌烈", "22 · 据摹写", "", F, D, W, "N", "B"),
+            ("耶律贵", "18 · 据摹写", "", "F?", D, W, "N", "B"),
+        ]
+        for i, (who, line, *args) in enumerate(grid):
+            y = 113 + i * 98
+            bar = y - 46
+            out.append(
+                f'<path d="M26 {bar} H1053" stroke="#c9cfc7" stroke-width="{2 if i in (0, 5) else 1}"/>'
+            )
+            text(30, y - 6, who, 23, dark, "start", 600)
+            text(30, y + 24, line, 17, teal, "start")
+            for j, (x, v) in enumerate(zip(positions, args)):
+                col = red if j == 2 else teal if j == 3 else dark
+                if v in {"N", "B", "F?", "∅"}:
+                    text(x, y + 5, {"N": "诸翁", "B": "B", "F?": "亲属？", "∅": "∅"}[v], 25, col)
+                elif v:
+                    block(v, x, y - 8, 26 if len(v) > 3 else 34, col)
+                if v:
+                    text(
+                        x,
+                        y + 37,
+                        {"N": "首字有异", "B": "形近 139-098-151", "F?": "比照 F", "∅": "不加字"}.get(
+                            v, v.replace("?", "□")
+                        ),
+                        14,
+                        col,
+                    )
+        text(
+            30,
+            791,
+            "D = 162-067　　Q = 026-244-334　　F = 162-339-033　　W = 189-122",
+            19,
+            dark,
+            "start",
+            600,
+        )
+        text(
+            30,
+            827,
+            "按原字号重排。∅ 表示前后直接相接，□ 表示缺字。末两行“亲属”与 D 直接相邻。",
+            17,
+            teal,
+            "start",
+        )
+        return "\n".join(out + ["</g></svg>", ""])
 
     if nu:
         out[:] = [
@@ -191,7 +259,7 @@ def make(font, nu=False):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ["--nu"]):
+    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ["--nu"], ["--gather"]):
         raise SystemExit(__doc__)
     f = Path(sys.argv[1])
     if (
@@ -200,4 +268,8 @@ if __name__ == "__main__":
     ):
         raise ValueError("Different font. See NOTICE.md")
     nu = "--nu" in sys.argv[2:]
-    (ROOT / "docs" / ("nu.svg" if nu else "burial.svg")).write_text(make(f, nu), encoding="utf8")
+    sys.path.insert(0, str(ROOT))
+    gather = "--gather" in sys.argv[2:]
+    (ROOT / "docs" / ("gather.svg" if gather else "nu.svg" if nu else "burial.svg")).write_text(
+        make(f, nu, gather), encoding="utf8"
+    )

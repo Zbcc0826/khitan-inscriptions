@@ -10,6 +10,10 @@ from .core import CORPUS, DATA, SOURCES, atomic, read, require, sha
 
 
 def selected(group):
+    if group == "gather-scan":
+        return selected("gather") + read(DATA / "studies/gather/extra.tsv")
+    if group == "gather":
+        return read(DATA / "studies/gather/inputs.tsv")
     if group == "shape":
         return [dict(r, id=r["name"]) for r in read(DATA / "studies/shape/inputs.tsv")]
     entries = [r for r in read(CORPUS / "sources.lock.tsv") if r["group"] == group]

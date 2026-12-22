@@ -22,6 +22,13 @@ class FullData(unittest.TestCase):
         self.assertEqual(summary["pair"]["changes"], 154)
         self.assertEqual(summary["nu"]["B"]["close22"], 4)
         self.assertEqual(summary["nu"]["A_without_N"]["close22"], 0)
+        g = summary["gather"]
+        self.assertEqual(g["possible"], [("142-341", "373")])
+        self.assertEqual(g["overlap"], dict(W=80, K=4, R=4, both=3))
+        self.assertEqual(g["repeated"][0]["between"], "162-067 | 026-244-334 | ∅")
+        self.assertEqual(g["reduced"]["conditional_tail"], "12/143")
+        self.assertEqual(g["outside_text"]["hit"], 2)
+        self.assertEqual(len(g["skip"]), 5)
         b = summary["burial"]
         self.assertEqual(b["literal"]["NV"]["total"], 5)
         self.assertEqual(b["literal"]["N_only"]["total"], 6)

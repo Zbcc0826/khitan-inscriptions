@@ -55,6 +55,32 @@ TABLES["doubles"] = DATA / "studies" / "343" / "full_four.tsv"
 
 for study, tables in (
     ("burial", ("reference", "locations", "external", "related")),
+    (
+        "gather",
+        (
+            "inputs",
+            "external",
+            "locations",
+            "predictions",
+            "observations",
+            "frames",
+            "controls",
+            "anchors",
+            "scores",
+            "classes",
+            "discovery_classes",
+            "pages",
+            "recheck",
+            "discovery_DW",
+            "recheck_DW",
+            "recheck_QW",
+            "extra",
+            "review",
+            "pieces",
+            "rankings",
+            "whole",
+        ),
+    ),
     ("finder", ("classes", "pages", "anchors")),
     ("jing", ("witnesses", "recut", "signctrl", "signtest")),
     (

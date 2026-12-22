@@ -111,3 +111,16 @@ WHERE a.original='-' OR a.all215='-';
 |`shape_` 词组|`phrases` 与 `phrase_statistics` 为小字的诊断，`K` 是按临时译签合成的串。`month` 含乱序和原词形。`zhunSearch` 是按 A 号汇总后的汉字近邻，`zhun_terms` 是指定位置的排名，`zhun_scout` 是各组取分最高的窗口，`term_controls` 中 `replace_left/right` 的 `rank` 为替换后名次中位数，`cases` 为替换数，`first` 和 `top5` 为其中命中数。|
 
 表中的短横表示没有对应计算。名次、字数等数值列在 SQLite 编译时按文字保存，排序前请显式转换类型。
+## 葬礼中到场者
+
+各表见[丧礼句复核指南](gather.md)所引数据。SQLite 前缀为 `gather_`。两套权重只按文件分发。
+
+|表|内容|
+|---|---|
+|`inputs`、`extra`|前者是复核图与论证原件，后者是复跑全部页面需要的增量。`name` 为本地文件名，与目录 `id` 关联。|
+|`locations`、`predictions`、`external`|`views` 存一个或多个区域号。`predictions` 按原字全中计，未决保留空值。`external` 与 `burial_external` 共用篇次，`gap` 为后面到指定块之间的块数。紧排另记 `layout`。|
+|`observations`、`frames`、`controls`|`at` 为版本行及行内位。`n_dist`、`close_dist` 为此后十二块内到 N 与“闭”形的正距离，留空表未见。`between` 为空位时写 ∅。`controls` 给各分组中 W、左近 K、右接 R、交集的计数。|
+|`pages`、`recheck`、`discovery_classes`、`classes`|前两表列出两轮页序及横向扫描宽度，后两表依次定义两轮类别。不要跨轮比较相同标签号。|
+|`anchors`、`scores`|`view` 接 `locations.id`。区域中心 `x,y` 和半径 `r` 均为 PDF 点。每个指定标签取圆内保留下来的最高分。未检出为空。|
+|`discovery_DW`、`recheck_DW`、`recheck_QW`、`review`|`direction` 为垂直或水平，`s1,s2` 是检测分数。`review.series` 加从 1 起算的数据行号指回首三表，`view` 为短横线时是应剔除的误报。|
+|`pieces`、`rankings`、`whole`|字块框的 `code` 是待检验的对应，不是标注真值。`check`、`query` 分别为拆开与整块比时要查的字组。`wins` 是不同切法中排第一的次数。`seen` 是整块候选库中该词的例数，没有时名次留空。`H_better` 是 `340-127` 优于 `*-327-073` 的配对数，`H_vs_X` 只与 `340-327-073` 比。`ext_rank` 为所有该字尾写法中最佳名次。|

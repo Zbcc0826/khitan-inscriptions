@@ -29,7 +29,18 @@ def parser():
     for name in ("fetch", "check-files"):
         p = subs.add_parser(name, help="download or verify a locked source group")
         p.add_argument(
-            "group", choices=["small", "large", "evidence", "burial", "finder", "nu", "shape"]
+            "group",
+            choices=[
+                "small",
+                "large",
+                "evidence",
+                "burial",
+                "finder",
+                "nu",
+                "gather",
+                "gather-scan",
+                "shape",
+            ],
         )
         p.add_argument("--dir", type=Path, default=SOURCES)
         if name == "fetch":
@@ -48,7 +59,7 @@ def parser():
     p = subs.add_parser("item", help="return an object, its sources, images and relations")
     p.add_argument("id")
     p = subs.add_parser("study", help="reproduce a study on frozen reference layers")
-    p.add_argument("name", choices=["119", "pair", "343", "children", "burial", "nu", "all"])
+    p.add_argument("name", choices=["119", "pair", "343", "children", "burial", "nu", "gather", "all"])
     for name in ("evidence", "render"):
         p = subs.add_parser(name, help="look up one position or crop the original PDF to local/images/")
         p.add_argument("doc")

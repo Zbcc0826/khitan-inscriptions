@@ -4,6 +4,8 @@
 
 [32 组目标字形](../data/studies/finder/classes.tsv) · [检索程序](../tools/kss_finder.py) · [模型参数](../data/studies/finder/weights.tsv) · [已知漏检](../data/studies/finder/anchors.tsv) · [葬地案例](burial.md)
 
+另有[专查丧礼字组的两套 59 类模型](gather.md#读图和复算)。二者使用独立指令和分类表，请勿混用本页的模型编号。
+
 ## 只查自己的文件
 
 在仓库根目录执行。测试环境是 Apple Silicon 上的 CPython 3.12.16、PyTorch 2.10.0，使用 CPU。依赖装好后可离线运行。检索过程不发网络请求，无需上传资料，也无需任何模型密钥。

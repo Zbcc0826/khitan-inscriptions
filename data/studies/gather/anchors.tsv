@@ -1,0 +1,40 @@
+id	view	x	y	r	labels
+HanF	han1	332	212	11	4
+HanD	han1	332	242	10	1 6
+HanW	han1	332	269	10	2
+HanD2	han2	259	473	9	1 6
+HanW2	han2	259	495	9	2
+HanX	han5	472	376	10	7 10
+GuiF	gui1	406	162	14	4
+GuiD	gui1	406	199	12	1 6
+GuiW	gui1	406	233	12	2
+LiangD	liang1	766	125	9	1 6
+LiangW	liang1	766	144	9	2
+LiangDW	liang1	766	134	10	3
+QingF	qing0	477	581	9	4
+QingK	qing0	477	604	9	5
+QingD	qing1	439	136	8	1 6
+QingW	qing1	439	155	8	2
+QingC	qing1	439	191	8	53
+QingD2	qing3	233	404	8	1 6
+QingW2	qing3	233	419	7	2
+ZhenQ	zhen1	194	560	7	1 6
+ZhenW	zhen1	194	573	7	2
+ZhongQ	zh1	1179	1008	37	1 6
+JueQ	ju1	458	227	14	1 6
+NanD	nan1	807	441	9	1 6
+NanW	nan1	807	462	9	2
+XW_D	xu	527	448	9	1 6
+XW_W	xu	527	471	9	2
+JiaoK	jiao	85	188	14	5
+JiaoH	jiao	85	221	15	7 10
+JiaoD	jiao	85	267	17	1 6
+JiaoW	jiao	85	317	17	2
+JiaoH2	jiao2	122	420	17	7 10
+MenX	men	327	268	10	7 10
+HongD	hong1	418	393	9	1 6
+HongW	hong1	418	411	8	2
+ZhiD	zhi	320	331	8	1 6
+ZhiW	zhi	320	349	8	2
+HuH	hu	366	425	10	7 10
+HuH2	hu	303	615	10	7 10
