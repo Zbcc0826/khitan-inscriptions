@@ -30,14 +30,14 @@ class PublicData(unittest.TestCase):
     def test_metadata(self):
         meta = verify()
         self.assertEqual(
-            (meta["items"], meta["sources"], meta["links"], meta["images"]), (219, 615, 964, 245)
+            (meta["items"], meta["sources"], meta["links"], meta["images"]), (221, 627, 1038, 249)
         )
         self.assertEqual(self.counts["cells"], 1433 + 11 + 5)
 
     def test_published_anchors(self):
         with closing(connect(self.db)) as con:
             self.assertEqual(catalog(con, "萧仲恭")[0]["id"], "sm23")
-            self.assertEqual(len(catalog(con, script="大字")), 86)
+            self.assertEqual(len(catalog(con, script="大字")), 88)
             self.assertTrue(item(con, "lo12")["images"])
             self.assertEqual(evidence(con, "Gao", 15, 15)["changes"][0]["after"], "162-174-189-289")
             self.assertEqual(evidence(con, "Zhun", 15, 1)["zchosen"][0]["addr"], "15.0+")

@@ -11,6 +11,7 @@
 |统计原字或连续块|按 [README](README.md) 重建七层，`build --layer extended` 后使用 `search`、`freq` 或 SQL|
 |复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children`、`study 343`、`study burial` 或 `study nu`。这些读取指定的冻结层，忽略自加材料和 `--db`|
 |新碑、新版本、反例|阅读 [docs/add.md](docs/add.md)，先 `add 文件 --check`。使用独立 `--db local/new.sqlite` 编译和测试，保留原始版本|
+|查“汉儿的”后接什么|读[命名试译](docs/ling.md)和[两对词尾](docs/endings.md)。执行 `python3 -m khitan study ling`。对新录文看 `ling_windows` 和 `ending_windows`，校注与旧录分开保存。|
 |在原刊查任意小字组合|看[按编号查词](docs/tiles.md)，先用 `python3 tools/tiles_check.py` 复核基准。执行 `python tools/tiles_scan.py --pdf local/my.pdf --words 162-362-118-262 339-235 --run new1`。连写、分写分开查，空查也可能出图|
 |在自己的 PDF 上找小字|按[小字检索说明](docs/finder.md)装可选依赖，执行 `python tools/kss_finder.py --pdf local/my.pdf --labels 1,2,3 --run first`。核对实际字形和残缺，不用高分代替人工读图|
 |大字爵号的“晋／荆”异读|读[异读札记](docs/jing.md)，运行 `python3 tools/jing_check.py`，查看并保留重切失败表|
@@ -39,7 +40,7 @@
 ## 新任务的工作区
 
 - 本地个人稿和他人交给你的未公开录文放在 `local/`。先核对应有的共享权限。不要提交源书、图版、多页 OCR、字体、模型对话、机器路径、密钥、用户隐私。新材料的文字和图片都可能有各自的授权条件。
-- 需要下载时明确选择 `small`、`large`、`burial`、`finder`、`nu`、`shape`、`gather`、`gather-scan` 或 `evidence`。下载只读固定清单，`check-files` 校验原件。遇到签名链接、登录或限制时停止该来源，保留书目并请研究者提供有权使用的副本。禁止用别的印本覆盖锁定输入。
+- 需要下载时明确选择 `small`、`large`、`burial`、`finder`、`nu`、`shape`、`gather`、`gather-scan`、`ling` 或 `evidence`。下载只读固定清单，`check-files` 校验原件。遇到签名链接、登录或限制时停止该来源，保留书目并请研究者提供有权使用的副本。禁止用别的印本覆盖锁定输入。
 - 先用本地扩展写出实验，保持 `data/` 不变。若授权修改共享版，写明原值、拟值、位置、原图出处、版本及否证条件，另留旧层。复算并解释摘要差异后才可更新清单。
 - 命令默认返回 JSON。失败时记录退出码和标准错误，重现前先解决版本和环境问题。大字脚本另用行式输出。请使用普通 Python，`-O` 会禁用部分研究断言。
 

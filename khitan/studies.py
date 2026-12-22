@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from . import burial, doubles, focus, gather, mask, nu
+from . import burial, doubles, endings, focus, gather, ling, mask, nu
 from .core import APP, CORPUS, LOCAL, position, read, require, write
 from .database import load_layer
 from .query import concordance, corpus
@@ -119,6 +119,7 @@ def run(name):
         "children": child_study,
         "343": double_study,
         "119": focus_study,
+        "ling": lambda out: ling.run(load_layer("extended"), out),
         "gather": lambda out: gather.run(load_layer("extended"), out),
         "nu": lambda out: nu.run(load_layer("extended"), out),
         "burial": lambda out: burial.run(load_layer("extended"), out),
@@ -172,6 +173,8 @@ def screen(con, scope="added", doc=None):
         known_groups=sorted(set(groups) & work),
         eligible_new_groups=sorted(set(groups) - work) if scope != "example" else [],
         hits=hits,
+        ending_windows=list(endings.contexts(rows)),
+        ling_windows=list(ling.windows(rows)),
         gather_windows=list(gather.observations(rows)),
         burial_windows=list(burial.classify(rows)),
         warning="由人工核查版本、反例、同物和套用关系。命中不证明释义。",

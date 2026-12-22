@@ -35,3 +35,7 @@ Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契
 ## 汉字图像和文本的迁移实验
 
 [实验所用 25 项输入](data/studies/shape/inputs.tsv)包括[东洋文库所藏汉文哀册拓本](https://app.toyobunko-lab.jp/s/main/document/8b9403f3-327d-ba5b-603b-e144cfb94626)、在线《全辽文》各卷、OpenCC 字符表、LXGW WenKai TC、Noto CJK、Noto Serif Khitan Small Script、Andrew West 的 BabelStone 大小字字体，以及 mkpoli 整理的 Kane 索引、刘凤翥与王云龙字表及大竹昌巳的小字借词表。机构日文名为東洋文庫。另用 `small` 与 `large` 两组原件。字形与旧释的出处见[方案](docs/shape-plan.md)和[实验记录](docs/shape.md)。本文的排名、排除、人工对位和诊断不能替代原录文与字表。本项的字体、语料全文、图版、训练样本和模型参数留在本地，不随仓库分发。
+
+## 萧太师残石与异拼
+
+[版次表](data/studies/ling/inputs.tsv)锁定大竹昌巳论文、大竹博士论文相关表的第三方转录及所用各印本。图文归原作者及权利人。另参见[各例页码](data/studies/ling/comparisons.tsv)、[扫页清单](data/studies/gather/pages.tsv)及[目录来源](data/catalog/sources.tsv)。本项目公开对位位置、必要的短例、异读与判据。原刊整页、旧字库的字符流、裁片及派生的本地修订表不随仓库分发。模型读数和本项目的修订均不代表原作者的认可。陶金文中的两枚藏印只录来源、元数据和辨认说明。

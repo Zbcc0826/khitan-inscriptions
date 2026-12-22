@@ -26,6 +26,10 @@
 
 《耶律娘子》写“亲属、知、在、大……”。《太山与永清》在“知”和“在”之间多了一个常被释为“州”的字组。另两篇相同位置却写“同”。[七处字形对读与断句假说](docs/gather.md)记录了我们猜错的一处补字，以及这个错误为什么改变了对“知州”的理解。另有[43 对候选框的人工复核](data/studies/gather/review.tsv)。
 
+## 圣宗替萧太师拟了汉名吗
+
+残石写到“汉儿的〔借词〕”，接着是圣宗皇帝亲自为他作。这个借词能写汉字“稱”，也能写“丞”或“承”。[查了三碑后，赐名的预测没有命中](docs/ling.md)。对比“名”和两次任官的句子，还发现[中间一字换写时，末字如何跟着后面的词变化](docs/endings.md)。
+
 ## 大字里的国公封号
 
 《耶律凖墓志》首行，撰者名字前的封号原释“晉？國公”。把第一个字和同碑其余 1,432 个字位比较，最像它的是“中京”的“京”。小字又能用同一组原字记“京”和“荊”。[试读“荊？國公”](docs/jing.md)解释了为什么这个异读值得查，也列出了自动切字失败的例子。尚未找到足以确定封号的汉文记录。
@@ -53,14 +57,14 @@
 
 | 内容 | 规模 | 入口 |
 | --- | ---: | --- |
-| 实物、分目与对照条目 | 219 | [逐件目录](data/catalog/items.tsv) · [缺项](data/catalog/missing.tsv) · [同物关系](data/catalog/relations.tsv) |
-| 文献及其他来源 / 逐件引据 | 615 / 964 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
-| 影像著录 | 245 | [出处、作者、许可、摘要](data/catalog/images.tsv) |
+| 实物、分目与对照条目 | 221 | [逐件目录](data/catalog/items.tsv) · [缺项](data/catalog/missing.tsv) · [同物关系](data/catalog/relations.tsv) |
+| 文献及其他来源 / 逐件引据 | 627 / 1,038 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
+| 影像著录 | 249 | [出处、作者、许可、摘要](data/catalog/images.tsv) |
 | 小字可重建底本 | 25 个文本单元、21 个分组 | [文本](data/corpus/documents.tsv) · [七版校验值](data/corpus/snapshots.tsv) |
 | 逐处校勘记录 | 2,325 | [改动表](data/apparatus/changes.tsv) · [《韩高十墓志》九例](data/apparatus/gao9.tsv) · [174 与 175](data/apparatus/pair_audit.tsv) |
 | 大字《耶律凖墓志》 | 原印 1,430 位，三处拟补 | [原印](data/apparatus/zhun/zfinal.tsv) · [对齐](data/apparatus/zhun/zchosen.tsv) · [三处疑字](data/apparatus/zhun_candidates.tsv) |
 
-219 条目录记录包含大字 86、小字 80、待分 39、辨伪 12、汉文对照 2。其中 104 条带有图版线索，67 条带有成段录文或摹抄，47 条兼有。合目、分目与不同版本可能指向同一件实物，总数随获取和辨伪进展变动。
+221 条目录记录包含大字 88、小字 80、待分 39、辨伪 12、汉文对照 2。其中 106 条带有图版线索，67 条带有成段录文或摹抄，47 条兼有。合目、分目与不同版本可能指向同一件实物，总数随获取和辨伪进展变动。
 
 公开数据以 UTF-8 TSV 保存，克隆后即可编译为 SQLite。受限书影、论文全文、OCR、字体及他人整套录文均不随库打包。若需连续的小字语料，可在本地从三份锁定来源恢复，并逐版核对校验值。上游与原刊出处见 [NOTICE.md](NOTICE.md)。
 

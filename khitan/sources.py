@@ -10,6 +10,8 @@ from .core import CORPUS, DATA, SOURCES, atomic, read, require, sha
 
 
 def selected(group):
+    if group == "ling":
+        return read(DATA / "studies/ling/inputs.tsv")
     if group == "gather-scan":
         return selected("gather") + read(DATA / "studies/gather/extra.tsv")
     if group == "gather":
@@ -41,6 +43,7 @@ HOSTS = {
     "altaica.c4.starlingdb.org",
     "journal.num.edu.mn",
     "real.mtak.hu",
+    "ir.library.osaka-u.ac.jp",
     "www.unicode.org",
     "konfuciuszintezet.hu",
     "www.qiwentop.com",

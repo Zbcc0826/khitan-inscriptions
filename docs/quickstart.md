@@ -2,7 +2,7 @@
 
 This is a working edition with testable hypotheses. **This project does not accept participation by Claude or Claude-backed tools.** Read the [agent guide](../AGENTS.md), [contribution policy](../CONTRIBUTING.md), [license](../LICENSE) and [third-party notices](../NOTICE.md) first.
 
-Run from the repository root using Python 3.10 or later. The public database contains 219 inventory entries, 615 sources, 964 links, 245 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
+Run from the repository root using Python 3.10 or later. The public database contains 221 inventory entries, 627 sources, 1,038 links, 249 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
 
 ~~~sh
 python3 -m khitan verify
@@ -68,3 +68,7 @@ Review `local/finder/trial/ranking.tsv` and the PNG contact sheets. The PDF coor
 ## Search by small-script signs
 
 Use [the 470-sign search tool](tiles.md) with your own PDF. Install `requirements-finder.txt` in a Python 3.12 virtual environment, then run `python tools/tiles_scan.py --pdf local/my.pdf --words 162-362-118-262 339-235 --run han1`. Use CWJ codes from [the mapping](../data/corpus/codepoints.tsv). Check page coordinates and thumbnails in `local/tiles/user/han1/`. No remote inference or model download. The scores are uncalibrated. `python3 tools/tiles_check.py` recounts the held-out experiment without a neural runtime.
+
+### Names and appointments
+
+[What did the emperor have composed?](ling.md) compares a fragment with parallel passages elsewhere. The new loan interpretation failed its narrow prediction. See [endings](endings.md) for variant spellings, competing analyses and all rejected windows. After building the extended layer, run `python3 -m khitan study ling`. For the visual checks, the optional tools `ling_rows.py` and `ling_align.py` use requirements-vision, and `ling_vision.py` and `ling_scan.py` use requirements-finder. When importing new records, examine `ling_windows` and `ending_windows` in the `screen` output. Do not normalize away editorial supplements or line breaks.

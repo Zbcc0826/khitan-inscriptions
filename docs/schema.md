@@ -2,7 +2,7 @@
 
 ## 目录与证据
 
-219 是条目数。统计独立实物时请检查 relations.tsv 的关系类型，再结合题盖、分目和出土地核定。同物待定的条目应报告合并前后的计数。
+221 是条目数。统计独立实物时请检查 relations.tsv 的关系类型，再结合题盖、分目和出土地核定。同物待定的条目应报告合并前后的计数。
 
 原始共享表采用 UTF-8、制表符分隔和 LF。用 `csv.DictReader(stream, delimiter="\t")` 读取。编号、年份、格次和字组须保留前导零，禁止交给电子表格自动转日期。SQLite 从这些表生成，多数导入字段为 TEXT，按数值排序时使用 `CAST`。
 
@@ -137,3 +137,13 @@ WHERE a.original='-' OR a.all215='-';
 |`tiles_anchors`|每一行对应一个查询。`x,y,radius` 单位为 PDF 点。`position` 为例号，可跨版重复。`rank` 是页内同词名次或缺失标记 `-`|
 |`tiles_search`|留出三篇中目标字块在本页的 `rank,score`。`controls` 是其他等长词的查询个数，`ctrl1,ctrl7` 记录这些词误碰同一目标框的次数|
 |`tiles_cuts`|`length` 为 0 全部、1 独字、2 二字、3 三字及以上。`minimum` 为分数下限或 `all`，`limit` 为每页同词名次上限。`targets,windows,matched` 为参考位置数、返回框数和命中数。`no_label` 为该页三篇范围内无对应完整块时的返回框数|
+
+## 萧太师、称名和“汉儿的”
+
+`ling_inputs` 锁定校对论文与转录文件。`ling_comparisons` 以 `key` 定位引例，`item` 指目录，`ref` 指来源。`dependency` 相同的引例不能当成两件实物。`pdf` 是从 1 开始的 PDF 页，矩形从左上角起算。`ling_windows` 保留整块边界，`at/end` 是起讫版面行、块。`n` 是本次用到的块数。
+
+- `ling_pairs` 的 `row` 是含表头的上游实体行号。`assigned` 是转录表给后块的读音，`right_form` 是原刊右词的读音。局部字形代码 `x` 接六位摘要，只在此校勘表用作对位，不能当作通行原字号。
+- `ling_alignment` 把 OS39 的 `line/slot` 对到旧录 `ling_line/first/last`。`font_slots` 是原 PDF 字库的局部编码，没有 Unicode 语义。`proposal` 单独保存新本原字读法。
+- `ling_endings` 的 `rect` 依次是左、上、右、下，`scale` 为栅格化倍率。`printed` 是倒数第二和末位的读数，`ling_rank` 按 `id` 相连，`rank1/rank2` 为两个读数各自的名次。
+- `ling_suffixes` 保留电子表的原读、原分块与后词。`ling_witnesses` 保存另三处引例及纸本读法，`base` 缺时从 `form` 补作对照。`ling_agreement` 只对后词同形且不同 `item` 的位置配对。
+- `ling_frames` 和 `ling_review` 的联合键是 `ref/page/word/n`。`word` 是查询式，`n` 是页内排名。`where` 为定位提示，不能代替主表的行列号。`category` 中 `test` 才是可判新例。本次没有此类行。`after` 中的 `other` 指已排除四种指定后项，空白表示不作后词判定。
