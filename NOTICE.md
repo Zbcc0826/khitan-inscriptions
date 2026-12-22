@@ -24,6 +24,10 @@ Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的�
 
 [三处对照图](docs/119.svg)和[葬地三例](docs/burial.svg)用 [Noto Serif Khitan Small Script](https://github.com/google/fonts/tree/main/ofl/notoserifkhitansmallscript) 1.000 排写，© 2022 The Noto Project Authors，见 [SIL Open Font License 1.1](licenses/Noto-OFL.txt)。未分发字体文件。使用者可将匹配的 TTF 交给 [figure_119.py](tools/figure_119.py) 或 [figure_burial.py](tools/figure_burial.py) 复算排版。图中仅为标准字形，原拓位置见[札记](docs/119.md)。
 
+## 小字图像检索
+
+[模型](docs/finder.md)训练时在本地使用 [Andrew West 的小字字体](https://www.babelstone.co.uk/Fonts/KhitanSmall.html)、上列 Noto 字体、mkpoli 整理的编号映射和四种研究本的字形或背景。见[版次及下载入口](data/studies/finder/training.tsv)和[原刊记录](data/corpus/sources.lock.tsv)。本库发布自训网络的数值参数、算法、分类目标及原件定位。未附字体、裁图片、原页或训练样本库。请按各原站说明取得与使用第三方资料。
+
 ## 研究分工
 
 Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契丹文字破译项目）整理数据、编写工具、提出和核验候选。Cursor Grok 协助部分计数和盲测，Gemini 参与候选讨论和反例评议。反馈经可定位材料复核后才进入说明。模型间意见相同不增加例证数。

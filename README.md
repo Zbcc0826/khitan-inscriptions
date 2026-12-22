@@ -28,6 +28,7 @@
 |复查《韩高十墓志》的九处近形字|[逐处校订](data/apparatus/gao9.tsv) 和 [跨碑计数](docs/research.md)|
 |比较《娘子志》缺字与四篇韵文的叠句|[首字候选 131](docs/research.md#children) 和 [343 的句法位置](docs/research.md#parallel)|
 |核对大字《耶律凖墓志》的字形|[图像复核流程](docs/vision.md) 和 [三处拟补](data/apparatus/zhun_candidates.tsv)|
+|在自己的 PDF 里找小字|[按字形搜索](docs/finder.md) 和 [32 类目标](data/studies/finder/classes.tsv)|
 |交给研究 agent 复跑|先读 [AGENTS.md](AGENTS.md)，再按[示例](docs/add.md)导入一篇新材料|
 
 **参与约定**　项目不接受 Claude、Claude Code 及其他以 Claude 为推理后端的工具参与。请阅读[协作规范](CONTRIBUTING.md)与[许可范围](NOTICE.md)。
@@ -49,9 +50,9 @@
 
 ## 先查一条记录
 
-葬地实验已在主分支提供。初版 v0.1.0 未包括此项。
+v0.2.0 加入了葬地释读、48 个读图位置，以及可以在自己电脑上查摹本的[小字图像检索器](docs/finder.md)。
 
-[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.1.0/khitan-inscriptions-v0.1.0.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
+[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.2.0/khitan-inscriptions-v0.2.0.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
 
 以下命令需 Python 3.10 或更高版本，在仓库根目录运行，仅使用标准库，无需联网，也不用配置模型密钥。CLI 默认输出 JSON，`--pretty` 须置于子命令之前。
 
@@ -90,7 +91,7 @@ python -m unittest discover -s tests
 
 第一条检索命中《道宗哀册》`Dao 30.31` 和《仁懿皇后哀册》`Ren 24.1`。去掉 `--across` 只剩仁懿。道宗这三块在原拓上写在同一列，排印本恰好在其中换行。第二条检索应命中三处。
 
-`v0.1.0` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
+`v0.2.0` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
 
 若系统信任库与 Python 配置不同，可改用 `python -m khitan fetch small --curl`。两种方式都会校验 TLS、字节数与 SHA-256。遇到站点变更、登录限制或版本不符时，请保留报错信息，改放匹配的合法副本，或将其登记为新版。
 
@@ -107,10 +108,12 @@ python3 -m khitan --db local/demo.sqlite screen --scope example
 
 ## 图像与字形复查
 
+[小字检索器](docs/finder.md)对书影和摹本排出候选位置。看[《永宁》一例](docs/finder.md#复查《永宁》一例)可以了解它找到了哪一块，又漏掉了哪一块。请保留原件和未识字。
+
 [图像复核指南](docs/vision.md)说明如何从原 PDF 坐标裁出印字、重建图版，并复算《耶律凖墓志》的图像特征与模拟删字试验。`data/apparatus/zhun` 的 A、B 编号属于不同字表，图形相似不能直接推出读音或词义。
 
 ## 署名与引用
 
-**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.1.0　｜　[MITNC-1.0](LICENSE)
+**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.2.0　｜　[MITNC-1.0](LICENSE)
 
 引用建议见 [CITATION.cff](CITATION.cff)。请同时标出所用提交或标签、层名、碑名、版本、行和块序，并引用原作者与原刊。原创部分依 [MIT + NO CLAUDE License](LICENSE) 提供，第三方材料与历史原文的权利不因本项目整理而改变。

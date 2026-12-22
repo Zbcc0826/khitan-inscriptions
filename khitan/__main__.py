@@ -28,7 +28,7 @@ def parser():
     subs.add_parser("verify", help="verify public files, references, positioning and checksums")
     for name in ("fetch", "check-files"):
         p = subs.add_parser(name, help="download or verify a locked source group")
-        p.add_argument("group", choices=["small", "large", "evidence", "burial"])
+        p.add_argument("group", choices=["small", "large", "evidence", "burial", "finder"])
         p.add_argument("--dir", type=Path, default=SOURCES)
         if name == "fetch":
             p.add_argument("--curl", action="store_true", help="use system curl with TLS checks")

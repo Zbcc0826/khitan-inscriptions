@@ -64,3 +64,25 @@ ORDER BY CAST(line AS INTEGER), CAST(slot AS INTEGER);
 ~~~
 
 `units` 按 doc 存版本、出处、范围和留出组。`cells` 以 doc、line、slot 为主键。`corpus` 合并两者。`documents` 保留冻结版信息，无论本次是否加载完整语料。`metadata.small_layer` 的实际取法为 `SELECT value FROM metadata WHERE name='small_layer'`。大字 `ok=1` 表示较可靠的字形对齐，小字 `ok=1` 只表示完整编码。数据库中 `status` 的意义依页别和来源而异，不能混成统一的释读概率。
+
+### 葬地与字形检索
+
+以下表在公开版也可查询。[葬地札记](burial.md)给出窗口定义，[图像检索指南](finder.md)解释分数与复跑。
+
+|SQLite 表名|字段和用途|
+|---|---|
+|`burial_reference`|`at` 为 25 个电子层窗口的起点，`v_at` 是 V 的印本行次，跨行保留。`mountain` 和 `close` 分别是近山块和后项位置|
+|`burial_external`|`item` 关联目录。八篇表外读图记录。`near` 可能是原字号、`none` 或 `unclear`，`follow` 为 `yes/no/unknown`|
+|`burial_related`|`set` 与 `key` 分别指来源集和该表中的起点或条目 ID。相同 `cluster` 是根据刊载的亲属关系另合并的组，仅用于这次重算|
+|`burial_locations`|`id` 表示裁图位置。`ref`、`page` 指原刊和 PDF 页，`rect` 是四个点值，`ccw` 为逆时针转角|
+|`finder_classes`|`label` 是模型类别。`codes` 列出对应字形，空格分隔多个候选，0 包括背景|
+|`finder_pages`|`id` 关联来源编号，`page` 从 1 起。`widths` 以逗号分隔，单位为像素|
+|`finder_anchors`|`id` 关联裁图位置。`x,y,radius` 是人工核对点和半径。两套训练的 `original,all215` 为每类全局名次，`-` 表示未在半径内找到|
+
+~~~sql
+SELECT a.item, a.label, b.what, a.source, a.page, a.original, a.all215
+FROM finder_anchors AS a JOIN burial_locations AS b ON a.id=b.id
+WHERE a.original='-' OR a.all215='-';
+~~~
+
+单独的权重、逐框分数、书影和本地训练输入均未写入 SQLite。

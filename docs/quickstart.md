@@ -49,3 +49,14 @@ python -m khitan --db local/experiment.sqlite search "119" --scope added
 ~~~
 
 Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md), the [focus-particle candidate](119.md) and the [burial-place hypothesis](burial.md).
+
+## Find a shape on an untranscribed page
+
+Optional CPU workflow for a local PDF. Use the same Python 3.12 environment. The [label table](../data/studies/finder/classes.tsv) lists the searchable shapes. Label 2 groups three possible readings, including 139-098-151. Label 13 looks for 119. No source files are sent to a server.
+
+~~~sh
+python -m pip install -r requirements-finder.txt
+python tools/kss_finder.py --pdf local/my.pdf --first 1 --last 1 --labels 1,2,3,13 --run trial
+~~~
+
+Review `local/finder/trial/ranking.tsv` and the PNG contact sheets. The PDF coordinates start at the top left, in points. Each new run needs a fresh name. The program proposes positions even on unrelated pages. Check the surrounding inscription by eye, retain damaged readings and document misses. See [retraining and rank checks](finder.md) for two runs with different results on the same pages.

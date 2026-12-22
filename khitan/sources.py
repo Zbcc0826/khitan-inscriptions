@@ -5,6 +5,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from . import __version__
 from .core import CORPUS, SOURCES, atomic, read, require, sha
 
 
@@ -68,7 +69,7 @@ def fetch(group, folder=SOURCES, curl=False):
             expected = int(r["bytes"])
             require(0 < expected <= 100_000_000, "bad file size")
             request = urllib.request.Request(
-                r["url"], headers={"User-Agent": "khitan-inscriptions/0.1"}
+                r["url"], headers={"User-Agent": f"khitan-inscriptions/{__version__}"}
             )
             with atomic(path) as new:
                 if curl:

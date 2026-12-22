@@ -103,7 +103,8 @@ class PublicData(unittest.TestCase):
     def test_locked_source_guard(self):
         groups = selected("small") + selected("large") + selected("evidence")
         groups += selected("burial")
-        self.assertEqual(len(groups), 29)
+        groups += selected("finder")
+        self.assertEqual(len(groups), 40)
         for entry in groups:
             permitted(entry["url"])
         for url in (

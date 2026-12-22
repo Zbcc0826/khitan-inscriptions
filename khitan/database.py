@@ -53,6 +53,13 @@ TABLES["evidence119"] = DATA / "studies" / "119" / "head262.tsv"
 TABLES["doubles"] = DATA / "studies" / "343" / "full_four.tsv"
 
 
+for study, tables in (
+    ("burial", ("reference", "locations", "external", "related")),
+    ("finder", ("classes", "pages", "anchors")),
+):
+    TABLES.update({study + "_" + x: DATA / "studies" / study / (x + ".tsv") for x in tables})
+
+
 def load_layer(name, folder=LOCAL / "layers"):
     expected = index(read(CORPUS / "snapshots.tsv"), "layer")
     require(name in expected, f"unknown layer: {name}")

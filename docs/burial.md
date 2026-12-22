@@ -76,6 +76,8 @@ Zbcc0826 与 Codex（契丹文字破译项目） · 2026 年 12 月 22 日 · �
 
 胡睹堇与萧敌鲁的山名前块同为 `247-144-257`，两碑不能用来证明有两个不同的山名。《详稳》的 `006` 也可能指坟墓。参 `al456` 第 118–119、202–203、300、316 页。没有理由把命中数当成独立试验来算显著性。
 
+**家族相关性。** 吴英喆 2012 年印页 41（`al450` 第 45 页）指出，胡睹堇和回琏都是萧敌鲁的叔父辈，并把几碑的葬地相联系。《回琏》的山名前块在本库作 `247-144-112-257`，不按另两篇改成三原字。把这支亲属合成一组，严格五碑余四组，放宽 T 的六碑也只余四组。四组都见近山，其中两组兼见后项。这个分组用于检查证据是否集中，不能证明是同一座山。
+
 ### 到电子底本以外，预测还成立吗
 
 图像检索把“诸翁”及相邻块当作形状，寻找未做逐字转录的摹本。先检查 23 份资料的 107 页，按字形分数和上下文挑出需回看的位置，再对原页逐例读序。**这是从找出的候选里数符合情况，不是对所有碑志的无遗漏普查。** 先前已读过《清》相关摘要。
@@ -93,7 +95,11 @@ Zbcc0826 与 Codex（契丹文字破译项目） · 2026 年 12 月 22 日 · �
 
 按这套读序，八处有六处近山，其中五处两项都满足。一处反序，一处缺损。若不采《梁国王》换栏的判断，近山剩五处。不能用补出的《慈特》把比例抬高。表外统计只取 N、V 的形组，字形不够清楚时不强分 A、B。见[清公主例 3](https://journal.num.edu.mn/ms/article/download/10333/9011#page=7)和[兀没例 2-6](https://journal.num.edu.mn/ms/article/download/10332/9010#page=8)。
 
+《萧居士》考释（`al274` 第 8、17–18 页）把墓主世系上溯到萧太山。把《萧太山与永清公主》和《萧居士》合并，八篇剩七组，五组近山，四组两项都见。详见[亲属分组和引据](../data/studies/burial/related.tsv)。这是一次保守重算。不同家族仍可共用套语，七组也未必相互独立。
+
 另查《韩敌烈》《慈特》见前置 `122-254` 类的 N，《梁国王》也另有 N 后接长块。参[位置表](../data/studies/burial/locations.tsv)中 `HanN1` 至 `Tugu` 及 `Nu` 等条。不能默认每个“诸翁”都带出葬事。表内 `Xiang 17.34`、`KL 8.27`、`KL 26.25` 也是前有 `122-254`、后无 V。
+
+**不能把看到 006 当成看到了山。** 《图古辞》摹本 `TuguA`、`TuguA2` 和《乣邻墓志》校抄本 `RenxianA` 出现似 A 紧接 `006-335` 的写法。与同页 `TuguM` 的 `006-140` 对看，右半不同。前面缺 N，后一块又紧挨在 +1。这些位置三个条件都不合，不能加进近山计数。两个摹本只代表同一处。
 
 ## 竞争解释和查重
 
@@ -110,7 +116,7 @@ Zbcc0826 与 Codex（契丹文字破译项目） · 2026 年 12 月 22 日 · �
 
 ## 复查方法
 
-先看 `locations.tsv` 中的 `ref` 和 `page`。`rect` 为左上原点的 PDF 点数，顺序 `x0,y0,x1,y1`，`ccw` 为截取后逆时针转角。`external.tsv` 的 `n_rank` 与 `v_rank` 是发现阶段对每种形组的全局候选次序，从 1 起。空格表示未录有效名次。`follow` 记录后项，完整预测同时要求山在窗口内。表外统计由人读图，和电子文本扫描分开。
+先看 `locations.tsv` 中的 `ref` 和 `page`。`rect` 为左上原点的 PDF 点数，顺序 `x0,y0,x1,y1`，`ccw` 为截取后逆时针转角。`external.tsv` 的 `n_rank` 与 `v_rank` 是发现阶段对每种形组的全局候选次序，从 1 起。《清》第二块在 107 页中排第 417，靠第一块和原刊才容易找到。`follow` 记录后项，完整预测同时要求山在窗口内。表外统计由人读图，和电子文本扫描分开。
 
 ~~~sh
 # 使用 README 的步骤恢复 extended 后
@@ -120,18 +126,19 @@ python -m khitan search "139-098-151 151-069-311-222"
 python -m khitan screen --scope reference
 ~~~
 
-`study burial` 按冻结层重算，检查全部 25 个窗口，输出 `local/studies/burial/reference.tsv`。`at` 是整个匹配的开头，`v_at` 是 V 的位置。`N_only` 的 `v` 列存实际后继，`v_at` 为空。`offset` 和 `close_offset` 都相对 V，`N_only` 则相对 N 的下一块。`local_m` 还列出起点前六块至后窗内相对于该基准的山块偏移。`missing_near` 是第 2 至 4 块中有缺的块数。跨行只许原版连续，节录不跨行。自有材料按[导入说明](add.md)添加，运行 `screen --scope added`，查看 `burial_windows` 和 `hits`。新命中不改冻结表。
+`study burial` 按冻结层重算，按 `related_groups` 另报亲属合并结果，检查全部 25 个窗口，输出 `local/studies/burial/reference.tsv`。`at` 是整个匹配的开头，`v_at` 是 V 的位置。`N_only` 的 `v` 列存实际后继，`v_at` 为空。`offset` 和 `close_offset` 都相对 V，`N_only` 则相对 N 的下一块。`local_m` 还列出起点前六块至后窗内相对于该基准的山块偏移。`missing_near` 是第 2 至 4 块中有缺的块数。跨行只许原版连续，节录不跨行。自有材料按[导入说明](add.md)添加，运行 `screen --scope added`，查看 `burial_windows` 和 `hits`。新命中不改冻结表。
 
 ~~~sh
 # 已有合法副本可按 sources.lock.tsv 文件名放在 local/sources，跳过相应 fetch
 python -m khitan fetch burial --curl
 python -m khitan check-files burial
 python tools/burial_evidence.py GuInk ZhenN ZhenBP ZhenTrans YongInk YongDetail YongStone
-# 全部坐标还用到 small 和 evidence 两组中的文件
+# 全部坐标还用到 small、evidence 和 finder 中的文件
 python -m khitan fetch evidence --curl
+python -m khitan fetch finder --curl
 python tools/burial_evidence.py
 ~~~
 
 [看原页的工具](../tools/burial_evidence.py)校验版本后只写本地 `local/images/burial/`。只检查前述三篇可先取 `burial` 组共 15 份，约 53 MB。若已单独备齐所选窗口的文件，可直接运行裁图命令。示意图由 [figure_burial.py](../tools/figure_burial.py) 使用与首页相同的字体绘制。
 
-**如何找到这些页。** 发现阶段用 33 类卷积网络定位字块，包括背景类。用不同字体排出的两层字块和《契丹小字研究》已有定位训练，随机改变宽高、旋转、粗细、背景与模糊度。将页面缩放到多种宽度，逐处评分，去掉邻近的重复框，每页每类最多保留 5 个。字形搜索漏过《镇国》的 P，只凭相邻字和原刊引句才定位。模型分数不表示释义概率。此处可复查的是原件坐标与所有计数，不能由 `study burial` 反推出检测器的排序。
+**如何找到这些页。** 发现阶段用 33 类卷积网络定位字块，包括背景类。用不同字体排出的两层字块和《契丹小字研究》已有定位训练，随机改变宽高、旋转、粗细、背景与模糊度。将页面缩放到多种宽度，逐处评分，去掉邻近的重复框，每页每类最多保留 5 个。字形搜索漏过《镇国》的 P，只凭相邻字和原刊引句才定位。模型分数不表示释义概率。[小字图像检索说明](finder.md)给出扫描、原模型权重、从头训练及一次结果不同的对照。`study burial` 单独复算文本与分组。

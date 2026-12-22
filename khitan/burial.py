@@ -121,6 +121,47 @@ def summary(rows):
     return cases, result
 
 
+def sensitivity(cases):
+    """Merge only documented related windows for these two finite lists, never a new corpus."""
+    related = {(r["set"], r["key"]): r["cluster"] for r in read(HERE / "related.tsv")}
+
+    def count(seq, name):
+        by_family = {}
+        for key, near, both in seq:
+            group = related.get((name, key), key)
+            outcome = (bool(near), bool(both))
+            require(
+                group not in by_family or by_family[group] == outcome,
+                f"Mixed outcomes inside {group}. Report separately.",
+            )
+            by_family[group] = outcome
+        return dict(
+            groups=len(by_family),
+            near=sum(x for x, _ in by_family.values()),
+            near_and_follow=sum(y for _, y in by_family.values()),
+        )
+
+    def article(keep_t):
+        return count(
+            (
+                (r["at"], r["mountain"], r["mountain"] and r["close"])
+                for r in cases
+                if r["kind"] == "NV" and (keep_t or r["form"] != "T")
+            ),
+            "reference",
+        )
+
+    external = read(HERE / "external.tsv")
+    return dict(
+        literal=article(False),
+        with_T=article(True),
+        external=count(
+            ((r["item"], r["near"] in M, r["near"] in M and r["follow"] == "yes") for r in external),
+            "external",
+        ),
+    )
+
+
 def run(rows, out):
     cases, result = summary(rows)
     require(
@@ -133,6 +174,7 @@ def run(rows, out):
         == "d014d1723d792be3a66876b17905ae70fa3f2b09393de9df3d45ede858bb0cb2",
         "prediction text changed",
     )
+    result["related_groups"] = sensitivity(cases)
     write(out / "reference.tsv", cases)
     require(read(out / "reference.tsv") == read(HERE / "reference.tsv"), "reference windows changed")
     return result
