@@ -4,6 +4,7 @@
 
 |命令后缀|输入|最容易误读的结果|
 |---|---|---|
+|`study affairs`|extended、凖志印字与拓片，另查《仁先》《弘用》《奴》|[“诸事”](affairs.md)试在 19.23 收尾。第二处的第四字、[字距敏感性](spacing.md)、[形似误报](filter.md)须一起看|
 |`study fortune`|extended，另读《副部署》32|[祸、福之后](fortune.md)试作“常〔带尾〕＋无”。第 33 行的图像检验失败|
 |`study season`|extended 与《副部署》两块|[《详稳》34.17–18](season.md)是唯一近例。两处异字和真伪未决|
 |`study ling`|extended，另校《韩敌烈》《弘用》|[圣宗拟作的借词](ling.md)仍未定。“名”前的[末字对照](endings.md)不能推出普遍性数规则|
@@ -15,7 +16,7 @@
 |`study pair`|raw、gao、pair|核定数字录文相对指定印本的偏差，不能据此断定石上每一笔|
 |`python3 tools/zhun_check.py`|公开大字测量表|三处有补位理由，拟比的字形不等于定字|
 
-前六行在 `python3 -m khitan rebuild` 之后运行，例如 `python3 -m khitan study 119`。位置与页码均可从 [目录](../data/catalog/items.tsv) 追到 [来源](../data/catalog/sources.tsv)。阅读记录要同时考虑待核点和竞争解释。
+各项 `study` 命令在 `python3 -m khitan rebuild` 之后运行，例如 `python3 -m khitan study 119`。位置与页码均可从 [目录](../data/catalog/items.tsv) 追到 [来源](../data/catalog/sources.tsv)。阅读记录要同时考虑待核点和竞争解释。
 
 ## 119 · 可能突出短语范围
 

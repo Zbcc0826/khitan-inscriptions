@@ -44,6 +44,8 @@ python3 -m khitan --db local/demo.sqlite screen --scope example
 
 ## 把新碑作为独立检验
 
+[诸事的对读](affairs.md)需要同时查整块和分写。检查 `affairs_windows` 的原块及左右各两块。先核 `262-244-254`、`262-244-254-341`，再查 `262-244 254`、`262-244 254-341` 和末字 269、252。修饰词保留 174、175 两读。检索程序只对完整原字串报确切模式，残片须另查。旧物《弘用》《奴》《仁先》建议用 `sm30`、`sm32`、`sm33` 作 group。旧录篇按 [documents.tsv](../data/corpus/documents.tsv) 的 holdout 归组。若代理用了新拼法或新分组，应在计数前人工并回。入库前另存可确认的原录和研究者的假说。
+
 ~~~sh
 python3 -m khitan add local/draft.json --check
 python3 -m khitan add local/draft.json

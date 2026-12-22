@@ -1,0 +1,31 @@
+kind	rule	trial	count	works	types	first
+tail	noninitial	269	2	2	2	Xu 47.12 | KL 14.10
+tail	fourth	269	0	0	0	
+tail	pair_end	254-269	0	0	0	
+tail	noninitial	252	4	4	4	Nan 16.30 | Xing 31.26 | Xu 23.38 | Zhong 25.39
+tail	fourth	252	0	0	0	
+tail	pair_end	254-252	0	0	0	
+tail	noninitial	341	979	20	417	Nan 1.45 | Nan 2.9 | Nan 3.1 | Nan 3.10 | Nan 4.15
+tail	fourth	341	215	18	123	Nan 3.1 | Nan 5.28 | Nan 6.8 | Nan 9.1 | Nan 9.43
+tail	pair_end	254-341	23	9	13	Nan 4.18 | Nan 25.47 | Xuan 22.12 | Lang 3.4 | DiX 2.9
+tail	noninitial	348	205	18	68	Nan 3.27 | Nan 5.8 | Nan 7.13 | Nan 22.11 | Nan 30.28
+tail	fourth	348	25	11	20	Nan 30.28 | Xuan 20.7 | Xuan 23.11 | Xuan 24.8 | DiX 25.22
+tail	pair_end	254-348	0	0	0	
+tail	noninitial	349	10	7	10	Nan 17.5 | Nan 32.19 | Shi 14.7 | Ren 15.1 | Ling 19.23
+tail	fourth	349	4	4	4	Nan 32.19 | Xu 44.14 | Gu 12.26 | JU 13.23
+tail	pair_end	254-349	0	0	0	
+tail	noninitial	340	0	0	0	
+tail	fourth	340	0	0	0	
+tail	pair_end	254-340	0	0	0	
+following	whole	309-261-311-222	39	14	1	Nan 7.20 | Nan 8.32 | Hu 34.17 | Xuan 19.7 | Gao 15.24
+following	whole	309-261-288	3	3	1	Nan 37.2 | DiX 23.9 | Xiang 36.6
+following	whole	316-261-311-222	0	0	0	
+following	whole	316-261-288	0	0	0	
+head	whole	262-244-254	1	1	1	Zhong 25.3
+head	whole	172-244-254	0	0	0	
+head	whole	176-244-254	0	0	0	
+head	whole	340-244-254	0	0	0	
+marked	whole	262-244-254-341	0	0	0	
+marked	whole	172-244-254-341	0	0	0	
+marked	whole	176-244-254-341	0	0	0	
+marked	whole	340-244-254-341	0	0	0	

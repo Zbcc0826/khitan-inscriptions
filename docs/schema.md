@@ -177,3 +177,29 @@ WHERE a.original='-' OR a.all215='-';
 |`season_neighbors`、`season_permutations`|`neighbor`、`pick` 为参照框及标签。带 4 的列另含 112 一例。`as_good` 是同等或更佳的重排数。|
 |两组的 `terms`、`survey`、`peak`|查询清单的 `top` 为空时参与检索但不生成汇总。`survey` 为每词每页保留的候选框数，`peak` 为每词汇总排序，`rank` 是跨页名次，`n` 是页内名次。|
 |`season_columns`、`season_distribution`、`season_review`|前二十及两排印页全部候选。`c_` 和 `d_` 指两块的查询、中心、尺寸和分数。`ge3` 表示两块较低分至少为 −3，以此类推。`rank` 连接人工复核，未判为新见证的行不能算确认命中。|
+
+## 大小字“诸事”与字距
+
+[释读](affairs.md)和[测量方法](spacing.md)对应 27 张 `affairs_` 表。数据库名称在 [database.py](../khitan/database.py) 登记，文件见[大字与小字对照表](../data/studies/affairs/bridge.tsv)。原字和位置以文本存储，依数值排序请显式转换。`at` 为版次行位，不可按浮点数解析。
+
+|文件名去掉 .tsv|用途|
+|---|---|
+|large、bridge、windows、preceding|凖志相关印字的所有邻位、两种文字的整块检索、冻结小字上下文及前置修饰语用例。前缀和独立整块分开统计。|
+|tails、sensitivity、alternatives|词干后恰好两字的结尾，改变对照词干或排除作品组，末字或近形的替换。`noninitial` 为长度至少二且以所列原字结束，`fourth` 只收恰好四原字的完整块。|
+|terms、survey、peak、review|扫描词表、20 个查询逐页留存数、前列识别结果、长短形各前 20 处人工复查。`x,y,size` 为 PDF 点，中心和原字尺度。|
+|cuts、frames、slots|手选区域、上下文和核对材料、在原裁框及周围 24 种裁法下的分类排名。`trial` 只是待检编号。|
+|boxes、lines|核图框、原刊横线。页码从 1 起，框为 PDF 左上原点的 x0,y0,x1,y1。|
+|gaps、calibration、segments、boundaries、repeats|印本紧排宽排与拓片间距，分行次序一致率，全碑候选窗口，指定起点比较，重复三字串的成对结果。净空及中心距单位为像素。|
+|blanks、stability、held|135 组参数每处得分、按目标行外的排空排序、逐行再留出。`test2` 为成对比较分数的两倍，除以两倍 `test_pairs` 得该行得分。|
+|visual、split、neighbors|近形排名、二对七的全部划分、不同最低例数下相互选中的数量。`ink` 为拓片，`print` 为印字。|
+
+另有 `shape_filter` 与 `shape_filter_counts`，详见[字形筛选](filter.md)。试查正文行号、重复来源与未通过项可用以下 SQL。
+
+~~~sql
+SELECT test, large, "at", small, small_n, examples FROM affairs_bridge;
+SELECT "at", n, series, score, better, tied, windows
+FROM affairs_boundaries WHERE method='net' ORDER BY "at", CAST(n AS INTEGER);
+SELECT id, top, COUNT(*) AS votes
+FROM affairs_slots WHERE id IN ('Nu','Nu24') AND slot='4'
+GROUP BY id, top;
+~~~

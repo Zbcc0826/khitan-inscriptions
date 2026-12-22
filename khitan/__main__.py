@@ -71,6 +71,7 @@ def parser():
             "nu",
             "gather",
             "ling",
+            "affairs",
             "fortune",
             "season",
             "all",

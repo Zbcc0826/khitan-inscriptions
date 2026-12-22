@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "Zbcc0826"
   - name: "Codex（契丹文字破译项目）"
-version: "0.3.0"
+version: "0.3.1"
 date-released: 2026-12-23
 repository-code: "https://github.com/Zbcc0826/khitan-inscriptions"
 license-url: "https://github.com/Zbcc0826/khitan-inscriptions/blob/main/LICENSE"

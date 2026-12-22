@@ -63,7 +63,7 @@ def process(pages, folder, words):
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("study", choices=["virtue", "fortune", "season"])
+    cli.add_argument("study", choices=["virtue", "fortune", "season", "affairs"])
     cli.add_argument("--reuse", action="store_true", help="Read local field.tsv.")
     args = cli.parse_args()
     base = DATA / "studies" / args.study

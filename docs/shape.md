@@ -6,6 +6,8 @@ Zbcc0826 与 Codex（契丹文字破译项目）　·　2026 年 12 月 22 日
 
 [事先固定的单字比较](https://github.com/Zbcc0826/khitan-inscriptions/blob/d6b98e9a1e7ce0cd1db56fce1384d6aa7537d034/docs/shape-plan.md) · [一处实际提出的异读](jing.md) · [单字逐题表](../data/studies/shape/single.tsv) · [离线复查脚本](../tests/test_shape.py)
 
+后续的[三字体一致性筛选](filter.md)记录哪些题目看起来特别可靠却仍然出错，以及怎样在[“诸事”对读](affairs.md)中转向检验词形。
+
 ## 一　有两个不同的“國”
 
 先看《耶律凖墓志》。[原刊 220–221 页](https://real.mtak.hu/56023/1/062.2017.70.2.5.pdf#page=4)和[附录第一行](https://real.mtak.hu/56023/1/062.2017.70.2.5.pdf#page=28)把国号和国公爵号都译成含“國”的汉语，两个位置却是不同的字。

@@ -45,6 +45,10 @@ The [proposed reading](fortune.md) links two blocks after “misfortune and bles
 
 The public SQLite file already includes all `fortune_*` and `season_*` tables. After adding your own witness, inspect `season_pairs` in the JSON output of `screen --scope added`. Each match has five signs followed by four, with at most one substitution per block relative to the UMR sequence. `c_pos` and `d_pos` are one-based. Check missing text, the original plate and reused source editions before counting a match.
 
+## Where does “matters” end?
+
+Wu, Jiruhe and Peng already glossed both passages as “matters”. We tentatively align Zhun 19.21–23 with `262-244-254` and 30.23–26 with `262-244-254-341`. The proposed boundary after the third sign is more robust than the reading of the fourth. See the [comparison](affairs.md), [spacing measurements](spacing.md) and [shape filter](filter.md). Run `python3 -m khitan study affairs` after rebuilding, or `python3 -m unittest discover -s tests -p test_affairs.py` offline. For new small-script data inspect `affairs_windows` and `hits`. Count Hongyong, Nu, Renxian and Zhonggong as previously inspected even when using new editions. Match the large-script forms visually across editions. Private codes are local to the source font.
+
 ## Add an independent witness
 
 Copy [small.json](../examples/small.json) or [large.json](../examples/large.json) into `local/` and replace the synthetic example. Use a new `id` and the same `group` for a re-edition of the same object. Set `scope` to `excerpt` or `full` for actual text. Preserve an edition, locator, attribution and rights. A new object may omit `item`. One array element is one written block or one large-script position.

@@ -1,0 +1,12 @@
+test	large	large_n	at	small	small_n	works	examples
+affairs3	E49C E699 E846	1	19.21–19.23	262-244-254	1	1	Zhong 25.3
+affairs4	E49C E699 E846 E600	1	30.23–30.26	262-244-254-341	0	0	
+years	E518 E69C	1	35.3–35.4	122-244	21	11	Nan 26.20 | Nan 32.12 | Nan 38.23 | Hu 15.38 | Hu 20.18 | Hu 31.38 | Xiang 14.24 | Xiang 35.22 | Dao 29.29 | Xing 23.2 | Xing 30.7 | Xu 21.36 | Xu 63.13 | Zhong 3.30 | Zhong 19.26 | JU 9.33 | JU 25.21 | KL 9.29 | PU 5.26 | PU 18.34 | Ye 7.5
+years_marked	E518 E69C E600	1	19.31–19.33	122-244-341	7	5	Hu 25.41 | Xing 17.5 | Zhong 8.18 | Zhong 10.24 | JU 27.16 | PU 4.10 | PU 20.17
+titles	E79D E69C	1	12.38–12.39	339-235-244	8	5	Shi 8.4 | Shi 10.9 | Gao 14.29 | Zhong 21.9 | Zhong 42.36 | JU 18.34 | JU 43.6 | KL 6.17
+titles_marked	E79D E69C E600	1	31.13–31.15	339-235-244-341	9	7	Nan 12.18 | Hu 3.22 | Hu 8.20 | Shi 10.6 | DiX 14.5 | DiX 20.18 | Xiang 12.3 | JU 22.56 | PU 7.39
+generations_marked	E760 E69C E600	1	35.5–35.7	251-154-244-341	1	1	JU 44.37
+days	E2E7 E5E3 E600	1	25.39–26.2	159-222-341	1	1	JU 29.52
+matters_short	E49C E699	2	19.21–19.22 | 30.23–30.24	262-244	3	2	Dao 30.12 | Zhong 41.28 | Zhong 46.14
+matters_no_d	E49C E699 E600	0		262-244-341	0	0	
+simple_marked	E49C E600	1	25.19–25.20	262-341	4	4	Hu 22.3 | Shi 10.4 | PU 21.38 | Ye 6.26

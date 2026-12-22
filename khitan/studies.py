@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from . import burial, doubles, endings, focus, fortune, gather, ling, mask, nu, season
+from . import affairs, burial, doubles, endings, focus, fortune, gather, ling, mask, nu, season
 from .core import APP, CORPUS, LOCAL, position, read, require, write
 from .database import load_layer
 from .query import concordance, corpus
@@ -119,6 +119,7 @@ def run(name):
         "children": child_study,
         "343": double_study,
         "119": focus_study,
+        "affairs": lambda out: affairs.run(load_layer("extended"), out),
         "fortune": lambda out: fortune.run(load_layer("extended"), out),
         "season": lambda out: season.run(load_layer("extended"), out),
         "ling": lambda out: ling.run(load_layer("extended"), out),
@@ -135,6 +136,9 @@ def screen(con, scope="added", doc=None):
     rows = corpus(con, "small", scope, doc)
     work = {d["holdout"] for d in read(CORPUS / "documents.tsv")}
     work.add("UMR")  # Manually inspected source used to form a hypothesis outside the frozen corpus.
+    work.update(
+        {"Hong", "Nu", "sm30", "sm32", "sm33", "Renxian", "D.CAL"}
+    )  # Also inspected in published plates.
     groups = sorted({r["holdout"] for r in rows})
     hits = {}
     for key in (
@@ -170,6 +174,15 @@ def screen(con, scope="added", doc=None):
         "151-081-189 335-277",
         "151-082.1-189 335-277",
         "368 279-354",
+        "262-244-254",
+        "262-244-254-341",
+        "262-244 254",
+        "262-244 254-341",
+        "133-051-174 262-244-254",
+        "133-051-175 262-244-254",
+        "340-244-254-341",
+        "262-244-254-269",
+        "262-244-254-252",
         "247-224-254-080-140",
         "067-366-349-348",
         "247-224-?-080-140 067-366-?-348",
@@ -183,6 +196,7 @@ def screen(con, scope="added", doc=None):
         eligible_new_groups=sorted(set(groups) - work) if scope != "example" else [],
         hits=hits,
         season_pairs=season.screen(rows),
+        affairs_windows=list(affairs.windows(rows)),
         ending_windows=list(endings.contexts(rows)),
         ling_windows=list(ling.windows(rows)),
         gather_windows=list(gather.observations(rows)),

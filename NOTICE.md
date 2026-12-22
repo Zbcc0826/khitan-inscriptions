@@ -45,3 +45,5 @@ Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契
 [单块排列模型](docs/block.md)另用 `al116` 的三篇标框训练。发布的是自训权重及模型输出的数值、定位和人工复核记录。[四德检验](docs/virtue.md)沿用上面的来源和《全辽文》快照。新列书目与原文页号见[来源表](data/catalog/sources.tsv)和[逐件索引](data/catalog/links.tsv)。短语、出处和不同释读各归原作者。
 
 [祸福、四时对读](docs/fortune.md)沿用以上原件和识图模型。排写图 [fortune.svg](docs/fortune.svg) 按 Noto Serif Khitan Small Script 生成，见 [OFL](licenses/Noto-OFL.txt) 和[排版脚本](tools/figure_fortune.py)。[来源表](data/catalog/sources.tsv)的 `mkCognates、mkSeg、mkVar、mkLoans、mkUses` 指向大竹昌巳研究的第三方转录。`ShuCai、Sun6、ChenWX22` 仅为汉文比较材料。两组[检验](docs/season.md)的数字、图像框、表述和假说是本项目成果。相同旧说、书影、目录、原文及字体权利按原来源处理。
+
+[“诸事”断词](docs/affairs.md)沿用上述原刊、字表及字体。另核即实 1991 的《乣邻墓志》校抄本、陈乃雄与杨杰 1999、石金民与于泽民 2001、刘凤翥与清格勒 2003、丰田五郎及大竹昌巳、武内康则的研究。[原刊索引](data/catalog/sources.tsv)对应 al302、al262、al408、al350、Toyoda15、al610、al644。字距、位置、模型输出、人工核查说明和对读假说由本项目整理。示意图 [affairs.svg](docs/affairs.svg) 按 [Noto 字形](licenses/Noto-OFL.txt) 由[脚本](tools/figure_affairs.py)排写。原图和完整录文不随本次发布。

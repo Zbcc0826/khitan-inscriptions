@@ -29,6 +29,7 @@ STEPS = {
         ("single", "hsingle"),
         ("map", "hmap"),
         ("loan", "hloan"),
+        ("filter", "hgate"),
     ],
     "phrases": [
         ("phrase", "hphrase"),
