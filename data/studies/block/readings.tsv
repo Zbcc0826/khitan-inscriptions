@@ -1,0 +1,44 @@
+no	position	after	ref	page	n	key	location	kind	note
+1	1	2	al450	254	1	sm12	Hu 36.18	indexed	同第 2 项，同一碑只计一次。
+2	2	46	al448	16	1	sm12	Hu 36.18	indexed	同第 1 项，另一印本。
+3	3	69	al116	550	1	sm07	Xuan 27.7	indexed	前有以 119 起首的长式，两处不能合并。
+4	4	41	al456	137	1			component	横排引词，右有分形。
+5	5	75	al116	531	2	sm04	Dao 31.1	indexed	接前一行的 262。
+6	6	76	al116	513	1	sm06	Ren 24.3	indexed	前为 280、262。
+7	7	68	al116	615	1	sm23	Zhong 34.8	indexed	前为 026、262。
+8	8	78	al378	4	1	sm26	Nan 15.1	indexed	《南》第 15 行。
+9	9	63	al448	21	1	sm12		component	右有分形。
+10	10	81	al116	543	1			pagination	中文页码。
+11	11	33	al428	17	1	sm16	梁王 16	external	《梁国王》16 第一续栏末，接四德。要跨排印栏读下去。
+12	12	74	al302	2	1	sm33	仁先 2	external	上一块似 133-140，不并作 133-018。
+13	13	56	al456	87	1			discussion	讨论原字的引例，非连续碑文。
+14	14	55	al116	520	1	sm04	道宗盖	vertical	大、中央附近。下方另排 097 形，与本文单写不同。
+15	15	21	al450	205	1			component	旁边还有同组笔画。
+16	16	3	al450	223	1			component	旁边还有同组笔画。
+17	17	17	al450	196	1			component	旁边还有同组笔画。
+18	18	153	al116	633	1			pagination	中文页码。
+19	19	43	al450	192	2			component	旁边还有同组笔画。
+20	20	199	al408	4	3	sm32		other	折线形，暂排除。
+21	21	203	al116	613	2			pagination	中文页码。
+22	22	205	al116	533	3			pagination	中文页码。
+23	23	51	al456	111	3			component	旁边还有同组笔画。
+24	24	215	al116	514	2			pagination	中文页码。
+25	25	35	al450	185	1			component	旁边还有同组笔画。
+26	26	186	al2	146	1			other	带下伸笔，暂排除。
+27	27	232	al2	215	1			other	版边残墨，字不明。
+28	28	14	al450	239	1			component	旁边还有同组笔画。
+29	29	8	al450	252	1			component	旁边还有同组笔画。
+30	30	241	al420	5	5			other	点画不足，暂排除。
+31	31	34	al450	265	1			component	旁边还有同组笔画。
+32	32	258	al408	5	3	sm32		other	折线形，暂排除。
+33	33	84	al366	4	1			other	下连笔画，字不明。
+34	34	37	al450	188	2			component	旁边还有同组笔画。
+35	35	25	al450	193	1			component	旁边还有同组笔画。
+36	36	117	al366	3	2			other	残线，暂排除。
+37	37	94	al366	8	2			other	下接笔画，非独写。
+38	38	120	al450	235	1			component	旁边还有同组笔画。
+39	39	77	al302	4	1	sm33	仁先 38	external	与大竹 2018 例 6 对照。前为 133-018 一类，后为 251-327。
+40	40	292	al116	585	3			pagination	中文页码。
+41		1	al450	220	1	sm43		component	两列间隔宽，119 与右边的 262 同块。
+42		163	al272	31	1	sm03	副部署 50	vertical	题署中逐原字纵排，至少不能凭间距确定它是一个词。
+43		87	al116	627	1	so07	玉杯	other	形近，331 等仍需比较。

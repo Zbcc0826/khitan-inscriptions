@@ -2,7 +2,7 @@
 
 This is a working edition with testable hypotheses. **This project does not accept participation by Claude or Claude-backed tools.** Read the [agent guide](../AGENTS.md), [contribution policy](../CONTRIBUTING.md), [license](../LICENSE) and [third-party notices](../NOTICE.md) first.
 
-Run from the repository root using Python 3.10 or later. The public database contains 221 inventory entries, 627 sources, 1,038 links, 249 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
+Run from the repository root using Python 3.10 or later. The public database contains 221 inventory entries, 636 sources, 1,073 links, 249 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
 
 ~~~sh
 python3 -m khitan verify
@@ -72,3 +72,7 @@ Use [the 470-sign search tool](tiles.md) with your own PDF. Install `requirement
 ### Names and appointments
 
 [What did the emperor have composed?](ling.md) compares a fragment with parallel passages elsewhere. The new loan interpretation failed its narrow prediction. See [endings](endings.md) for variant spellings, competing analyses and all rejected windows. After building the extended layer, run `python3 -m khitan study ling`. For the visual checks, the optional tools `ling_rows.py` and `ling_align.py` use requirements-vision, and `ling_vision.py` and `ling_scan.py` use requirements-finder. When importing new records, examine `ling_windows` and `ending_windows` in the `screen` output. Do not normalize away editorial supplements or line breaks.
+
+### From a solitary sign to a phrase
+
+Use [the single-sign reranker](block.md) on the output of `tools/tiles_scan.py`. It reduced the review burden from 113 to 35 boxes for 28 labelled occurrences of two signs in three texts. No positive 119 occurred in those test pages. [The Prince of Liang, line 16](virtue.md) has 119 after the established phrase ‘four virtues’. Restoring ‘all present’ across a print column break is tentative. The planned five-virtue parallel failed. Run `python -m unittest discover -s tests -p test_virtue.py` to check coverage and duplicate handling.

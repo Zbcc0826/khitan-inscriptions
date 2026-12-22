@@ -1,0 +1,19 @@
+variant	group	targets	windows	found	ap	at28	at50	at87	all_at
+visual	all	28	1365	28	0.576746	14	22	27	113
+visual	Gu	5	280	5	0.488095	5	5	5	21
+visual	Ling	3	315	3	0.755556	3	3	3	5
+visual	Xu	20	770	20	0.640569	15	18	20	76
+visual	025	0	273	0		0	0	0	
+visual	026	14	273	14	0.951953	14	14	14	18
+visual	119	0	273	0		0	0	0	
+visual	262	14	273	14	0.437553	10	13	14	74
+visual	280	0	273	0		0	0	0	
+adjusted	all	28	1365	28	0.930654	24	28	28	35
+adjusted	Gu	5	280	5	0.778333	5	5	5	8
+adjusted	Ling	3	315	3	1.0	3	3	3	3
+adjusted	Xu	20	770	20	0.982217	20	20	20	24
+adjusted	025	0	273	0		0	0	0	
+adjusted	026	14	273	14	1.0	14	14	14	14
+adjusted	119	0	273	0		0	0	0	
+adjusted	262	14	273	14	0.8571	14	14	14	21
+adjusted	280	0	273	0		0	0	0	

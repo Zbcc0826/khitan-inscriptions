@@ -72,7 +72,7 @@ def tpl(n):
     ]
 
 
-def one(smap, word, w, shape):
+def one(smap, word, w, shape, limit=7):
     dxdy = tpl(len(word))
     h, wi = shape
     dx = max(x for x, y in dxdy)
@@ -90,13 +90,14 @@ def one(smap, word, w, shape):
     mask = (score == cv2.dilate(score, np.ones((9, 9), np.uint8))) & (score > -8)
     j, i = np.nonzero(mask)
     vals = score[j, i]
-    order = np.argsort(-vals, kind="stable")[:9]
+    order = np.argsort(-vals, kind="stable")[: limit + 2]
     return [
         (float(vals[q]), (14 + 4 * (i[q] + dx)) / w, (14 + 4 * (j[q] + dy0)) / w, 18 / w) for q in order
     ]
 
 
-def search(pg, model, words, widths):
+def search(pg, model, words, widths, limit=7):
+    require(1 <= limit <= 128, "Set limit in 1..128")
     targets = {v: v.split("-") for v in words}
     ic = sorted({t for w in targets.values() for t in w})
     ids = [idx[v] for v in ic]
@@ -110,7 +111,7 @@ def search(pg, model, words, widths):
         m = maps(u, model, ids)
         signs = {k: clean(t) for k, t in zip(ic, m)}
         for word, parts0 in targets.items():
-            raw[word] += one(signs, parts0, target / pg.rect.width, m.shape[1:])
+            raw[word] += one(signs, parts0, target / pg.rect.width, m.shape[1:], limit)
     out = {}
     for word, rs in raw.items():
         keep = []
@@ -118,7 +119,7 @@ def search(pg, model, words, widths):
             if any((x - x0) ** 2 + (y - y0) ** 2 < (0.98 * max(b, b0)) ** 2 for _, x0, y0, b0 in keep):
                 continue
             keep.append(tuple(round(float(z), 3) for z in (s, x, y, b)))
-            if len(keep) >= 7:
+            if len(keep) >= limit:
                 break
         out[word] = keep
     return out

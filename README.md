@@ -16,6 +16,8 @@
 
 [读完整论证](docs/119.md) · [查三处及两个对照](data/studies/119/head262.tsv) · [看一次没命中的预测](docs/119.md#哪些证据会让这个解释失败)
 
+**换成“四德”，后面还能接同一个字吗？** [《梁国王》第 16 行](docs/virtue.md)的“四德”正好接 119。要看再下一块，还得换一栏。“四德兼备”有汉语近例，换到《仁先》预测“五德兼备”却未命中。
+
 ## 葬地究竟写在哪几个字里
 
 《故耶律氏铭石》写到宰相，《镇国上将军墓志》写到“诸翁”，随后两块字相同，后面都接“掩闭”。在《耶律永宁郎君墓志铭》里，邻近“父太师之”的一块有疑字。三处能否合读为“某人安葬的地方”？[对照字形、读法和反例](docs/burial.md) · [八篇表外核验](data/studies/burial/external.tsv)
@@ -40,6 +42,8 @@
 
 把《全辽文》的用字和两件辽代汉文拓片分开，用卷积网络试着从图像预测用法。模型能从 3,022 个汉字里找回 18 个大字的直接借写。仍须防一个陷阱，文书组把“國公”猜对，换掉第一个字，399 次里还有 298 次猜对。[读实验和失败案例](docs/shape.md) · [查逐题名次](data/studies/shape/learn.tsv)
 
+要筛出单写的原字，可以再用[字块边界模型](docs/block.md)。在三篇检验材料里，找全 28 处需要翻看的框从 113 个降到 35 个。只测到了 026 和 262，异版和字形相近的页码仍会干扰判断。
+
 ## 从哪里开始
 
 |想做的事|可以先看|
@@ -58,7 +62,7 @@
 | 内容 | 规模 | 入口 |
 | --- | ---: | --- |
 | 实物、分目与对照条目 | 221 | [逐件目录](data/catalog/items.tsv) · [缺项](data/catalog/missing.tsv) · [同物关系](data/catalog/relations.tsv) |
-| 文献及其他来源 / 逐件引据 | 627 / 1,038 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
+| 文献及其他来源 / 逐件引据 | 636 / 1,073 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
 | 影像著录 | 249 | [出处、作者、许可、摘要](data/catalog/images.tsv) |
 | 小字可重建底本 | 25 个文本单元、21 个分组 | [文本](data/corpus/documents.tsv) · [七版校验值](data/corpus/snapshots.tsv) |
 | 逐处校勘记录 | 2,325 | [改动表](data/apparatus/changes.tsv) · [《韩高十墓志》九例](data/apparatus/gao9.tsv) · [174 与 175](data/apparatus/pair_audit.tsv) |

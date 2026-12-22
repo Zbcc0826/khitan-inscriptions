@@ -39,3 +39,7 @@ Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契
 ## 萧太师残石与异拼
 
 [版次表](data/studies/ling/inputs.tsv)锁定大竹昌巳论文、大竹博士论文相关表的第三方转录及所用各印本。图文归原作者及权利人。另参见[各例页码](data/studies/ling/comparisons.tsv)、[扫页清单](data/studies/gather/pages.tsv)及[目录来源](data/catalog/sources.tsv)。本项目公开对位位置、必要的短例、异读与判据。原刊整页、旧字库的字符流、裁片及派生的本地修订表不随仓库分发。模型读数和本项目的修订均不代表原作者的认可。陶金文中的两枚藏印只录来源、元数据和辨认说明。
+
+## 独写原字与四德
+
+[单块排列模型](docs/block.md)另用 `al116` 的三篇标框训练。发布的是自训权重及模型输出的数值、定位和人工复核记录。[四德检验](docs/virtue.md)沿用上面的来源和《全辽文》快照。新列书目与原文页号见[来源表](data/catalog/sources.tsv)和[逐件索引](data/catalog/links.tsv)。短语、出处和不同释读各归原作者。

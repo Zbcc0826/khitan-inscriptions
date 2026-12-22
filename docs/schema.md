@@ -147,3 +147,16 @@ WHERE a.original='-' OR a.all215='-';
 - `ling_endings` 的 `rect` 依次是左、上、右、下，`scale` 为栅格化倍率。`printed` 是倒数第二和末位的读数，`ling_rank` 按 `id` 相连，`rank1/rank2` 为两个读数各自的名次。
 - `ling_suffixes` 保留电子表的原读、原分块与后词。`ling_witnesses` 保存另三处引例及纸本读法，`base` 缺时从 `form` 补作对照。`ling_agreement` 只对后词同形且不同 `item` 的位置配对。
 - `ling_frames` 和 `ling_review` 的联合键是 `ref/page/word/n`。`word` 是查询式，`n` 是页内排名。`where` 为定位提示，不能代替主表的行列号。`category` 中 `test` 才是可判新例。本次没有此类行。`after` 中的 `other` 指已排除四种指定后项，空白表示不作后词判定。
+
+## 单块重排和四德检验
+
+位置以 PDF 点计，左上为原点，页码从 1 起。每个表可在 `data/studies/` 下按表名前缀和文件名找到，权重表除外，数据库不收录权重。
+
+|表|说明|
+|---|---|
+|`block_dev`、`block_test`、`block_scores`|[单原字检验](block.md)。`logit` 为邻域网络输出，`combined` 为合分。`target` 只记命中参考框的位置号，同篇同位置只计首个。`ap` 为平均精度，`all_at` 是收齐需翻看的框数。|
+|`block_field`、`block_first`|`before`、`after` 是对 119 的两次全体排序，`first` 为选看的子表，`ref,page,n` 对应原件、PDF 页和页内候选号。|
+|`block_lateral`、`block_sides`、`block_ink`、`block_readings`|`ink` 为两侧墨量大者，未量留空。`penalty` 为乘数。`rule,position` 为另一次排名的规则和次序。`key,location,kind,note` 为目录号、定位、人工分类及说明。|
+|`virtue_windows`、`virtue_chinese`、`virtue_counts`|[四德](virtue.md)的相邻两块与汉文对照。`at` 按小字版次行号和列内次序。`vol,piece,span,char` 依次为卷、篇、连续汉字段和段中字位。`family` 标家族复用，`control` 标世系表。`excluded` 单列留出的两篇哀册。|
+|`virtue_pairs`|`family` 区分三种相邻查询，`left,n1,x,y,b` 和 `right,n2,xx,yy,bb` 为两组候选的编号串、原排名、中心与估计原字大小。`rank` 为页内同类排名。|
+|`virtue_terms`、`virtue_survey`、`virtue_peak`、`virtue_review`|`top` 留空仅参与计算，0 保留正分，正整数保留全库前若干。`windows` 为每页返回的框数。按 `word,rank` 接人工记录，`group` 相同按同一处计。`class=longer` 表示还有尾原字。|

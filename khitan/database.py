@@ -100,6 +100,8 @@ for study, tables in (
     ),
     ("finder", ("classes", "pages", "anchors")),
     ("tiles", ("hold", "hold_scores", "anchors", "samples", "search", "cuts")),
+    ("block", ("dev", "test", "scores", "first", "field", "lateral", "sides", "ink", "readings")),
+    ("virtue", ("windows", "chinese", "counts", "pairs", "terms", "survey", "peak", "review")),
     ("jing", ("witnesses", "recut", "signctrl", "signtest")),
     (
         "shape",
