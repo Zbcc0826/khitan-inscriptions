@@ -1,0 +1,16 @@
+id	reference	pdf	address	role	value	limit
+J1	WuZhun	4-5,28,35	1.36	target	E59A A1644	旧释晋存疑。字心较模糊。
+J2	WuZhun	30,35	9.30	comparison	E59A A1644	前一京名未定。不能与两处中京等量作为已知义训练。
+J3	WuZhun	30,35	10.20	comparison	E59A A1644	中京。与14.20同碑且有重复语串。
+J4	WuZhun	30,35	14.20	comparison	E59A A1644	中京。和10.20同一印字。
+S1	WuZhun	4-5,28,35	1.39	alternative	E599 A1643	习撚首字。在分类对照中与目标相隔三位。
+S2	WuZhun	32,35	25.15	alternative	E599 A1643	习撚首字。与1.39同一印字。
+Q23	al328	20	23	parallel	上京于	检索引导来自 N4631 第271页首行。查上京于的京字。
+C8	al360	16	8	parallel	上京	录文字表和拓影版本分列。见 N4631 第305页。
+C16	al360	17	16	parallel	东京	同碑对照。见 N4631 第305页。
+HQ	al382	1	11	spelling	334-303	首刊标作景。与后来荆山的分析分列。双页PDF右半幅。
+HU	al450	254	37.29	spelling	334-303	旁注景。材料真伪受质疑且可能套用成句。
+HZ	al450	235-255	13.18-19	spelling	162-067-345 334-303-140	京的末尾另有140。不能当作两个完全相同的块。
+GA	RTref1	170	23.21-22	spelling	092-236 334-303-140	高氏。第二块末尾另有140。独立于胡志。
+XU1	al116	565-587	8.14-15	alternative	244-018 334-262	小字拼写校验。不据字串在秦和晋之间定夺。
+XU2	al116	565-587	46.9-10	alternative	244-018 334-262	同碑同类对照。
