@@ -83,6 +83,7 @@ for study, tables in (
             "slots",
             "preceding",
             "alternatives",
+            "lengths",
             "frames",
         ),
     ),

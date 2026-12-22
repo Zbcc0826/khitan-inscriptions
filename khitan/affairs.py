@@ -162,6 +162,31 @@ def alternatives(rows):
                 )
 
 
+def lengths(rows):
+    """Does the apparent support for 254-341 extend to blocks of size four?"""
+    seq = [(r, complete(r).split("-")) for r in rows if "-" in complete(r)]
+    for n in [0, *sorted({len(parts) for _, parts in seq})]:
+        pool = [(t, v) for t, v in seq if not n or len(v) == n]
+        selected = [(t, v) for t, v in pool if v[-2] == "254"]
+        counts = defaultdict(int)
+        for _, parts in selected:
+            counts[parts[-1]] += 1
+        by_count = sorted(counts.items(), key=lambda x: (-x[1], x[0]))
+        yield dict(
+            size=n or "all",
+            total=len(pool),
+            all341=sum(v[-1] == "341" for _, v in pool),
+            before254=len(selected),
+            types=len({t["num"] for t, _ in selected}),
+            works=len({t["work"] for t, _ in selected}),
+            end341=counts["341"],
+            end269=counts["269"],
+            end252=counts["252"],
+            endings=" ".join(f"{k}={v}" for k, v in by_count),
+            examples=" | ".join(f"{at(t)} {v[-1]}" for t, v in selected) if n else "",
+        )
+
+
 def tables(rows):
     rows = list(map(normalize, rows))
     all_words = defaultdict(list)
@@ -233,6 +258,7 @@ def tables(rows):
     return dict(
         preceding=left,
         alternatives=list(alternatives(rows)),
+        lengths=list(lengths(rows)),
         large=spans,
         bridge=joined,
         windows=w,

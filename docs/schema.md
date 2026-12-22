@@ -186,6 +186,7 @@ WHERE a.original='-' OR a.all215='-';
 |---|---|
 |large、bridge、windows、preceding|凖志相关印字的所有邻位、两种文字的整块检索、冻结小字上下文及前置修饰语用例。前缀和独立整块分开统计。|
 |tails、sensitivity、alternatives|词干后恰好两字的结尾，改变对照词干或排除作品组，末字或近形的替换。`noninitial` 为长度至少二且以所列原字结束，`fourth` 只收恰好四原字的完整块。|
+|lengths|按完整多字块的原字数分组。`total、all341` 计全部及末字 341。`before254` 计倒数第二字为 254，`types、works` 计该子集的字形序列数与作品组数。`end341、end269、end252` 只计该子集。`endings` 列全部末字及次数，`examples` 按位置列末字，`all` 汇总各长度。|
 |terms、survey、peak、review|扫描词表、20 个查询逐页留存数、前列识别结果、长短形各前 20 处人工复查。`x,y,size` 为 PDF 点，中心和原字尺度。|
 |cuts、frames、slots|手选区域、上下文和核对材料、在原裁框及周围 24 种裁法下的分类排名。`trial` 只是待检编号。|
 |boxes、lines|核图框、原刊横线。页码从 1 起，框为 PDF 左上原点的 x0,y0,x1,y1。|

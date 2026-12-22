@@ -88,6 +88,27 @@ class Affairs(unittest.TestCase):
         self.assertEqual([k for k in alt if alt[k]], ["254-341"])
         self.assertEqual(alt["254-341"], 23)
 
+    def test_length_control(self):
+        rows = index(table("lengths"), "size")
+        all_sizes = rows.pop("all")
+        for key in ("total", "all341", "before254", "end341", "end269", "end252"):
+            self.assertEqual(sum(int(t[key]) for t in rows.values()), int(all_sizes[key]))
+        for n, t in rows.items():
+            pairs = t["examples"].split(" | ") if t["examples"] else []
+            counter = Counter(p.rsplit(" ", 1)[-1] for p in pairs)
+            self.assertEqual(len(pairs), int(t["before254"]))
+            self.assertEqual(
+                counter, {k: int(v) for k, v in (x.split("=") for x in t["endings"].split())}
+            )
+            for k in ("341", "269", "252"):
+                self.assertEqual(counter[k], int(t["end" + k]))
+        self.assertEqual((all_sizes["before254"], all_sizes["end341"]), ("161", "23"))
+        self.assertEqual([rows[n]["end341"] for n in "2345"], ["1", "18", "0", "4"])
+        four = rows["4"]
+        self.assertEqual([four[k] for k in ("total", "all341", "before254")], ["2356", "215", "29"])
+        self.assertEqual([four[k] for k in ("end341", "end269", "end252")], ["0", "0", "0"])
+        self.assertEqual((four["types"], four["endings"].split()[0]), ("16", "080=17"))
+
     def test_no_join_across_holes(self):
         def one(slot, num, ok="1", doc="Ref"):
             return dict(doc=doc, line=1, slot=slot, edition=1, num=num, ok=ok, holdout="Ref")
