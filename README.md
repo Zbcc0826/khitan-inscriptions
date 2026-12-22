@@ -16,6 +16,10 @@
 
 [读完整论证](docs/119.md) · [查三处及两个对照](data/studies/119/head262.tsv) · [看一次没命中的预测](docs/119.md#哪些证据会让这个解释失败)
 
+## 葬地究竟写在哪几个字里
+
+《故耶律氏铭石》写到宰相，《镇国上将军墓志》写到“诸翁”，随后两块字相同，后面都接“掩闭”。在《耶律永宁郎君墓志铭》里，邻近“父太师之”的一块有疑字。三处能否合读为“某人安葬的地方”？[对照字形、读法和反例](docs/burial.md) · [八篇表外核验](data/studies/burial/external.tsv)
+
 ## 从哪里开始
 
 |想做的事|可以先看|
@@ -44,6 +48,8 @@
 公开数据以 UTF-8 TSV 保存，克隆后即可编译为 SQLite。受限书影、论文全文、OCR、字体及他人整套录文均不随库打包。若需连续的小字语料，可在本地从三份锁定来源恢复，并逐版核对校验值。上游与原刊出处见 [NOTICE.md](NOTICE.md)。
 
 ## 先查一条记录
+
+葬地实验已在主分支提供。初版 v0.1.0 未包括此项。
 
 [下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.1.0/khitan-inscriptions-v0.1.0.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
 
@@ -77,6 +83,7 @@ python -m khitan build --layer extended
 python -m khitan --pretty search "280 262 119" --across
 python -m khitan search "?-108-254 311-151-290"
 python -m khitan freq --width 2 --limit 10
+python -m khitan study burial
 python -m khitan study all
 python -m unittest discover -s tests
 ~~~

@@ -4,13 +4,14 @@
 
 |命令后缀|输入|最容易误读的结果|
 |---|---|---|
+|`study burial`|extended|[葬地句](burial.md)的词序有表外支持。两块合指旧葬处是候选，P 单独指茔地的证据较弱|
 |`study 119`|extended|三处共同短语支持一个待验的功能候选，语义仍有替代解释|
 |`study children`|gao|恢复缺字的依据强于“居丧的子女”这一译法|
 |`study 343`|base、top1、full|四块间隔的修辞结构较稳定，不能单独推出 343 的读音或精确词义|
 |`study pair`|raw、gao、pair|核定数字录文相对指定印本的偏差，不能据此断定石上每一笔|
 |`python3 tools/zhun_check.py`|公开大字测量表|三处有补位理由，拟比的字形不等于定字|
 
-前四行在 `python3 -m khitan rebuild` 之后运行，例如 `python3 -m khitan study 119`。位置与页码均可从 [目录](../data/catalog/items.tsv) 追到 [来源](../data/catalog/sources.tsv)。阅读记录要同时考虑待核点和竞争解释。
+前五行在 `python3 -m khitan rebuild` 之后运行，例如 `python3 -m khitan study 119`。位置与页码均可从 [目录](../data/catalog/items.tsv) 追到 [来源](../data/catalog/sources.tsv)。阅读记录要同时考虑待核点和竞争解释。
 
 ## 119 · 可能突出短语范围
 

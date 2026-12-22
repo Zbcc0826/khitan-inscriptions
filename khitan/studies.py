@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from . import doubles, focus, mask
+from . import burial, doubles, focus, mask
 from .core import APP, CORPUS, LOCAL, position, read, require, write
 from .database import load_layer
 from .query import concordance, corpus
@@ -119,6 +119,7 @@ def run(name):
         "children": child_study,
         "343": double_study,
         "119": focus_study,
+        "burial": lambda out: burial.run(load_layer("extended"), out),
     }
     selected = list(methods) if name == "all" else [name]
     return {k: methods[k](LOCAL / "studies" / k) for k in selected}
@@ -140,6 +141,14 @@ def screen(con, scope="added", doc=None):
         "026 262",
         "027 262",
         "262 067-222",
+        "151-069-311-222",
+        "151-?-311-?",
+        "139-098-151 151-069-311-222",
+        "139-098-151",
+        "139-151-098",
+        "189-098-151",
+        "082.1-172-236",
+        "081-172-236",
         "?-108-254 311-151-290",
         "342-341",
         "343-341",
@@ -152,5 +161,6 @@ def screen(con, scope="added", doc=None):
         known_groups=sorted(set(groups) & work),
         eligible_new_groups=sorted(set(groups) - work) if scope != "example" else [],
         hits=hits,
+        burial_windows=list(burial.classify(rows)),
         warning="由人工核查版本、反例、同物和套用关系。命中不证明释义。",
     )

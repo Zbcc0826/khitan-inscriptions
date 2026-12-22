@@ -9,7 +9,7 @@
 |找原图、录文、书目|`python3 -m khitan build` 后用 `catalog 萧仲恭` 和 `item sm23`|
 |一处校勘靠什么|`python3 -m khitan evidence Gao 15 15`。看 `changes`、`pair_audit` 和 `references`，必要时按 [图像指南](docs/vision.md) 调 `render`|
 |统计原字或连续块|按 [README](README.md) 重建七层，`build --layer extended` 后使用 `search`、`freq` 或 SQL|
-|复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children` 或 `study 343`。这些读取指定的冻结层，忽略自加材料和 `--db`|
+|复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children`、`study 343` 或 `study burial`。这些读取指定的冻结层，忽略自加材料和 `--db`|
 |新碑、新版本、反例|阅读 [docs/add.md](docs/add.md)，先 `add 文件 --check`。使用独立 `--db local/new.sqlite` 编译和测试，保留原始版本|
 |大字图像相似度和拓片对齐|先跑 `python3 tools/zhun_check.py`，再按[原图流程](docs/vision.md)复算|
 
@@ -17,7 +17,7 @@
 
 ## 我们在检验什么
 
-先看[研究笔记](docs/research.md)和 [119 号字的争议](docs/119.md)。这个项目把问题分成三层。
+先看[研究笔记](docs/research.md)、[119 号字的争议](docs/119.md)和[葬地句式](docs/burial.md)。这个项目把问题分成三层。
 
 1. **版本和实物。** 建立同物关系，把题盖、正文、再刊、旧摹和新拓关联起来。不同发布网址不能直接增加独立样本数。用图版核实形码与字序。原文、整理者的校订、你自己的拟补分列。
 2. **分布和形态。** 用整块、邻接原字、格尾、平行句和字形相似性生成候选。图形排名是定位工具。先在一组碑里拟规则，再完整留出同碑异本和可能套用的段落。叶子节点是可查的具体位置。
@@ -34,7 +34,7 @@
 ## 新任务的工作区
 
 - 本地个人稿和他人交给你的未公开录文放在 `local/`。先核对应有的共享权限。不要提交源书、图版、多页 OCR、字体、模型对话、机器路径、密钥、用户隐私。新材料的文字和图片都可能有各自的授权条件。
-- 需要下载时明确选择 `small`、`large` 或 `evidence`。下载只读固定清单，`check-files` 校验原件。遇到签名链接、登录或限制时停止该来源，保留书目并请研究者提供有权使用的副本。禁止用别的印本覆盖锁定输入。
+- 需要下载时明确选择 `small`、`large`、`burial` 或 `evidence`。下载只读固定清单，`check-files` 校验原件。遇到签名链接、登录或限制时停止该来源，保留书目并请研究者提供有权使用的副本。禁止用别的印本覆盖锁定输入。
 - 先用本地扩展写出实验，保持 `data/` 不变。若授权修改共享版，写明原值、拟值、位置、原图出处、版本及否证条件，另留旧层。复算并解释摘要差异后才可更新清单。
 - 命令默认返回 JSON。失败时记录退出码和标准错误，重现前先解决版本和环境问题。大字脚本另用行式输出。请使用普通 Python，`-O` 会禁用部分研究断言。
 

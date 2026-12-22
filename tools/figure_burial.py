@@ -1,0 +1,99 @@
+"""python tools/figure_burial.py /path/to/NotoSerifKhitanSmallScript-Regular.ttf"""
+
+import hashlib
+import sys
+from html import escape
+from pathlib import Path
+
+from figure_119 import ROOT, rows
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
+
+OBS = [
+    ("故耶律氏铭石", "第 16 行", "150-235-169-154", "宰相之", "掩  闭"),
+    ("镇国上将军", "第 24 行", "082.1-172-236", "诸翁", "掩  闭"),
+    ("耶律永宁郎君", "第 32 行", "180-140", "（父太）师之", "后见“时”"),
+]
+
+
+def make(font):
+    codes = {r["CWJ"]: ord(r["sign"]) for r in rows("corpus/codepoints.tsv")}
+    face = TTFont(font)
+    cmap = face.getBestCmap()
+    glyphs = face.getGlyphSet()
+    dark = "#163637"
+    teal = "#0e6259"
+    red = "#8d3e26"
+    out = [
+        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" width="1060" height="500" role="img" aria-labelledby="t d">
+<title id="t">两处完整的 B P 和永宁一处存疑写法</title>
+<desc id="d">按原字号重排。前两处右接掩闭，永宁右上原字存疑，最后一字亦待核。</desc>
+<rect width="1060" height="500" fill="#faf8f1"/>
+<rect x="403" y="16" width="172" height="425" rx="6" fill="#e1eee8"/>
+<rect x="586" y="16" width="207" height="425" rx="6" fill="#f4e5d8"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">"""
+    ]
+
+    def text(x, y, s, sz=20, col=dark, align="middle", weight=400):
+        out.append(
+            f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{sz}" font-weight="{weight}" fill="{col}">{escape(s)}</text>'
+        )
+
+    def block(code, x, y, sz, col):
+        nums = code.split("-")
+        for i, n in enumerate(nums):
+            cx = x + (0 if i == 2 and len(nums) == 3 else (-1 if i % 2 == 0 else 1) * sz * 0.60)
+            cy = y + (0 if len(nums) < 3 else (-1 if i < 2 else 1) * sz * 0.57)
+            if n == "?":
+                out.append(
+                    f'<rect x="{cx - 16}" y="{cy - 16}" width="32" height="32" rx="2" stroke="{col}" stroke-dasharray="4 3" stroke-width="1.6" fill="none"/>'
+                )
+                text(cx, cy + 9, "?", 25, col)
+                continue
+            key = cmap[codes[n]]
+            g = face["glyf"][key]
+            dx = (g.xMax + g.xMin) / 2
+            dy = (g.yMax + g.yMin) / 2
+            s = sz / max(g.xMax - g.xMin, g.yMax - g.yMin)
+            pen = SVGPathPen(glyphs)
+            glyphs[key].draw(pen)
+            out.append(
+                f'<path fill="{col}" transform="translate({cx} {cy}) scale({s:.6f} {-s:.6f}) translate({-dx} {-dy})" d="{pen.getCommands()}"/>'
+            )
+
+    for x, h, c in [
+        (121, "碑 名", dark),
+        (316, "左邻", dark),
+        (489, "B", teal),
+        (690, "P", red),
+        (914, "下文", dark),
+    ]:
+        text(x, 50, h, 22, c, "middle", 600)
+    for i, (name, line, left, gloss, after) in enumerate(OBS):
+        y = 65 + i * 125
+        out.append(f'<path d="M30 {y} H1030" stroke="#afc0ba"/>')
+        text(38, y + 54, name, 25, dark, "start", 600)
+        text(38, y + 88, line, 19, "#476460", "start")
+        block(left, 316, y + 49, 37 if i == 2 else 30, dark)
+        text(316, y + 105, gloss, 19)
+        block("139-098-151", 489, y + 49, 30, teal)
+        text(489, y + 105, "139-098-151", 18, teal)
+        block("151-?-311-?" if i == 2 else "151-069-311-222", 690, y + 49, 30, red)
+        text(690, y + 105, "151-?-311-?" if i == 2 else "151-069-311-222", 18, red)
+        text(914, y + 67, after, 19 if i == 2 else 24)
+    text(
+        38, 478, "据编号重排，左至右。问号标出读法存疑处，不表示石面完全缺失。", 19, "#49645f", "start"
+    )
+    return "\n".join(out + ["</g></svg>", ""])
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    f = Path(sys.argv[1])
+    if (
+        hashlib.sha256(f.read_bytes()).hexdigest()
+        != "3e164843a3f04b9f89b533a8cb87141b0ee72661b035a4229cb6f58934d44eba"
+    ):
+        raise ValueError("Different font. See NOTICE.md")
+    (ROOT / "docs" / "burial.svg").write_text(make(f), encoding="utf8")

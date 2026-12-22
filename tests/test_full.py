@@ -13,13 +13,19 @@ from khitan.studies import run
 
 @unittest.skipUnless((LOCAL / "layers/extended.tsv").is_file(), "optional local snapshots")
 class FullData(unittest.TestCase):
-    def test_four_studies(self):
+    def test_frozen_studies(self):
         summary = run("all")
         self.assertEqual(summary["119"]["shared"][0]["one"], "Zhong 34.6")
         self.assertEqual(summary["119"]["conditional_if_all"], "1/120")
         self.assertEqual(summary["343"]["layers"]["full"]["complete"], 9)
         self.assertEqual(summary["children"]["proposals"][0]["types"], "131-108-254")
         self.assertEqual(summary["pair"]["changes"], 154)
+        b = summary["burial"]
+        self.assertEqual(b["literal"]["NV"]["total"], 5)
+        self.assertEqual(b["literal"]["N_only"]["total"], 6)
+        self.assertEqual(b["literal"]["V_only"]["total"], 13)
+        self.assertEqual(b["with_T"]["NV"]["near_and_close"], 4)
+        self.assertEqual(b["mask"]["151-?-311-?"]["unique"], "151-069-311-222")
 
     def test_known_counts_and_line_control(self):
         with TemporaryDirectory() as folder:

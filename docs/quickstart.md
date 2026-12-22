@@ -29,6 +29,7 @@ python -m khitan rebuild
 python -m khitan build --layer extended
 python -m khitan search "280 262 119" --across
 python -m khitan freq --width 2 --limit 5
+python -m khitan study burial
 python -m khitan study all
 python -m unittest discover -s tests
 ~~~
@@ -47,4 +48,4 @@ python -m khitan --db local/experiment.sqlite screen --scope added
 python -m khitan --db local/experiment.sqlite search "119" --scope added
 ~~~
 
-Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md) and the [focus-particle candidate](119.md).
+Drop `--layer extended` if working only on your additions. For large script use `search A976 --script large --scope added`. `screen` tests small-script motifs. `study` always uses the frozen reference snapshots. Never present a synthetic example, repeated rubbing or reprint as an independent confirmation. Report alternative interpretations, negative controls and incomplete access. See [research notes](research.md), [image reproduction](vision.md), the [focus-particle candidate](119.md) and the [burial-place hypothesis](burial.md).
