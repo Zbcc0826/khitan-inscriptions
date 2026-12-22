@@ -20,6 +20,10 @@ Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的�
 
 非本库创作的许可声明按原文保留。文献表中的“已核”指整理阶段依据的版本，可能只核过某一页或元数据。下载链接仅供查找，链接存在不代表获准转发。使用者再分发自行恢复的内容前，应分别核查原作和各录文的许可，不可将本仓库许可附加到不相容的第三方材料上。
 
+## 首页字形图
+
+[三处对照图](docs/119.svg)用 [Noto Serif Khitan Small Script](https://github.com/google/fonts/tree/main/ofl/notoserifkhitansmallscript) 1.000 排写，© 2022 The Noto Project Authors，见 [SIL Open Font License 1.1](licenses/Noto-OFL.txt)。未分发字体文件。使用者可将匹配的 TTF 交给 [figure_119.py](tools/figure_119.py) 复算排版。图中仅为标准字形，原拓位置见[札记](docs/119.md)。
+
 ## 研究分工
 
 Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契丹文字破译项目）整理数据、编写工具、提出和核验候选。Cursor Grok 协助部分计数和盲测，Gemini 参与候选讨论和反例评议。反馈经可定位材料复核后才进入说明。模型间意见相同不增加例证数。
