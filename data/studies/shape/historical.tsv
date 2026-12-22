@@ -1,0 +1,5 @@
+test	train	mode	positions	correct	oov	new_n	new_correct
+X	-	base	776	350	6	308	151
+X	D	adapted	776	553	6	308	152
+D	-	base	1060	403	12	545	204
+D	X	adapted	1060	670	12	545	224

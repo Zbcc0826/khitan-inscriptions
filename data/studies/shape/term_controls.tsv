@@ -1,0 +1,171 @@
+scene	addr	answer	bank	method	masked	rank	top3	cases	first	top5	equal_or_better
+all	1.37	國公	9189	by_position	full	21.0	之公 盡公 爲公	1	0	0	-
+all	1.37	國公	9189	by_position	left	15.5	三公 上公 之公	1	0	0	-
+all	1.37	國公	9189	by_position	right	5233.5	本之 本作 本出	1	0	0	-
+all	1.37	國公	9189	by_position	replace_left	21.0	-	399	2	14	217
+all	1.37	國公	9189	by_position	replace_right	3922.0	-	399	0	0	0
+all	1.37	國公	9189	whole	full	7.0	公之 夫人 公主	1	0	0	-
+all	1.37	國公	9189	whole	left	2.0	公之 國公 公諱	1	0	1	-
+all	1.37	國公	9189	whole	right	1070.0	出家 拓本 公之	1	0	0	-
+all	1.37	國公	9189	whole	replace_left	4.0	-	399	0	261	309
+all	1.37	國公	9189	whole	replace_right	705.0	-	399	0	0	0
+all	9.32	統軍	9189	by_position	full	7510.0	去也 去來 去聖	1	0	0	-
+all	9.32	統軍	9189	by_position	left	8097.5	一子 三子 丙子	1	0	0	-
+all	9.32	統軍	9189	by_position	right	5143.0	去也 去來 去兮	1	0	0	-
+all	9.32	統軍	9189	by_position	replace_left	7816.0	-	399	0	0	137
+all	9.32	統軍	9189	by_position	replace_right	6898.0	-	399	0	0	342
+all	9.32	統軍	9189	whole	full	1469.0	公之 子孫 夫人	1	0	0	-
+all	9.32	統軍	9189	whole	left	2610.0	子孫 公之 夫人	1	0	0	-
+all	9.32	統軍	9189	whole	right	981.0	公之 不可 人之	1	0	0	-
+all	9.32	統軍	9189	whole	replace_left	1977.0	-	399	0	0	99
+all	9.32	統軍	9189	whole	replace_right	1127.0	-	399	0	0	291
+all	9.35	副使	9189	by_position	full	6825.0	年受 恩受 及受	1	0	0	-
+all	9.35	副使	9189	by_position	left	7438.0	不受 及受 年受	1	0	0	-
+all	9.35	副使	9189	by_position	right	4826.0	泰元 泰八 泰寺	1	0	0	-
+all	9.35	副使	9189	by_position	replace_left	7753.0	-	399	0	0	44
+all	9.35	副使	9189	by_position	replace_right	6286.0	-	399	0	0	292
+all	9.35	副使	9189	whole	full	72.0	開泰 受具 泰寺	1	0	0	-
+all	9.35	副使	9189	whole	left	222.0	受具 年受 恩受	1	0	0	-
+all	9.35	副使	9189	whole	right	50.0	開泰 泰寺 泰山	1	0	0	-
+all	9.35	副使	9189	whole	replace_left	184.0	-	399	0	0	28
+all	9.35	副使	9189	whole	replace_right	72.0	-	399	0	0	204
+all	9.40	都監	9189	by_position	full	15.0	都之 都人 都僧	1	0	0	-
+all	9.40	都監	9189	by_position	left	7716.5	一本 之本 于本	1	0	0	-
+all	9.40	都監	9189	by_position	right	11.5	都之 都人 都僧	1	0	0	-
+all	9.40	都監	9189	by_position	replace_left	8162.0	-	399	0	0	0
+all	9.40	都監	9189	by_position	replace_right	16.0	-	399	1	18	189
+all	9.40	都監	9189	whole	full	7.0	都部 馬都 部署	1	0	0	-
+all	9.40	都監	9189	whole	left	2567.0	拓本 本作 之本	1	0	0	-
+all	9.40	都監	9189	whole	right	7.0	馬都 都部 內都	1	0	0	-
+all	9.40	都監	9189	whole	replace_left	1934.0	-	399	0	0	0
+all	9.40	都監	9189	whole	replace_right	6.0	-	399	2	168	267
+all	22.26	十月	9189	by_position	full	1.0	十月 二月 八月	1	1	1	-
+all	22.26	十月	9189	by_position	left	12.0	一月 七月 三月	1	0	0	-
+all	22.26	十月	9189	by_position	right	16.0	十一 十七 十三	1	0	0	-
+all	22.26	十月	9189	by_position	replace_left	21.0	-	399	18	45	18
+all	22.26	十月	9189	by_position	replace_right	30.0	-	399	14	31	14
+all	22.26	十月	9189	whole	full	4.0	二十 八月 四月	1	0	1	-
+all	22.26	十月	9189	whole	left	3.0	四月 八月 十月	1	0	1	-
+all	22.26	十月	9189	whole	right	13.0	二十 十二 十一	1	0	0	-
+all	22.26	十月	9189	whole	replace_left	5.0	-	399	4	344	179
+all	22.26	十月	9189	whole	replace_right	17.0	-	399	0	5	2
+all	22.27	月十	9189	by_position	full	1.0	月十 月二 朔十	1	1	1	-
+all	22.27	月十	9189	by_position	left	20.5	一十 七十 三十	1	0	0	-
+all	22.27	月十	9189	by_position	right	16.0	月一 月丁 月七	1	0	0	-
+all	22.27	月十	9189	by_position	replace_left	36.0	-	399	9	29	9
+all	22.27	月十	9189	by_position	replace_right	19.0	-	399	9	32	9
+all	22.27	月十	9189	whole	full	8.0	二十 八月 四月	1	0	0	-
+all	22.27	月十	9189	whole	left	7.0	二十 十二 十一	1	0	0	-
+all	22.27	月十	9189	whole	right	8.0	四月 八月 十月	1	0	0	-
+all	22.27	月十	9189	whole	replace_left	9.0	-	399	0	1	192
+all	22.27	月十	9189	whole	replace_right	8.0	-	399	1	7	338
+stone	1.37	國公	4674	by_position	full	18.0	之公 於公 以公	1	0	0	-
+stone	1.37	國公	4674	by_position	left	11.0	之公 令公 以公	1	0	0	-
+stone	1.37	國公	4674	by_position	right	2550.0	本出 本大 本志	1	0	0	-
+stone	1.37	國公	4674	by_position	replace_left	15.0	-	399	1	26	296
+stone	1.37	國公	4674	by_position	replace_right	1538.0	-	399	0	0	1
+stone	1.37	國公	4674	whole	full	8.0	公之 夫人 府君	1	0	0	-
+stone	1.37	國公	4674	whole	left	4.0	公之 公諱 夫人	1	0	1	-
+stone	1.37	國公	4674	whole	right	345.0	夫人 公之 拓本	1	0	0	-
+stone	1.37	國公	4674	whole	replace_left	7.0	-	399	0	80	289
+stone	1.37	國公	4674	whole	replace_right	338.0	-	399	0	0	0
+stone	9.32	統軍	4674	by_position	full	3940.0	去也 之子 有子	1	0	0	-
+stone	9.32	統軍	4674	by_position	left	4085.0	一子 三子 丙子	1	0	0	-
+stone	9.32	統軍	4674	by_position	right	3247.0	去也 去兮 告畢	1	0	0	-
+stone	9.32	統軍	4674	by_position	replace_left	3935.0	-	399	0	0	203
+stone	9.32	統軍	4674	by_position	replace_right	3620.0	-	399	0	0	344
+stone	9.32	統軍	4674	whole	full	2501.0	公之 子孫 夫人	1	0	0	-
+stone	9.32	統軍	4674	whole	left	2974.0	子孫 公之 爲妻	1	0	0	-
+stone	9.32	統軍	4674	whole	right	1948.0	公之 嗚呼 告畢	1	0	0	-
+stone	9.32	統軍	4674	whole	replace_left	2516.0	-	399	0	0	194
+stone	9.32	統軍	4674	whole	replace_right	1895.0	-	399	0	0	316
+stone	9.35	副使	4674	by_position	full	3483.0	泰寺 泰山 泰州	1	0	0	-
+stone	9.35	副使	4674	by_position	left	3673.5	一代 三代 何代	1	0	0	-
+stone	9.35	副使	4674	by_position	right	2746.5	泰寺 泰山 泰州	1	0	0	-
+stone	9.35	副使	4674	by_position	replace_left	3946.0	-	399	0	0	55
+stone	9.35	副使	4674	by_position	replace_right	3345.0	-	399	0	0	243
+stone	9.35	副使	4674	whole	full	86.0	開泰 泰寺 受具	1	0	0	-
+stone	9.35	副使	4674	whole	left	334.0	受具 受代 受命	1	0	0	-
+stone	9.35	副使	4674	whole	right	63.0	開泰 泰寺 泰山	1	0	0	-
+stone	9.35	副使	4674	whole	replace_left	192.0	-	399	0	0	47
+stone	9.35	副使	4674	whole	replace_right	71.0	-	399	0	0	264
+stone	9.40	都監	4674	by_position	full	9.0	都知 都人 都府	1	0	0	-
+stone	9.40	都監	4674	by_position	left	3517.5	之本 其本 善本	1	0	0	-
+stone	9.40	都監	4674	by_position	right	9.5	都人 都僧 都哥	1	0	0	-
+stone	9.40	都監	4674	by_position	replace_left	3987.0	-	399	0	0	0
+stone	9.40	都監	4674	by_position	replace_right	10.0	-	399	2	57	192
+stone	9.40	都監	4674	whole	full	6.0	都部 內都 馬都	1	0	0	-
+stone	9.40	都監	4674	whole	left	1624.0	拓本 本大 梵本	1	0	0	-
+stone	9.40	都監	4674	whole	right	7.0	內都 都部 馬都	1	0	0	-
+stone	9.40	都監	4674	whole	replace_left	1220.0	-	399	0	0	0
+stone	9.40	都監	4674	whole	replace_right	6.0	-	399	5	187	259
+stone	22.26	十月	4674	by_position	full	1.0	十月 二月 八月	1	1	1	-
+stone	22.26	十月	4674	by_position	left	9.5	一月 七月 三月	1	0	0	-
+stone	22.26	十月	4674	by_position	right	12.0	十一 十七 十三	1	0	0	-
+stone	22.26	十月	4674	by_position	replace_left	15.0	-	399	22	67	22
+stone	22.26	十月	4674	by_position	replace_right	22.0	-	399	11	36	11
+stone	22.26	十月	4674	whole	full	3.0	二十 月十 十月	1	0	1	-
+stone	22.26	十月	4674	whole	left	3.0	四月 八月 十月	1	0	1	-
+stone	22.26	十月	4674	whole	right	11.0	二十 十一 十二	1	0	0	-
+stone	22.26	十月	4674	whole	replace_left	3.0	-	399	22	353	250
+stone	22.26	十月	4674	whole	replace_right	13.0	-	399	0	11	5
+stone	22.27	月十	4674	by_position	full	1.0	月十 月二 朔十	1	1	1	-
+stone	22.27	月十	4674	by_position	left	13.5	一十 七十 三十	1	0	0	-
+stone	22.27	月十	4674	by_position	right	13.0	月一 月丁 月七	1	0	0	-
+stone	22.27	月十	4674	by_position	replace_left	25.0	-	399	14	42	14
+stone	22.27	月十	4674	by_position	replace_right	12.0	-	399	13	60	13
+stone	22.27	月十	4674	whole	full	2.0	二十 月十 十月	1	0	1	-
+stone	22.27	月十	4674	whole	left	6.0	二十 十一 十二	1	0	0	-
+stone	22.27	月十	4674	whole	right	7.0	四月 八月 十月	1	0	0	-
+stone	22.27	月十	4674	whole	replace_left	6.0	-	399	0	112	1
+stone	22.27	月十	4674	whole	replace_right	6.0	-	399	13	189	45
+office	1.37	國公	1325	by_position	full	1.0	國公 周公 本國	1	1	1	-
+office	1.37	國公	1325	by_position	left	1.5	周公 國公 下以	1	0	1	-
+office	1.37	國公	1325	by_position	right	264.0	本國 各依 各守	1	0	0	-
+office	1.37	國公	1325	by_position	replace_left	1.0	-	399	285	375	285
+office	1.37	國公	1325	by_position	replace_right	322.0	-	399	0	4	0
+office	1.37	國公	1325	whole	full	1.0	國公 女真 不可	1	1	1	-
+office	1.37	國公	1325	whole	left	1.0	國公 公之 公食	1	1	1	-
+office	1.37	國公	1325	whole	right	943.0	女真 不可 本國	1	0	0	-
+office	1.37	國公	1325	whole	replace_left	1.0	-	399	298	390	298
+office	1.37	國公	1325	whole	replace_right	711.0	-	399	0	3	0
+office	9.32	統軍	1325	by_position	full	763.0	去年 之子 去訖	1	0	0	-
+office	9.32	統軍	1325	by_position	left	810.0	之子 父子 長子	1	0	0	-
+office	9.32	統軍	1325	by_position	right	645.5	去年 去訖 告奏	1	0	0	-
+office	9.32	統軍	1325	by_position	replace_left	766.0	-	399	0	0	197
+office	9.32	統軍	1325	by_position	replace_right	654.0	-	399	0	0	300
+office	9.32	統軍	1325	whole	full	321.0	子孫 南朝 告奏	1	0	0	-
+office	9.32	統軍	1325	whole	left	597.0	子孫 子之 父子	1	0	0	-
+office	9.32	統軍	1325	whole	right	183.0	告奏 去訖 南朝	1	0	0	-
+office	9.32	統軍	1325	whole	replace_left	538.0	-	399	0	0	78
+office	9.32	統軍	1325	whole	replace_right	267.0	-	399	0	0	270
+office	9.35	副使	1325	by_position	full	979.0	祗受 泰山 泰州	1	0	0	-
+office	9.35	副使	1325	by_position	left	874.5	祗受 告奏 所奏	1	0	0	-
+office	9.35	副使	1325	by_position	right	922.5	泰山 泰州 奏以	1	0	0	-
+office	9.35	副使	1325	by_position	replace_left	1055.0	-	399	0	0	131
+office	9.35	副使	1325	by_position	replace_right	800.0	-	399	0	0	345
+office	9.35	副使	1325	whole	full	34.0	泰山 泰州 利州	1	0	0	-
+office	9.35	副使	1325	whole	left	356.0	祗受 舊封 鴻名	1	0	0	-
+office	9.35	副使	1325	whole	right	23.0	泰山 泰州 利州	1	0	0	-
+office	9.35	副使	1325	whole	replace_left	521.0	-	399	0	0	4
+office	9.35	副使	1325	whole	replace_right	77.0	-	399	0	0	35
+office	22.26	十月	1325	by_position	full	1.0	十月 二月 十年	1	1	1	-
+office	22.26	十月	1325	by_position	left	4.0	一月 三月 九月	1	0	1	-
+office	22.26	十月	1325	by_position	right	6.0	十一 十三 十二	1	0	0	-
+office	22.26	十月	1325	by_position	replace_left	5.0	-	399	30	314	30
+office	22.26	十月	1325	by_position	replace_right	10.0	-	399	19	56	19
+office	22.26	十月	1325	whole	full	5.0	二十 十二 二月	1	0	1	-
+office	22.26	十月	1325	whole	left	3.0	三月 二月 十月	1	0	1	-
+office	22.26	十月	1325	whole	right	7.0	二十 十二 十一	1	0	0	-
+office	22.26	十月	1325	whole	replace_left	5.0	-	399	0	344	344
+office	22.26	十月	1325	whole	replace_right	9.0	-	399	0	5	5
+office	22.27	月十	1325	by_position	full	1.0	月十 月二 年十	1	1	1	-
+office	22.27	月十	1325	by_position	left	2.5	一十 二十 年十	1	0	1	-
+office	22.27	月十	1325	by_position	right	1.5	月二 月十 十一	1	0	1	-
+office	22.27	月十	1325	by_position	replace_left	4.0	-	399	26	387	26
+office	22.27	月十	1325	by_position	replace_right	2.0	-	399	103	399	103
+office	22.27	月十	1325	whole	full	8.0	二十 十二 二月	1	0	0	-
+office	22.27	月十	1325	whole	left	11.0	二十 十二 十一	1	0	0	-
+office	22.27	月十	1325	whole	right	6.0	三月 二月 十月	1	0	0	-
+office	22.27	月十	1325	whole	replace_left	10.0	-	399	0	1	77
+office	22.27	月十	1325	whole	replace_right	6.0	-	399	0	51	386

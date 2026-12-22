@@ -31,3 +31,7 @@ Zbcc0826 与 Codex（契丹文字破译项目）将本仓库中有权授权的�
 ## 研究分工
 
 Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契丹文字破译项目）整理数据、编写工具、提出和核验候选。Cursor Grok 协助部分计数和盲测，Gemini 参与候选讨论和反例评议。反馈经可定位材料复核后才进入说明。模型间意见相同不增加例证数。
+
+## 汉字图像和文本的迁移实验
+
+[实验所用 25 项输入](data/studies/shape/inputs.tsv)包括[东洋文库所藏汉文哀册拓本](https://app.toyobunko-lab.jp/s/main/document/8b9403f3-327d-ba5b-603b-e144cfb94626)、在线《全辽文》各卷、OpenCC 字符表、LXGW WenKai TC、Noto CJK、Noto Serif Khitan Small Script、Andrew West 的 BabelStone 大小字字体，以及 mkpoli 整理的 Kane 索引、刘凤翥与王云龙字表及大竹昌巳的小字借词表。机构日文名为東洋文庫。另用 `small` 与 `large` 两组原件。字形与旧释的出处见[方案](docs/shape-plan.md)和[实验记录](docs/shape.md)。本文的排名、排除、人工对位和诊断不能替代原录文与字表。本项的字体、语料全文、图版、训练样本和模型参数留在本地，不随仓库分发。

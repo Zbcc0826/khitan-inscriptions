@@ -98,3 +98,16 @@ WHERE a.original='-' OR a.all215='-';
 |`nu_within`|`top,runner` 为原框的前两名，`score,second` 为相似度。`rank` 为指定位置名次，`wins/tries` 是移动截框后该位置获第一的次数与比较总数|
 |`nu_halves`|`split` 是左右分界的横坐标，单位 PDF 点。`Nu4` 对应 `Nu4_10`|
 |`nu_font_scores`|`first,second,third` 是限定双原字词表后的头三名。`rank_M` 为 `133-018` 的名次。`left_133,right_018` 是不限配对、分半查询各原字时的名次|
+
+### 字形、词义与大字“京”形
+
+[图像实验](shape.md)先比较有旧释的字，然后才找可疑位置。[爵号异读](jing.md)只提出一个具体判断供考辨。
+
+|表前缀|表及复核要点|
+|---|---|
+|`jing_`|`witnesses` 记页码和证据用途。`signtest` 把行中的目标位置与各列实物、字模比较。`signctrl` 用相同的六个位置做扰动，`recut` 另切全碑，`hits` 有零时不计完全定位。|
+|`shape_` 原件|`inputs` 是 `shape` 组文件及摘要，`labels` 只留 D、X 的列内对位索引与异文。`historical` 是拓片各字位识别数，`new_n` 指微调拓片无对应汉字的测试位数。|
+|`shape_` 单项|`single`、`hmap`、`learn` 和对应的 `_statistics` 有各题和汇总。S 小字、L 大字、Z 凖志、C 同目标的汉字、H 另外的汉字。`scene` 为语料范围，`mode` 为方法或拿掉目标的设置，`rank` 为组内平均名次，`open_rank` 为大候选库中的平均名次，1 最高。`pairs` 为成对比较。`loans` 的 `number` 和 `first` 对应 2004 年字表转录编号，`loan_statistics` 保留重复答案集合和并列。|
+|`shape_` 词组|`phrases` 与 `phrase_statistics` 为小字的诊断，`K` 是按临时译签合成的串。`month` 含乱序和原词形。`zhunSearch` 是按 A 号汇总后的汉字近邻，`zhun_terms` 是指定位置的排名，`zhun_scout` 是各组取分最高的窗口，`term_controls` 中 `replace_left/right` 的 `rank` 为替换后名次中位数，`cases` 为替换数，`first` 和 `top5` 为其中命中数。|
+
+表中的短横表示没有对应计算。名次、字数等数值列在 SQLite 编译时按文字保存，排序前请显式转换类型。

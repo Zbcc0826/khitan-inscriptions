@@ -56,6 +56,31 @@ TABLES["doubles"] = DATA / "studies" / "343" / "full_four.tsv"
 for study, tables in (
     ("burial", ("reference", "locations", "external", "related")),
     ("finder", ("classes", "pages", "anchors")),
+    ("jing", ("witnesses", "recut", "signctrl", "signtest")),
+    (
+        "shape",
+        (
+            "inputs",
+            "labels",
+            "historical",
+            "single",
+            "single_statistics",
+            "pairs",
+            "hmap",
+            "hmap_statistics",
+            "phrase_statistics",
+            "phrases",
+            "month",
+            "zhunSearch",
+            "zhun_terms",
+            "zhun_scout",
+            "term_controls",
+            "loans",
+            "loan_statistics",
+            "learn",
+            "learn_statistics",
+        ),
+    ),
     ("nu", ("windows", "halves", "within", "font_scores", "frames")),
 ):
     TABLES.update({study + "_" + x: DATA / "studies" / study / (x + ".tsv") for x in tables})

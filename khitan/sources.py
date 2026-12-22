@@ -6,10 +6,12 @@ import urllib.request
 from pathlib import Path
 
 from . import __version__
-from .core import CORPUS, SOURCES, atomic, read, require, sha
+from .core import CORPUS, DATA, SOURCES, atomic, read, require, sha
 
 
 def selected(group):
+    if group == "shape":
+        return [dict(r, id=r["name"]) for r in read(DATA / "studies/shape/inputs.tsv")]
     entries = [r for r in read(CORPUS / "sources.lock.tsv") if r["group"] == group]
     require(entries, f"Unknown source group: {group}")
     return entries
@@ -37,6 +39,9 @@ HOSTS = {
     "real.mtak.hu",
     "www.unicode.org",
     "konfuciuszintezet.hu",
+    "www.qiwentop.com",
+    "img.toyobunko-lab.jp",
+    "www.babelstone.co.uk",
 }
 
 
@@ -109,7 +114,7 @@ def fetch(group, folder=SOURCES, curl=False):
                             dest.write(chunk)
                 require(
                     total == expected and sha(new) == r["sha256"],
-                    f"Changed or incomplete {name}. See data/corpus/sources.lock.tsv",
+                    f"Changed or incomplete {name}. Check the source group manifest",
                 )
         checked(r, folder)
         results.append(name)

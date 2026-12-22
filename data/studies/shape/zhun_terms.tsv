@@ -1,0 +1,298 @@
+scene	view	method	position	A	answer	sections	bank	status	first5	rank
+all	ink	shape	1.37	A448 A1383	國公	42	9189	ok	不以 悉以 帶山 若以 拓本	5660.0
+all	ink	shape	9.32	A661 A750	統軍	8	9189	ok	壬子 去兮 一舍 疾恙 與邑	8980.0
+all	ink	shape	9.35	A2156 A197	副使	38	9189	ok	卷七 表奏 泰寺 祗受 人發	4622.0
+all	ink	shape	9.40	A396 A690	都監	16	9189	ok	故本 拓本 不恭 都指 於本	137.0
+all	ink	shape	11.1	A116 A1601	天雲	0	9189	absent	室家 云云 至玄 羣后 垂后	-
+all	ink	shape	22.26	A438 A1472	十月	40	9189	ok	十月 七月 十六 一月 十有	1.0
+all	ink	shape	22.27	A1472 A438	月十	82	9189	ok	月十 月一 月七 六十 有十	1.0
+all	ink	shape	23.12	A1472 A438	月十	82	9189	ok	月十 月七 以十 月甲 八十	1.0
+all	ink	shape	36.6	A1472 A438	月十	82	9189	ok	月十 月七 八十 凡十 六十	1.0
+all	ink	by_position	1.37	A448 A1383	國公	42	9189	ok	始有 始於 始終 始興 始得	4800.0
+all	ink	by_position	9.32	A661 A750	統軍	8	9189	ok	去來 去也 去聖 去清 去兮	7147.0
+all	ink	by_position	9.35	A2156 A197	副使	38	9189	ok	泰八 泰元 泰寺 泰山 泰州	5199.0
+all	ink	by_position	9.40	A396 A690	都監	16	9189	ok	其本 於本 之本 以本 爲本	8574.0
+all	ink	by_position	11.1	A116 A1601	天雲	0	9189	absent	之右 授右 書右 京右 左右	-
+all	ink	by_position	22.26	A438 A1472	十月	40	9189	ok	十月 七月 二月 八月 五月	1.0
+all	ink	by_position	22.27	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	ink	by_position	23.12	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	ink	by_position	36.6	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	ink	whole	1.37	A448 A1383	國公	42	9189	ok	不可 公之 子孫 夫人 大安	484.0
+all	ink	whole	9.32	A661 A750	統軍	8	9189	ok	公之 人之 不可 舍利 功德	1258.0
+all	ink	whole	9.35	A2156 A197	副使	38	9189	ok	開泰 泰寺 告奏 四年 七年	65.0
+all	ink	whole	9.40	A396 A690	都監	16	9189	ok	蕃衍 拓本 契丹 齠齔 出家	3873.0
+all	ink	whole	11.1	A116 A1601	天雲	0	9189	absent	左右 右記 告奏 南朝 太保	-
+all	ink	whole	22.26	A438 A1472	十月	40	9189	ok	二十 八月 四月 十月 三月	4.0
+all	ink	whole	22.27	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	7.0
+all	ink	whole	23.12	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	9.0
+all	ink	whole	36.6	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	8.0
+all	ink	shape	10.10	A1354 A1661 A750	大將軍	19	2495	ok	四月辛 六月十 舍利二 四月癸 充封冊	591.0
+all	ink	shape	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 七月十 一月十 十月甲 十有一	1.0
+all	ink	by_position	10.10	A1354 A1661 A750	大將軍	19	2495	ok	舍利二 舍利塔 之長子 生三子 爲君子	1810.0
+all	ink	by_position	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 七月十 二月十 十月二 八月十	1.0
+all	ink	whole	10.10	A1354 A1661 A750	大將軍	19	2495	ok	陁羅尼 宗皇帝 節度使 軍節度 樞密使	261.0
+all	ink	whole	22.26	A438 A1472 A438	十月十	3	2495	ok	月二十 十一月 年歲次 十七日 朔二十	251.0
+all	print	shape	1.37	A448 A1383	國公	42	9189	ok	盡公 本山 李公 之公 蕭公	115.0
+all	print	shape	9.32	A661 A750	統軍	8	9189	ok	公子 出于 生子 氏子 一子	6430.0
+all	print	shape	9.35	A2156 A197	副使	38	9189	ok	次癸 次授 次長 次壬 次女	4371.0
+all	print	shape	9.40	A396 A690	都監	16	9189	ok	都人 都維 都點 都指 訓名	180.0
+all	print	shape	11.1	A116 A1601	天雲	0	9189	absent	奉命 云云 丞旨 山云 永言	-
+all	print	shape	22.26	A438 A1472	十月	40	9189	ok	十月 七月 十人 十六 十八	1.0
+all	print	shape	22.27	A1472 A438	月十	82	9189	ok	月十 朔十 月七 六十 以十	1.0
+all	print	shape	23.12	A1472 A438	月十	82	9189	ok	月十 朔十 月七 六十 以十	1.0
+all	print	shape	36.6	A1472 A438	月十	82	9189	ok	月十 朔十 月七 六十 以十	1.0
+all	print	by_position	1.37	A448 A1383	國公	42	9189	ok	之公 於公 先公 以公 爲公	15.0
+all	print	by_position	9.32	A661 A750	統軍	8	9189	ok	有子 之子 與子 爲子 其子	7997.0
+all	print	by_position	9.35	A2156 A197	副使	38	9189	ok	年受 及受 恩受 不受 祗受	7265.0
+all	print	by_position	9.40	A396 A690	都監	16	9189	ok	都之 都人 都知 都府 都城	15.0
+all	print	by_position	11.1	A116 A1601	天雲	0	9189	absent	之云 又云 云云 書云 記云	-
+all	print	by_position	22.26	A438 A1472	十月	40	9189	ok	十月 二月 八月 七月 五月	1.0
+all	print	by_position	22.27	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	print	by_position	23.12	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	print	by_position	36.6	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	print	whole	1.37	A448 A1383	國公	42	9189	ok	公之 公諱 夫人 國公 公主	4.0
+all	print	whole	9.32	A661 A750	統軍	8	9189	ok	子孫 子之 公之 夫人 出家	2063.0
+all	print	whole	9.35	A2156 A197	副使	38	9189	ok	受具 歲次 次曰 十一 年歲	194.0
+all	print	whole	9.40	A396 A690	都監	16	9189	ok	都部 馬都 部署 兵馬 內都	8.0
+all	print	whole	11.1	A116 A1601	天雲	0	9189	absent	朝廷 人之 公之 云爾 南朝	-
+all	print	whole	22.26	A438 A1472	十月	40	9189	ok	二十 八月 四月 十月 十一	4.0
+all	print	whole	22.27	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	9.0
+all	print	whole	23.12	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	9.0
+all	print	whole	36.6	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	9.0
+all	print	shape	10.10	A1354 A1661 A750	大將軍	19	2495	ok	今皇帝 佑皇帝 使持節 守太子 十月十	83.0
+all	print	shape	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 七月十 一月十 十月甲 六月十	1.0
+all	print	by_position	10.10	A1354 A1661 A750	大將軍	19	2495	ok	之長子 爲君子 之仲子 生三子 開國子	1072.0
+all	print	by_position	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 二月十 十月二 八月十 七月十	1.0
+all	print	whole	10.10	A1354 A1661 A750	大將軍	19	2495	ok	軍節度 聖皇帝 節度使 年四月 統和二	120.0
+all	print	whole	22.26	A438 A1472 A438	十月十	3	2495	ok	月二十 十一月 年歲次 朔二十 十七日	245.0
+all	both	shape	1.37	A448 A1383	國公	42	9189	ok	本山 盡公 不以 人以 亦以	1071.0
+all	both	shape	9.32	A661 A750	統軍	8	9189	ok	一子 佛舍 公子 壬子 氏子	8314.0
+all	both	shape	9.35	A2156 A197	副使	38	9189	ok	次癸 次女 次壬 友愛 人發	4499.0
+all	both	shape	9.40	A396 A690	都監	16	9189	ok	都人 都指 都點 拓本 故本	65.0
+all	both	shape	11.1	A116 A1601	天雲	0	9189	absent	云云 奉命 室家 垂后 至玄	-
+all	both	shape	22.26	A438 A1472	十月	40	9189	ok	十月 七月 十六 十八 十方	1.0
+all	both	shape	22.27	A1472 A438	月十	82	9189	ok	月十 月七 六十 朔十 八十	1.0
+all	both	shape	23.12	A1472 A438	月十	82	9189	ok	月十 月七 以十 朔十 六十	1.0
+all	both	shape	36.6	A1472 A438	月十	82	9189	ok	月十 月七 八十 六十 朔十	1.0
+all	both	by_position	1.37	A448 A1383	國公	42	9189	ok	之公 盡公 爲公 於公 以公	21.0
+all	both	by_position	9.32	A661 A750	統軍	8	9189	ok	去也 去來 去聖 去大 去年	7510.0
+all	both	by_position	9.35	A2156 A197	副使	38	9189	ok	年受 恩受 及受 不受 祗受	6825.0
+all	both	by_position	9.40	A396 A690	都監	16	9189	ok	都之 都人 都僧 都城 都府	15.0
+all	both	by_position	11.1	A116 A1601	天雲	0	9189	absent	之云 又云 書云 云云 記云	-
+all	both	by_position	22.26	A438 A1472	十月	40	9189	ok	十月 二月 八月 七月 五月	1.0
+all	both	by_position	22.27	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	both	by_position	23.12	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	both	by_position	36.6	A1472 A438	月十	82	9189	ok	月十 月二 朔十 月八 月七	1.0
+all	both	whole	1.37	A448 A1383	國公	42	9189	ok	公之 夫人 公主 公諱 人也	7.0
+all	both	whole	9.32	A661 A750	統軍	8	9189	ok	公之 子孫 夫人 人之 子之	1469.0
+all	both	whole	9.35	A2156 A197	副使	38	9189	ok	開泰 受具 泰寺 出家 大安	72.0
+all	both	whole	9.40	A396 A690	都監	16	9189	ok	都部 馬都 部署 內都 軍都	7.0
+all	both	whole	11.1	A116 A1601	天雲	0	9189	absent	左右 朝廷 公之 南朝 燕京	-
+all	both	whole	22.26	A438 A1472	十月	40	9189	ok	二十 八月 四月 十月 十一	4.0
+all	both	whole	22.27	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	8.0
+all	both	whole	23.12	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	9.0
+all	both	whole	36.6	A1472 A438	月十	82	9189	ok	二十 八月 四月 十月 十一	8.0
+all	both	shape	10.10	A1354 A1661 A750	大將軍	19	2495	ok	使持節 守太子 舍利二 十月十 六月十	173.0
+all	both	shape	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 七月十 一月十 十月甲 六月十	1.0
+all	both	by_position	10.10	A1354 A1661 A750	大將軍	19	2495	ok	之長子 生三子 爲君子 舍利二 之仲子	1904.0
+all	both	by_position	22.26	A438 A1472 A438	十月十	3	2495	ok	十月十 二月十 十月二 八月十 七月十	1.0
+all	both	whole	10.10	A1354 A1661 A750	大將軍	19	2495	ok	陁羅尼 軍節度 二十四 統和二 年四月	420.0
+all	both	whole	22.26	A438 A1472 A438	十月十	3	2495	ok	月二十 十一月 年歲次 朔二十 十七日	244.0
+stone	ink	shape	1.37	A448 A1383	國公	22	4674	ok	不以 若以 拓本 亦以 禮以	2871.0
+stone	ink	shape	9.32	A661 A750	統軍	4	4674	ok	壬子 去兮 與邑 一子 與子	4583.0
+stone	ink	shape	9.35	A2156 A197	副使	29	4674	ok	泰寺 人發 友愛 安七 十七	2366.0
+stone	ink	shape	9.40	A396 A690	都監	15	4674	ok	拓本 都指 於本 都點 善本	67.0
+stone	ink	shape	11.1	A116 A1601	天雲	0	4674	absent	奉命 名家 羣方 左右 云亡	-
+stone	ink	shape	22.26	A438 A1472	十月	28	4674	ok	十月 七月 十六 一月 十有	1.0
+stone	ink	shape	22.27	A1472 A438	月十	54	4674	ok	月十 月一 月七 六十 有十	1.0
+stone	ink	shape	23.12	A1472 A438	月十	54	4674	ok	月十 月七 以十 月甲 八十	1.0
+stone	ink	shape	36.6	A1472 A438	月十	54	4674	ok	月十 月七 八十 凡十 六十	1.0
+stone	ink	by_position	1.37	A448 A1383	國公	22	4674	ok	始於 始終 始興 始封 始授	1513.0
+stone	ink	by_position	9.32	A661 A750	統軍	4	4674	ok	去也 去兮 有舍 鎮其 得舍	3637.0
+stone	ink	by_position	9.35	A2156 A197	副使	29	4674	ok	泰寺 泰州 泰山 安七 年七	3029.0
+stone	ink	by_position	9.40	A396 A690	都監	15	4674	ok	於本 其本 善本 之本 爲本	4321.0
+stone	ink	by_position	11.1	A116 A1601	天雲	0	4674	absent	授右 書右 之右 左右 以左	-
+stone	ink	by_position	22.26	A438 A1472	十月	28	4674	ok	十月 七月 二月 八月 五月	1.0
+stone	ink	by_position	22.27	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	ink	by_position	23.12	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月七	1.0
+stone	ink	by_position	36.6	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月七	1.0
+stone	ink	whole	1.37	A448 A1383	國公	22	4674	ok	夫人 公之 府君 子孫 之始	169.0
+stone	ink	whole	9.32	A661 A750	統軍	4	4674	ok	公之 夫人 二十 爰有 子孫	1733.0
+stone	ink	whole	9.35	A2156 A197	副使	29	4674	ok	開泰 泰寺 四年 五年 二十	103.0
+stone	ink	whole	9.40	A396 A690	都監	15	4674	ok	蕃衍 拓本 公之 苾芻 夫人	2423.0
+stone	ink	whole	11.1	A116 A1601	天雲	0	4674	absent	左右 僕射 書右 授右 左僕	-
+stone	ink	whole	22.26	A438 A1472	十月	28	4674	ok	二十 月十 十月 八月 月二	3.0
+stone	ink	whole	22.27	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	ink	whole	23.12	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	ink	whole	36.6	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	ink	shape	10.10	A1354 A1661 A750	大將軍	13	1442	ok	六月十 四月癸 言有十 實封二 天授皇	348.0
+stone	ink	shape	22.26	A438 A1472 A438	十月十	2	1442	absent	七月十 一月十 十月甲 十有一 十有七	-
+stone	ink	by_position	10.10	A1354 A1661 A750	大將軍	13	1442	ok	之長子 爲君子 生三子 門弟子 之仲子	914.0
+stone	ink	by_position	22.26	A438 A1472 A438	十月十	2	1442	absent	七月十 二月十 八月十 十月二 五月十	-
+stone	ink	whole	10.10	A1354 A1661 A750	大將軍	13	1442	ok	宗皇帝 軍節度 節度使 陁羅尼 樞密使	295.0
+stone	ink	whole	22.26	A438 A1472 A438	十月十	2	1442	absent	月二十 十一月 朔二十 年歲次 十五日	-
+stone	print	shape	1.37	A448 A1383	國公	22	4674	ok	李公 之公 蕭公 在公 令公	65.0
+stone	print	shape	9.32	A661 A750	統軍	4	4674	ok	出于 生子 氏子 一子 弟子	3249.0
+stone	print	shape	9.35	A2156 A197	副使	29	4674	ok	次癸 次授 次壬 次女 次娶	2235.0
+stone	print	shape	9.40	A396 A690	都監	15	4674	ok	都人 都維 都點 都指 郡人	84.0
+stone	print	shape	11.1	A116 A1601	天雲	0	4674	absent	奉命 丞旨 山云 季子 竭節	-
+stone	print	shape	22.26	A438 A1472	十月	28	4674	ok	十月 七月 十人 十六 十八	1.0
+stone	print	shape	22.27	A1472 A438	月十	54	4674	ok	月十 朔十 月七 六十 以十	1.0
+stone	print	shape	23.12	A1472 A438	月十	54	4674	ok	月十 朔十 月七 六十 以十	1.0
+stone	print	shape	36.6	A1472 A438	月十	54	4674	ok	月十 朔十 月七 六十 以十	1.0
+stone	print	by_position	1.37	A448 A1383	國公	22	4674	ok	之公 於公 先公 以公 相公	17.0
+stone	print	by_position	9.32	A661 A750	統軍	4	4674	ok	有子 之子 爲子 生子 孝子	4143.0
+stone	print	by_position	9.35	A2156 A197	副使	29	4674	ok	次癸 次有 次辛 次乙 次三	3567.0
+stone	print	by_position	9.40	A396 A690	都監	15	4674	ok	都知 都府 都人 都統 都僧	10.0
+stone	print	by_position	11.1	A116 A1601	天雲	0	4674	absent	之云 山云 之永 之言 不永	-
+stone	print	by_position	22.26	A438 A1472	十月	28	4674	ok	十月 二月 八月 五月 十日	1.0
+stone	print	by_position	22.27	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	print	by_position	23.12	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	print	by_position	36.6	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	print	whole	1.37	A448 A1383	國公	22	4674	ok	公之 夫人 公諱 公主 府君	6.0
+stone	print	whole	9.32	A661 A750	統軍	4	4674	ok	子孫 子之 次子 子也 公之	2638.0
+stone	print	whole	9.35	A2156 A197	副使	29	4674	ok	次曰 歲次 年歲 五年 二十	158.0
+stone	print	whole	9.40	A396 A690	都監	15	4674	ok	都部 兵馬 馬都 內都 部署	6.0
+stone	print	whole	11.1	A116 A1601	天雲	0	4674	absent	公之 人之 夫人 皇帝 子之	-
+stone	print	whole	22.26	A438 A1472	十月	28	4674	ok	二十 月十 十月 八月 月二	3.0
+stone	print	whole	22.27	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	print	whole	23.12	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	print	whole	36.6	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	print	shape	10.10	A1354 A1661 A750	大將軍	13	1442	ok	今皇帝 使持節 守太子 合袝焉 十九年	57.0
+stone	print	shape	22.26	A438 A1472 A438	十月十	2	1442	absent	七月十 一月十 十月甲 六月十 九月十	-
+stone	print	by_position	10.10	A1354 A1661 A750	大將軍	13	1442	ok	之長子 爲君子 生三子 之仲子 守太子	768.0
+stone	print	by_position	22.26	A438 A1472 A438	十月十	2	1442	absent	二月十 十月二 八月十 五月十 七月十	-
+stone	print	whole	10.10	A1354 A1661 A750	大將軍	13	1442	ok	女三人 長公主 生二男 十四年 十一月	125.0
+stone	print	whole	22.26	A438 A1472 A438	十月十	2	1442	absent	月二十 十一月 朔二十 年歲次 十五日	-
+stone	both	shape	1.37	A448 A1383	國公	22	4674	ok	不以 人以 亦以 若以 李公	554.0
+stone	both	shape	9.32	A661 A750	統軍	4	4674	ok	一子 壬子 氏子 生子 出于	4237.0
+stone	both	shape	9.35	A2156 A197	副使	29	4674	ok	次癸 次女 次壬 友愛 人發	2303.0
+stone	both	shape	9.40	A396 A690	都監	15	4674	ok	都人 都指 都點 拓本 都維	31.0
+stone	both	shape	11.1	A116 A1601	天雲	0	4674	absent	奉命 丞旨 季子 奉官 左右	-
+stone	both	shape	22.26	A438 A1472	十月	28	4674	ok	十月 七月 十六 十八 十方	1.0
+stone	both	shape	22.27	A1472 A438	月十	54	4674	ok	月十 月七 六十 朔十 八十	1.0
+stone	both	shape	23.12	A1472 A438	月十	54	4674	ok	月十 月七 以十 朔十 六十	1.0
+stone	both	shape	36.6	A1472 A438	月十	54	4674	ok	月十 月七 八十 六十 朔十	1.0
+stone	both	by_position	1.37	A448 A1383	國公	22	4674	ok	之公 於公 以公 先公 相公	18.0
+stone	both	by_position	9.32	A661 A750	統軍	4	4674	ok	去也 之子 有子 去兮 生子	3940.0
+stone	both	by_position	9.35	A2156 A197	副使	29	4674	ok	泰寺 泰山 泰州 寺者 寺爲	3483.0
+stone	both	by_position	9.40	A396 A690	都監	15	4674	ok	都知 都人 都府 都僧 都官	9.0
+stone	both	by_position	11.1	A116 A1601	天雲	0	4674	absent	之云 山云 授右 之右 左右	-
+stone	both	by_position	22.26	A438 A1472	十月	28	4674	ok	十月 二月 八月 五月 七月	1.0
+stone	both	by_position	22.27	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	both	by_position	23.12	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	both	by_position	36.6	A1472 A438	月十	54	4674	ok	月十 月二 朔十 月八 月五	1.0
+stone	both	whole	1.37	A448 A1383	國公	22	4674	ok	公之 夫人 府君 公主 公諱	8.0
+stone	both	whole	9.32	A661 A750	統軍	4	4674	ok	公之 子孫 夫人 子之 二十	2501.0
+stone	both	whole	9.35	A2156 A197	副使	29	4674	ok	開泰 泰寺 受具 泰山 受代	86.0
+stone	both	whole	9.40	A396 A690	都監	15	4674	ok	都部 內都 馬都 兵馬 部署	6.0
+stone	both	whole	11.1	A116 A1601	天雲	0	4674	absent	左右 公之 人之 夫人 皇帝	-
+stone	both	whole	22.26	A438 A1472	十月	28	4674	ok	二十 月十 十月 八月 月二	3.0
+stone	both	whole	22.27	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	both	whole	23.12	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	both	whole	36.6	A1472 A438	月十	54	4674	ok	二十 月十 十月 八月 月二	2.0
+stone	both	shape	10.10	A1354 A1661 A750	大將軍	13	1442	ok	使持節 守太子 六月十 今皇帝 合袝焉	120.0
+stone	both	shape	22.26	A438 A1472 A438	十月十	2	1442	absent	七月十 一月十 十月甲 六月十 十有七	-
+stone	both	by_position	10.10	A1354 A1661 A750	大將軍	13	1442	ok	生三子 之長子 爲君子 門弟子 之仲子	1092.0
+stone	both	by_position	22.26	A438 A1472 A438	十月十	2	1442	absent	二月十 十月二 八月十 五月十 七月十	-
+stone	both	whole	10.10	A1354 A1661 A750	大將軍	13	1442	ok	陁羅尼 女三人 軍節度 州刺史 宗皇帝	203.0
+stone	both	whole	22.26	A438 A1472 A438	十月十	2	1442	absent	月二十 十一月 朔二十 年歲次 十五日	-
+office	ink	shape	1.37	A448 A1383	國公	11	1325	ok	不以 泰山 奏以 下以 后以	781.0
+office	ink	shape	9.32	A661 A750	統軍	3	1325	ok	銀器 七千 崇祿 一失 去年	1298.0
+office	ink	shape	9.35	A2156 A197	副使	8	1325	ok	表奏 祗受 公食 泰山 告奏	658.0
+office	ink	shape	9.40	A396 A690	都監	0	1325	absent	不恭 辰卞 結集 羣小 校太	-
+office	ink	shape	11.1	A116 A1601	天雲	0	1325	absent	左右 羣小 奏以 羣請 名言	-
+office	ink	shape	22.26	A438 A1472	十月	5	1325	ok	十月 十六 一月 千戶 十八	1.0
+office	ink	shape	22.27	A1472 A438	月十	6	1325	ok	月十 一十 利州 同中 二十	1.0
+office	ink	shape	23.12	A1472 A438	月十	6	1325	ok	月十 一十 年十 封七 邑七	1.0
+office	ink	shape	36.6	A1472 A438	月十	6	1325	ok	月十 一十 乃者 二十 有常	1.0
+office	ink	by_position	1.37	A448 A1383	國公	11	1325	ok	之本 不以 所以 之以 可以	270.0
+office	ink	by_position	9.32	A661 A750	統軍	3	1325	ok	去年 去訖 已歸 今已 以臣	681.0
+office	ink	by_position	9.35	A2156 A197	副使	8	1325	ok	泰州 泰山 告奏 奏以 表奏	739.0
+office	ink	by_position	9.40	A396 A690	都監	0	1325	absent	之本 不恭 不爲 有國 辰卞	-
+office	ink	by_position	11.1	A116 A1601	天雲	0	1325	absent	奏以 左右 奏陳 奉國 奉上	-
+office	ink	by_position	22.26	A438 A1472	十月	5	1325	ok	十月 二月 一月 三月 九月	1.0
+office	ink	by_position	22.27	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	ink	by_position	23.12	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	ink	by_position	36.6	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	ink	whole	1.37	A448 A1383	國公	11	1325	ok	不可 女真 以來 夏國 南朝	870.0
+office	ink	whole	9.32	A661 A750	統軍	3	1325	ok	去訖 南朝 自去 陛下 女真	192.0
+office	ink	whole	9.35	A2156 A197	副使	8	1325	ok	告奏 泰州 泰山 利州 奏以	94.0
+office	ink	whole	9.40	A396 A690	都監	0	1325	absent	女真 辰卞 中國 契丹 夏國	-
+office	ink	whole	11.1	A116 A1601	天雲	0	1325	absent	左右 告奏 奏以 南朝 奏陳	-
+office	ink	whole	22.26	A438 A1472	十月	5	1325	ok	二十 二月 十二 三月 十月	5.0
+office	ink	whole	22.27	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	ink	whole	23.12	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	ink	whole	36.6	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	ink	shape	10.10	A1354 A1661 A750	大將軍	5	312	ok	充封冊 實封三 使持節 實封一 九月十	63.0
+office	ink	shape	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 千戶食 十八日 十一年 使利州	-
+office	ink	by_position	10.10	A1354 A1661 A750	大將軍	5	312	ok	事大之 等使崇 使持節 無疆之 不可以	50.0
+office	ink	by_position	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 月二十 十二月 十八日 十一月	-
+office	ink	whole	10.10	A1354 A1661 A750	大將軍	5	312	ok	持節備 節備禮 三百戶 節度使 父子之	58.0
+office	ink	whole	22.26	A438 A1472 A438	十月十	1	312	absent	月二十 十二月 年三月 十一月 年九月	-
+office	print	shape	1.37	A448 A1383	國公	11	1325	ok	各依 孝敬 周公 泰山 不以	13.0
+office	print	shape	9.32	A661 A750	統軍	3	1325	ok	長子 生民 父子 上帝 公侯	876.0
+office	print	shape	9.35	A2156 A197	副使	8	1325	ok	大契 太平 太保 加兵 大夫	656.0
+office	print	shape	9.40	A396 A690	都監	0	1325	absent	都統 千牛 創業 朔州 士卒	-
+office	print	shape	11.1	A116 A1601	天雲	0	1325	absent	竭節 眷言 奏以 名言 丕訓	-
+office	print	shape	22.26	A438 A1472	十月	5	1325	ok	十月 十六 十八 十四 一月	1.0
+office	print	shape	22.27	A1472 A438	月十	6	1325	ok	月十 一十 年十 二十 朔州	1.0
+office	print	shape	23.12	A1472 A438	月十	6	1325	ok	月十 一十 年十 二十 朔州	1.0
+office	print	shape	36.6	A1472 A438	月十	6	1325	ok	月十 一十 年十 二十 朔州	1.0
+office	print	by_position	1.37	A448 A1383	國公	11	1325	ok	國公 周公 本國 有國 各守	1.0
+office	print	by_position	9.32	A661 A750	統軍	3	1325	ok	之子 父子 長子 告奏 出兵	852.0
+office	print	by_position	9.35	A2156 A197	副使	8	1325	ok	祗受 次於 太后 太保 歲以	1165.0
+office	print	by_position	9.40	A396 A690	都監	0	1325	absent	都統 之本 統軍 大率 統和	-
+office	print	by_position	11.1	A116 A1601	天雲	0	1325	absent	眷言 之言 有言 名言 之命	-
+office	print	by_position	22.26	A438 A1472	十月	5	1325	ok	十月 二月 十年 十八 十二	1.0
+office	print	by_position	22.27	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	print	by_position	23.12	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	print	by_position	36.6	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	print	whole	1.37	A448 A1383	國公	11	1325	ok	國公 公之 公食 公事 韓國	1.0
+office	print	whole	9.32	A661 A750	統軍	3	1325	ok	子孫 子之 父子 告奏 晉王	268.0
+office	print	whole	9.35	A2156 A197	副使	8	1325	ok	祗受 歲次 女真 南朝 太平	376.0
+office	print	whole	9.40	A396 A690	都監	0	1325	absent	都統 軍都 兩路 部署 中京	-
+office	print	whole	11.1	A116 A1601	天雲	0	1325	absent	南朝 云爾 所請 輸之 涿州	-
+office	print	whole	22.26	A438 A1472	十月	5	1325	ok	二十 十二 二月 三月 十月	5.0
+office	print	whole	22.27	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	print	whole	23.12	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	print	whole	36.6	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	print	shape	10.10	A1354 A1661 A750	大將軍	5	312	ok	佑皇帝 使持節 祚皇帝 十一年 宋皇帝	11.0
+office	print	shape	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 十一年 十八日 十一月 州軍州	-
+office	print	by_position	10.10	A1354 A1661 A750	大將軍	5	312	ok	今遣使 之子孫 聖人之 無疆之 天地之	42.0
+office	print	by_position	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 十二月 月二十 十八日 十一月	-
+office	print	whole	10.10	A1354 A1661 A750	大將軍	5	312	ok	軍節度 之子孫 父子之 節度使 聖皇帝	133.0
+office	print	whole	22.26	A438 A1472 A438	十月十	1	312	absent	月二十 十二月 年三月 十一月 年九月	-
+office	both	shape	1.37	A448 A1383	國公	11	1325	ok	不以 泰山 奏以 各依 下以	130.0
+office	both	shape	9.32	A661 A750	統軍	3	1325	ok	長子 銀器 七千 一千 去年	1183.0
+office	both	shape	9.35	A2156 A197	副使	8	1325	ok	表奏 祗受 太保 大士 太傅	659.0
+office	both	shape	9.40	A396 A690	都監	0	1325	absent	都統 創業 不恭 金革 婦人	-
+office	both	shape	11.1	A116 A1601	天雲	0	1325	absent	左右 奏以 名言 眷言 奉表	-
+office	both	shape	22.26	A438 A1472	十月	5	1325	ok	十月 十六 十八 一月 十四	1.0
+office	both	shape	22.27	A1472 A438	月十	6	1325	ok	月十 一十 二十 年十 朔州	1.0
+office	both	shape	23.12	A1472 A438	月十	6	1325	ok	月十 一十 年十 二十 封七	1.0
+office	both	shape	36.6	A1472 A438	月十	6	1325	ok	月十 一十 二十 年十 封七	1.0
+office	both	by_position	1.37	A448 A1383	國公	11	1325	ok	國公 周公 本國 不以 所以	1.0
+office	both	by_position	9.32	A661 A750	統軍	3	1325	ok	去年 之子 去訖 長子 父子	763.0
+office	both	by_position	9.35	A2156 A197	副使	8	1325	ok	祗受 泰山 泰州 奏以 告奏	979.0
+office	both	by_position	9.40	A396 A690	都監	0	1325	absent	都統 之本 統軍 統和 則有	-
+office	both	by_position	11.1	A116 A1601	天雲	0	1325	absent	奏以 奏陳 左右 之言 有言	-
+office	both	by_position	22.26	A438 A1472	十月	5	1325	ok	十月 二月 十年 十八 十二	1.0
+office	both	by_position	22.27	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	both	by_position	23.12	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	both	by_position	36.6	A1472 A438	月十	6	1325	ok	月十 月二 年十 二十 一十	1.0
+office	both	whole	1.37	A448 A1383	國公	11	1325	ok	國公 女真 不可 父母 南朝	1.0
+office	both	whole	9.32	A661 A750	統軍	3	1325	ok	子孫 南朝 告奏 陛下 夏國	321.0
+office	both	whole	9.35	A2156 A197	副使	8	1325	ok	泰山 泰州 利州 祗受 使利	34.0
+office	both	whole	9.40	A396 A690	都監	0	1325	absent	都統 軍都 中京 兩路 部署	-
+office	both	whole	11.1	A116 A1601	天雲	0	1325	absent	左右 南朝 告奏 朝廷 云爾	-
+office	both	whole	22.26	A438 A1472	十月	5	1325	ok	二十 十二 二月 三月 十月	5.0
+office	both	whole	22.27	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	both	whole	23.12	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	both	whole	36.6	A1472 A438	月十	6	1325	ok	二十 十二 二月 三月 十月	8.0
+office	both	shape	10.10	A1354 A1661 A750	大將軍	5	312	ok	使持節 充封冊 九月十 封一千 宋皇帝	18.0
+office	both	shape	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 十一年 十八日 十一月 千戶食	-
+office	both	by_position	10.10	A1354 A1661 A750	大將軍	5	312	ok	使持節 契丹國 契丹皇 之子孫 事大之	97.0
+office	both	by_position	22.26	A438 A1472 A438	十月十	1	312	absent	九月十 月二十 十二月 十八日 十一月	-
+office	both	whole	10.10	A1354 A1661 A750	大將軍	5	312	ok	持節備 節備禮 使持節 充封冊 父子之	243.0
+office	both	whole	22.26	A438 A1472 A438	十月十	1	312	absent	月二十 十二月 年三月 十一月 年九月	-
