@@ -2,7 +2,17 @@
 
 [研究札记](docs/research.md) · [给 agent 的指南](AGENTS.md) · [加入新材料](docs/add.md) · [数据字典](docs/schema.md) · [English](docs/quickstart.md)
 
-**契丹人怎样说“连一件事也没有”？**
+## 祸福和四时，后面是不是同一句“无常”？
+
+《耶律副部署墓志》引完“皇天无亲，惟德是辅”，接着写“又曰”。祸、福两块之后，我们试着按“常＋无”读。《耶律详稳墓志》在“四时”之后也用了近似的两个长字组。
+
+[![两处九个原字中有七个相同，两个差别都在第三格。](docs/fortune.svg)](docs/fortune.md)
+
+在 25 篇电子录文里逐项比较了 151 组，只有《详稳》这一组与《副部署》相差两字，下一组相差六字。**两处原字不同，《详稳》真伪也有争议。** “祸福无常”和“四时无常〔定〕”是可以被新材料推翻的试读。图按字表排写。
+
+[原文、旧释和竞争解释](docs/fortune.md) · [识图与统计检验](docs/season.md) · [在新录文里找反例](docs/add.md#把新碑作为独立检验)
+
+## 契丹人怎样说“连一件事也没有”？
 
 《道宗哀册》和《仁懿皇后哀册》里，有两处连着写了相同的三个字组。《萧仲恭墓志》里，第一块换成了“一”，中间的“事”和它后面的字没变。
 
@@ -40,7 +50,7 @@
 
 **手里只有一份 PDF，想搜某几个原字？** [按编号查词](docs/tiles.md)接受 470 个原字的一至七字组合，离线给出候选页和局部。留出三篇，给定字块位置，模型能读回 2,682 / 3,187 块。另有[不告诉位置的检索测试](data/studies/tiles/cuts.tsv)，可查漏例和多余结果。
 
-把《全辽文》的用字和两件辽代汉文拓片分开，用卷积网络试着从图像预测用法。模型能从 3,022 个汉字里找回 18 个大字的直接借写。仍须防一个陷阱，文书组把“國公”猜对，换掉第一个字，399 次里还有 298 次猜对。[读实验和失败案例](docs/shape.md) · [查逐题名次](data/studies/shape/learn.tsv)
+我们把 192 维图像特征映射到《全辽文》的 128 维上下文向量。把训练时没用来配图的 29 道小字义题放进三千个汉字里，第一名没有一次答对。单做字形检索时，在 84 个有借写记录的大字中，18 个的对应汉字能在 3,022 字中排第一。仍须防一个陷阱，文书组把“國公”猜对，换掉第一个字，399 次里还有 298 次猜对。[读实验和失败案例](docs/shape.md) · [查逐题名次](data/studies/shape/learn.tsv)
 
 要筛出单写的原字，可以再用[字块边界模型](docs/block.md)。在三篇检验材料里，找全 28 处需要翻看的框从 113 个降到 35 个。只测到了 026 和 262，异版和字形相近的页码仍会干扰判断。
 
@@ -62,7 +72,7 @@
 | 内容 | 规模 | 入口 |
 | --- | ---: | --- |
 | 实物、分目与对照条目 | 221 | [逐件目录](data/catalog/items.tsv) · [缺项](data/catalog/missing.tsv) · [同物关系](data/catalog/relations.tsv) |
-| 文献及其他来源 / 逐件引据 | 636 / 1,073 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
+| 文献及其他来源 / 逐件引据 | 645 / 1,107 | [来源](data/catalog/sources.tsv) · [引据](data/catalog/links.tsv) |
 | 影像著录 | 249 | [出处、作者、许可、摘要](data/catalog/images.tsv) |
 | 小字可重建底本 | 25 个文本单元、21 个分组 | [文本](data/corpus/documents.tsv) · [七版校验值](data/corpus/snapshots.tsv) |
 | 逐处校勘记录 | 2,325 | [改动表](data/apparatus/changes.tsv) · [《韩高十墓志》九例](data/apparatus/gao9.tsv) · [174 与 175](data/apparatus/pair_audit.tsv) |
@@ -74,9 +84,9 @@
 
 ## 先查一条记录
 
-v0.2.0 加入了葬地释读、48 个读图位置，以及可以在自己电脑上查摹本的[小字图像检索器](docs/finder.md)。
+v0.3.0 增加[祸福与四时](docs/fortune.md)、[爵号异读](docs/jing.md)、[单字图像和词义实验](docs/shape.md)，还收录了[未能通过检验的一条预测](docs/virtue.md)。
 
-[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.2.0/khitan-inscriptions-v0.2.0.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
+[下载带 SQLite 的研究包](https://github.com/Zbcc0826/khitan-inscriptions/releases/download/v0.3.0/khitan-inscriptions-v0.3.0.zip) 或直接克隆仓库。研究包内附公开版数据库，可跳过下面的 `build`。
 
 以下命令需 Python 3.10 或更高版本，在仓库根目录运行，仅使用标准库，无需联网，也不用配置模型密钥。CLI 默认输出 JSON，`--pretty` 须置于子命令之前。
 
@@ -115,7 +125,7 @@ python -m unittest discover -s tests
 
 第一条检索命中《道宗哀册》`Dao 30.31` 和《仁懿皇后哀册》`Ren 24.1`。去掉 `--across` 只剩仁懿。道宗这三块在原拓上写在同一列，排印本恰好在其中换行。第二条检索应命中三处。
 
-`v0.2.0` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
+`v0.3.0` 的 `extended` 层有 21,234 个位置，19,977 个完整块，完整块内共 50,333 个原字。
 
 若系统信任库与 Python 配置不同，可改用 `python -m khitan fetch small --curl`。两种方式都会校验 TLS、字节数与 SHA-256。遇到站点变更、登录限制或版本不符时，请保留报错信息，改放匹配的合法副本，或将其登记为新版。
 
@@ -138,6 +148,6 @@ python3 -m khitan --db local/demo.sqlite screen --scope example
 
 ## 署名与引用
 
-**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.2.0　｜　[MITNC-1.0](LICENSE)
+**Zbcc0826 · Codex（契丹文字破译项目）**　｜　研究快照 v0.3.0　｜　[MITNC-1.0](LICENSE)
 
 引用建议见 [CITATION.cff](CITATION.cff)。请同时标出所用提交或标签、层名、碑名、版本、行和块序，并引用原作者与原刊。原创部分依 [MIT + NO CLAUDE License](LICENSE) 提供，第三方材料与历史原文的权利不因本项目整理而改变。

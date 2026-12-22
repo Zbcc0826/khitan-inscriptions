@@ -43,3 +43,5 @@ Zbcc0826 发起项目，确定问题、共享范围和协作方式。Codex（契
 ## 独写原字与四德
 
 [单块排列模型](docs/block.md)另用 `al116` 的三篇标框训练。发布的是自训权重及模型输出的数值、定位和人工复核记录。[四德检验](docs/virtue.md)沿用上面的来源和《全辽文》快照。新列书目与原文页号见[来源表](data/catalog/sources.tsv)和[逐件索引](data/catalog/links.tsv)。短语、出处和不同释读各归原作者。
+
+[祸福、四时对读](docs/fortune.md)沿用以上原件和识图模型。排写图 [fortune.svg](docs/fortune.svg) 按 Noto Serif Khitan Small Script 生成，见 [OFL](licenses/Noto-OFL.txt) 和[排版脚本](tools/figure_fortune.py)。[来源表](data/catalog/sources.tsv)的 `mkCognates、mkSeg、mkVar、mkLoans、mkUses` 指向大竹昌巳研究的第三方转录。`ShuCai、Sun6、ChenWX22` 仅为汉文比较材料。两组[检验](docs/season.md)的数字、图像框、表述和假说是本项目成果。相同旧说、书影、目录、原文及字体权利按原来源处理。

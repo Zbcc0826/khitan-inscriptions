@@ -55,6 +55,10 @@ python3 -m khitan --db local/field.sqlite freq --scope added --width 2
 
 以上后面三条适用于小字。大字改用 `search A976 --script large --scope added`、`freq --script large --scope added`。`screen` 只针对小字。若已完成 `rebuild`，加入 `build --layer extended --with-local` 后可以用 `--scope combined`。它会逐位置合计底本和自加实录。遇到一碑两版时需回到 `--scope added` 与 `reference` 分别分析，避免重复。
 
+**检查“祸福／四时”后的两块。** 在上面的 `screen` 返回值里找 `season_pairs`。它以《副部署》32 的 `247-224-254-080-140 067-366-349-348` 为基准，每块允许换一个原字。保留 `left2, left, right, right2`，即前后各两块，及差异格号 `c_pos, d_pos`。`reference` 为 `UMR` 或 `Xiang` 表示同那一组拼写完全一致，`near` 是其他近形。该标签只比较形式。节录坐标与原书不同时请回查录入的行定位。请将《副部署》的其他录文归到 `UMR`，将《详稳》的其他录文归到 `Xiang`。相同引典和转录来源仍需人工去重。
+
+可另查 `python3 -m khitan --db local/field.sqlite search "247-224-?-080-140 067-366-?-348" --scope added --across`，把差异限在第三格。只查此式会漏掉其他位置的差别。请明确记下零结果和近义词未命中项，参见[现有检验](season.md)。
+
 例外情况先看标准错误。已有版本需修复时，新建另一 ID，沿用原 `group`，说明与旧版的关系。`add` 写 `local/additions/`，重新 `build --with-local` 才能在所选 SQLite 库中看到它。个人版本默认不会出现在 git 跟踪清单中。
 
 ## 给研究 agent 的复验任务

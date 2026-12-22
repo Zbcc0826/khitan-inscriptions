@@ -160,3 +160,20 @@ WHERE a.original='-' OR a.all215='-';
 |`virtue_windows`、`virtue_chinese`、`virtue_counts`|[四德](virtue.md)的相邻两块与汉文对照。`at` 按小字版次行号和列内次序。`vol,piece,span,char` 依次为卷、篇、连续汉字段和段中字位。`family` 标家族复用，`control` 标世系表。`excluded` 单列留出的两篇哀册。|
 |`virtue_pairs`|`family` 区分三种相邻查询，`left,n1,x,y,b` 和 `right,n2,xx,yy,bb` 为两组候选的编号串、原排名、中心与估计原字大小。`rank` 为页内同类排名。|
 |`virtue_terms`、`virtue_survey`、`virtue_peak`、`virtue_review`|`top` 留空仅参与计算，0 保留正分，正整数保留全库前若干。`windows` 为每页返回的框数。按 `word,rank` 接人工记录，`group` 相同按同一处计。`class=longer` 表示还有尾原字。|
+
+## 祸福、四时与无常
+
+[试读和旧释](fortune.md)与[复算方法](season.md)分开。以下两组在公开 SQLite 中分别加 `fortune_` 和 `season_` 前缀。页码从 1 数起，图像框为左上原点的 PDF 点数，行号和字块序用 `at`。`UMR` 是另查的排印本，未并入机读正文。
+
+|表|怎样读|
+|---|---|
+|`fortune_boxes`、`fortune_stone`|按 `id` 关联。`layer` 为拓片或排印，`slot` 从 1 起。`expected` 是读图前采用的原字号，`rank` 是在网络 470 类中的序位。|
+|`fortune_matches`、`fortune_shift`|`pairing` 指四处组成两对的三种办法。`dx,dy` 在前表是相关比较的像素偏移，在后表是裁框移动的 PDF 点。后表四个代号列为 348 名次减 020 名次，正数偏向 020。|
+|`fortune_windows`、`fortune_counts`|按 `tags` 标出可能重叠的词形集合。`AB` 要求相邻，A1、A2、A3 区分 081、082.1、082。D 在计数表里包含词干和所有词尾，W30、W33 专指 020、348 结尾。`C_tail` 含各种加尾，当前只见 140。|
+|`season_distances`、`season_totals`|所有五原字块紧接四原字块的例子。`dc,dd` 对《副部署》逐位比较，`different` 是两列之和。`sample` 区分剔除《详稳》前后。|
+|`season_profile`、`season_pairs`|全语料内不同 `group` 两两比较。后表仅列每块差别至多一个原字的对。`same_pos` 要求两处都有差异且位置相同。|
+|`season_frames`、`season_robustness`、`season_families`|星号处可填的原字及位置，按有无排除项计相同框架种数。`with_target` 表示至少有一条目标框架。另列两词族和“四时”近邻。|
+|`season_boxes`、`season_slots`、`season_focus`|`slot` 是指定对照原字的位置。`pick` 在四个原字中比较，`rank` 仍指 470 类。拓片每个目标格平移 25 次含原位。印本只有原位。|
+|`season_neighbors`、`season_permutations`|`neighbor`、`pick` 为参照框及标签。带 4 的列另含 112 一例。`as_good` 是同等或更佳的重排数。|
+|两组的 `terms`、`survey`、`peak`|查询清单的 `top` 为空时参与检索但不生成汇总。`survey` 为每词每页保留的候选框数，`peak` 为每词汇总排序，`rank` 是跨页名次，`n` 是页内名次。|
+|`season_columns`、`season_distribution`、`season_review`|前二十及两排印页全部候选。`c_` 和 `d_` 指两块的查询、中心、尺寸和分数。`ge3` 表示两块较低分至少为 −3，以此类推。`rank` 连接人工复核，未判为新见证的行不能算确认命中。|

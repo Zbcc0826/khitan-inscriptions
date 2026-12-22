@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from . import burial, doubles, endings, focus, gather, ling, mask, nu
+from . import burial, doubles, endings, focus, fortune, gather, ling, mask, nu, season
 from .core import APP, CORPUS, LOCAL, position, read, require, write
 from .database import load_layer
 from .query import concordance, corpus
@@ -119,6 +119,8 @@ def run(name):
         "children": child_study,
         "343": double_study,
         "119": focus_study,
+        "fortune": lambda out: fortune.run(load_layer("extended"), out),
+        "season": lambda out: season.run(load_layer("extended"), out),
         "ling": lambda out: ling.run(load_layer("extended"), out),
         "gather": lambda out: gather.run(load_layer("extended"), out),
         "nu": lambda out: nu.run(load_layer("extended"), out),
@@ -132,6 +134,7 @@ def screen(con, scope="added", doc=None):
     """Frozen hypotheses. No candidate in an added text is treated as a reference."""
     rows = corpus(con, "small", scope, doc)
     work = {d["holdout"] for d in read(CORPUS / "documents.tsv")}
+    work.add("UMR")  # Manually inspected source used to form a hypothesis outside the frozen corpus.
     groups = sorted({r["holdout"] for r in rows})
     hits = {}
     for key in (
@@ -164,6 +167,12 @@ def screen(con, scope="added", doc=None):
         "340-127 162-067",
         "342-341",
         "343-341",
+        "151-081-189 335-277",
+        "151-082.1-189 335-277",
+        "368 279-354",
+        "247-224-254-080-140",
+        "067-366-349-348",
+        "247-224-?-080-140 067-366-?-348",
     ):
         hits[key] = concordance(rows, "small", key, across=True)
     return dict(
@@ -173,6 +182,7 @@ def screen(con, scope="added", doc=None):
         known_groups=sorted(set(groups) & work),
         eligible_new_groups=sorted(set(groups) - work) if scope != "example" else [],
         hits=hits,
+        season_pairs=season.screen(rows),
         ending_windows=list(endings.contexts(rows)),
         ling_windows=list(ling.windows(rows)),
         gather_windows=list(gather.observations(rows)),

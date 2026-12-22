@@ -61,7 +61,20 @@ def parser():
     p.add_argument("id")
     p = subs.add_parser("study", help="reproduce a study on frozen reference layers")
     p.add_argument(
-        "name", choices=["119", "pair", "343", "children", "burial", "nu", "gather", "ling", "all"]
+        "name",
+        choices=[
+            "119",
+            "pair",
+            "343",
+            "children",
+            "burial",
+            "nu",
+            "gather",
+            "ling",
+            "fortune",
+            "season",
+            "all",
+        ],
     )
     for name in ("evidence", "render"):
         p = subs.add_parser(name, help="look up one position or crop the original PDF to local/images/")

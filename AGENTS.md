@@ -10,6 +10,7 @@
 |一处校勘靠什么|`python3 -m khitan evidence Gao 15 15`。看 `changes`、`pair_audit` 和 `references`，必要时按 [图像指南](docs/vision.md) 调 `render`|
 |统计原字或连续块|按 [README](README.md) 重建七层，`build --layer extended` 后使用 `search`、`freq` 或 SQL|
 |复核一项主张|`python3 -m khitan study 119`、`study pair`、`study children`、`study 343`、`study burial` 或 `study nu`。这些读取指定的冻结层，忽略自加材料和 `--db`|
+|检验“祸福／四时”后的两个长字组|先看[试读](docs/fortune.md)与[保留的反例](docs/season.md)。复算用 `python3 -m khitan study fortune` 和 `python3 -m khitan study season`。在自己的数据库用 `screen --scope added` 检查 `season_pairs`。旧材料 UMR、Xiang 和它们的重印不能当作独立验证|
 |新碑、新版本、反例|阅读 [docs/add.md](docs/add.md)，先 `add 文件 --check`。使用独立 `--db local/new.sqlite` 编译和测试，保留原始版本|
 |查“汉儿的”后接什么|读[命名试译](docs/ling.md)和[两对词尾](docs/endings.md)。执行 `python3 -m khitan study ling`。对新录文看 `ling_windows` 和 `ending_windows`，校注与旧录分开保存。|
 |在原刊查任意小字组合|看[按编号查词](docs/tiles.md)，先用 `python3 tools/tiles_check.py` 复核基准。执行 `python tools/tiles_scan.py --pdf local/my.pdf --words 162-362-118-262 339-235 --run new1`。连写、分写分开查，空查也可能出图|

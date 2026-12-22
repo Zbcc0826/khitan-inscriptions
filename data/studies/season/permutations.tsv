@@ -1,0 +1,4 @@
+method	n	observed	permutations	as_good	score0	score1	score2	score3	score4	score5	score6	score7	score8	score9	score10
+cnn	10	4	2520	985	98	286	592	559	494	297	138	45	10	1	0
+pixels	10	2	2520	2113	128	279	545	491	609	299	127	31	11	0	0
+hog	10	2	2520	2053	131	336	396	574	640	282	115	38	8	0	0

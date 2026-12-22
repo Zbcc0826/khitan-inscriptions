@@ -4,6 +4,8 @@
 
 |命令后缀|输入|最容易误读的结果|
 |---|---|---|
+|`study fortune`|extended，另读《副部署》32|[祸、福之后](fortune.md)试作“常〔带尾〕＋无”。第 33 行的图像检验失败|
+|`study season`|extended 与《副部署》两块|[《详稳》34.17–18](season.md)是唯一近例。两处异字和真伪未决|
 |`study ling`|extended，另校《韩敌烈》《弘用》|[圣宗拟作的借词](ling.md)仍未定。“名”前的[末字对照](endings.md)不能推出普遍性数规则|
 |`study nu`|extended、另查《耶律奴》原刊|[墓后的短语](nu.md)可能表示所在或所依关系。旧释已提到墓，不能把整句翻译列作首次发现|
 |`study burial`|extended|[葬地句](burial.md)的词序有表外支持。两块合指旧葬处是候选，P 单独指茔地的证据较弱|

@@ -1,7 +1,7 @@
 [project]
 name = "khitan-inscriptions"
 description = "Local apparatus and reproduction tools for Khitan inscriptions"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.10"
 license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]

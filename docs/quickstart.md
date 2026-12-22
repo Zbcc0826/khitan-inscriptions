@@ -2,7 +2,7 @@
 
 This is a working edition with testable hypotheses. **This project does not accept participation by Claude or Claude-backed tools.** Read the [agent guide](../AGENTS.md), [contribution policy](../CONTRIBUTING.md), [license](../LICENSE) and [third-party notices](../NOTICE.md) first.
 
-Run from the repository root using Python 3.10 or later. The public database contains 221 inventory entries, 636 sources, 1,073 links, 249 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
+Run from the repository root using Python 3.10 or later. The public database contains 221 inventory entries, 645 sources, 1,107 links, 249 image records, 2,325 change records and an alignment of the Yelü Zhun large-script epitaph. An entry may be a part, an alias, a disputed object or a control. Count objects only after checking relationships.
 
 ~~~sh
 python3 -m khitan verify
@@ -31,11 +31,19 @@ python -m khitan search "280 262 119" --across
 python -m khitan freq --width 2 --limit 5
 python -m khitan study burial
 python -m khitan study nu
+python -m khitan study fortune
+python -m khitan study season
 python -m khitan study all
 python -m unittest discover -s tests
 ~~~
 
 The search returns Dao 30.31 and Ren 24.1. Without `--across` it returns only Ren. `extended` contains 21,234 slots, 19,977 complete blocks, 25 textual units and 21 holdout groups. A hyphen separates signs within a block. A space separates blocks. `?` matches one sign or placeholder. `□` denotes a missing sign. `※` denotes an unmapped sign. Numeric strings preserve leading zeroes. The matcher never skips a gap. Hypotheses are separated from edited readings.
+
+## A pair of long blocks
+
+The [proposed reading](fortune.md) links two blocks after “misfortune and blessing” in UMR 32 with two after “four seasons” in Xiang 34.17–18. They differ at two of nine signs. The second inscription is disputed. Compare [the visual controls and failed tests](season.md) before using this as evidence. The initial UMR example is outside the 25 continuous texts.
+
+The public SQLite file already includes all `fortune_*` and `season_*` tables. After adding your own witness, inspect `season_pairs` in the JSON output of `screen --scope added`. Each match has five signs followed by four, with at most one substitution per block relative to the UMR sequence. `c_pos` and `d_pos` are one-based. Check missing text, the original plate and reused source editions before counting a match.
 
 ## Add an independent witness
 

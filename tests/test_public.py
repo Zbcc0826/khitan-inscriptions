@@ -30,7 +30,7 @@ class PublicData(unittest.TestCase):
     def test_metadata(self):
         meta = verify()
         self.assertEqual(
-            (meta["items"], meta["sources"], meta["links"], meta["images"]), (221, 636, 1073, 249)
+            (meta["items"], meta["sources"], meta["links"], meta["images"]), (221, 645, 1107, 249)
         )
         self.assertEqual(self.counts["cells"], 1433 + 11 + 5)
 

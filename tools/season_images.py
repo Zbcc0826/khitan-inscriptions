@@ -6,9 +6,9 @@ from itertools import product
 import numpy as np
 import pymupdf as fitz
 from kss_tiles import IDS, K, encode, eprob, idx, parts, pool, reader
-from season_text import BASE, OUT, V
 
 from khitan.core import index, read, require, write
+from khitan.season import BASE, OUT, V
 from khitan.sources import checked, selected
 
 
