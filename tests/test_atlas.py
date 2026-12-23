@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':381,'词组索引':273,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':385,'词组索引':269,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -256,3 +256,16 @@ class NameChecks(unittest.TestCase):
         p=[r for r in load('praise22.csv') if r[-1]=='1']
         self.assertEqual([r[10:12] for r in p],[['2','3'],['2','5']])
         self.assertEqual([i for i in range(3,10) if p[0][i]!=p[1][i]],[7])
+
+    def test_modal(self):
+        rows=load('modal.csv')
+        self.assertEqual(Counter(r[1] for r in rows)['076-131-152'],4)
+        self.assertEqual(sum(r[1]=='227-334' and r[3].split()[:1]==['146'] for r in rows),7)
+        self.assertEqual(Counter(r[1] for r in load('ends23.csv')),{'361':25,'152':20,'205':6,'221':3})
+        pairs=load('links23.csv')
+        self.assertEqual(Counter(r[3] for r in pairs),{'Zhong.42.49':2,'Zhong.42.47':1,'KL.18.5':1})
+        neg=load('paired23.csv')
+        self.assertEqual(len(neg),19)
+        self.assertEqual([(r[5],r[7]) for r in neg if r[5]],
+                         [('AB','9'),('近似AB','11'),('BA','13'),('AB','23')])
+        self.assertEqual([r[0] for r in neg if r[1]!=r[3]],['Cha.11.34'])

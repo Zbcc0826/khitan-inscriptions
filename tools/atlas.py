@@ -192,6 +192,8 @@ from atlas_stems import annotate as stem_notes
 stem_notes(manual,special)
 from atlas_bridge import annotate as bridge_notes
 bridge_notes(manual,special)
+from atlas_modal import annotate as modal_notes
+modal_notes(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
