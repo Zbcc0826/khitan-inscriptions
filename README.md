@@ -6,7 +6,7 @@
 
 [下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [怎样加载本地字形包](docs/atlas/#从-github-下载的代码怎样加载本地字形图) · [逐行 CSV](docs/atlas/lines.csv)
 
-从耶律玦的封赐数字读起。138 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
+从耶律玦的封赐数字读起。172 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
 
 ## 《耶律凖墓志》里，“诸事”写到哪里？
 

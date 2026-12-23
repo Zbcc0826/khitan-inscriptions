@@ -153,6 +153,8 @@ extend(manual,lines)
 align(special,lines)
 from atlas_windows import second
 second(manual,special,lines)
+from atlas_large import large
+large(manual,special,lines)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
