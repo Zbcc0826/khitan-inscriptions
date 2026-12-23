@@ -168,6 +168,9 @@ daughters(manual,special,lines)
 from atlas_issue import annotate as issue
 issue(manual,special,lines)
 
+from atlas_slots import annotate as slots
+slots(manual,special,lines)
+
 def spans(d,l,rs):
     if d=='JU' and l in forms:
         starts=[(int(i),g)for i,g in re.findall(r'(\d+)(\S+)',forms[l])]+[(len(rs)+1,'')]

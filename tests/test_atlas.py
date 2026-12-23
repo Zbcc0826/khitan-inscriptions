@@ -9,6 +9,14 @@ def load(name):
         return list(csv.reader(f))[1:]
 
 class Atlas(unittest.TestCase):
+    def test_slots(self):
+        rows = load('slots.csv')
+        self.assertEqual({tuple(r[1:4]) for r in rows if r[0]=='人无'},
+                         {('Xu','26','29'),('Xiang','4','27')})
+        self.assertEqual(sum(r[5]=='067-262' for r in rows),12)
+        self.assertEqual(sum(r[0]=='bir形' for r in rows),7)
+        self.assertTrue(any(r[1:4]==['Nan','5','5'] and r[4].endswith('□-□-□') for r in rows))
+
     def test_addresses(self):
         cells=defaultdict(list)
         for r in load('positions.csv'):
@@ -17,7 +25,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':326,'词组索引':326,'待释':51})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':330,'词组索引':322,'待释':51})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
