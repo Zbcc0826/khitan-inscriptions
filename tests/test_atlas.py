@@ -9,6 +9,17 @@ def load(name):
         return list(csv.reader(f))[1:]
 
 class Atlas(unittest.TestCase):
+    def test_case(self):
+        rows=load('case.csv')
+        for omit,long,short in [((),(19,25),(0,47)),(('JU',),(15,20),(0,41)),(('JU','Xu'),(12,17),(0,35))]:
+            for tag,expected in [('长式',long),('短式',short)]:
+                group=[r for r in rows if r[0]==tag and r[1] not in omit]
+                self.assertEqual((sum(r[9] in ('205','179') for r in group),len(group)),expected)
+        self.assertTrue(any(r[:4]==['其他366','Xu','46','1'] and r[10]=='45' for r in rows))
+        self.assertFalse(any(r[0]=='长式' and r[7] for r in rows))
+        self.assertEqual(load('case_image.csv')[0][3:5],['Xu.50.40','295-062-264'])
+        self.assertTrue(any(r[:3]==['Xu','47','27'] and r[5]=='残缺' for r in load('positions.csv')))
+
     def test_grant(self):
         rows=load('grant.csv')
         self.assertEqual(Counter(r[1] for r in rows if r[0]=='职后否定'),
@@ -45,7 +56,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':343,'词组索引':311,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':350,'词组索引':304,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)

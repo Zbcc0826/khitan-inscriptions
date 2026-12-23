@@ -174,6 +174,8 @@ from atlas_negation import annotate as negation
 negation(manual,special)
 from atlas_grant import annotate as grant
 grant(manual,special)
+from atlas_case import annotate as case_notes
+case_notes(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
