@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':372,'词组索引':282,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':377,'词组索引':277,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -228,3 +228,16 @@ class NameChecks(unittest.TestCase):
         self.assertFalse(any(r[5]=='162-236-341' for r in rows))
         self.assertEqual(sorted((r[0],r[4]) for r in rows if r[5] in ('133-186','162-236-361')),
                          [('JU','134-140'),('Ling','134-140')])
+
+    def test_stems(self):
+        rows=load('stems.csv')
+        self.assertEqual(len(rows),176)
+        self.assertEqual(Counter(r[4] for r in rows if r[8]=='挞不衍形后'),{'344':5,'344-144':1})
+        self.assertEqual(Counter(r[4] for r in rows if r[3]=='028-058' and r[4].startswith('261-349-')),
+                         {'261-349-020':4,'261-349-341':2,'261-349-361':3})
+        groups=defaultdict(set)
+        for r in load('mask21.csv'):
+            self.assertNotIn(r[2],('DiX','JU'))
+            groups[r[0]].add(r[5])
+        self.assertEqual(len(groups),3)
+        self.assertEqual(set.intersection(*groups.values()),{'028-058-222'})

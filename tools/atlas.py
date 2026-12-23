@@ -188,6 +188,8 @@ from atlas_lineage import annotate as lineage_notes
 lineage_notes(manual,special)
 from atlas_names import annotate as name_notes
 name_notes(manual,special)
+from atlas_stems import annotate as stem_notes
+stem_notes(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
