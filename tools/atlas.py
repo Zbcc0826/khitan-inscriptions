@@ -151,6 +151,8 @@ Xiang 30|时序|四时……|6–7，见 fortune|与34行开头相合，不能�
 from atlas_windows import extend,align
 extend(manual,lines)
 align(special,lines)
+from atlas_windows import second
+second(manual,special,lines)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
