@@ -17,7 +17,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':298,'词组索引':354,'待释':51})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':308,'词组索引':344,'待释':51})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -45,3 +45,17 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(seen),711)
         self.assertEqual(len(load('frames.csv')),321)
         self.assertEqual(len(load('paragraphs.csv')),133)
+
+    def test_parallel(self):
+        pairs=load('parallel.csv')
+        self.assertEqual(Counter(r[0] for r in pairs),{'12':1,'11':3,'7':30})
+        self.assertIn('12 DiX 12 16 KL 4 21 6 188-246 188-169'.split(),pairs)
+        variants=load('alternations.csv')
+        self.assertEqual(len(variants),22)
+        for a,b,i,n,m,x,y in variants:
+            parts=a.split('-')
+            self.assertEqual(parts[int(i)-1],'169')
+            parts[int(i)-1]='246'
+            self.assertEqual('-'.join(parts),b)
+            self.assertEqual((int(n),int(m)),(len(x.split()),len(y.split())))
+        self.assertEqual([r[4] for r in load('positions.csv') if r[:2]==['KL','4'] and r[2] in ('32','33')],['女儿?','子女'])
