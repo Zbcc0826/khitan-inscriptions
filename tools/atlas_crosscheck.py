@@ -131,7 +131,7 @@ def main():
     print(f'[PASS] Check 4 (Chronology): all {len(required_anchors)} Liao-Jin reign/year anchors verified consistent.')
 
     # Check 5: Repository privacy & safety boundaries (strict across ENTIRE docs/atlas/)
-    all_public = [ATLAS / 'reader.html'] + sorted(list(ATLAS.glob('*.md')) + list(ATLAS.glob('*.csv')))
+    all_public = [ATLAS / 'reader.html', ATLAS / 'onepage.html'] + sorted(list(ATLAS.glob('*.md')) + list(ATLAS.glob('*.csv')))
     for p in all_public:
         txt = p.read_text(encoding='utf-8', errors='ignore')
         if '/Users/' in txt or '/Volumes/' in txt:

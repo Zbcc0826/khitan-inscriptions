@@ -1,6 +1,6 @@
 # 契丹碑志逐行对读
 
-[下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [篇目索引](index.csv) · [段落索引](paragraphs.csv) · [逐行表](lines.csv) · [逐位表](positions.csv)
+[成果总览单页](onepage.html) · [下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [篇目索引](index.csv) · [段落索引](paragraphs.csv) · [逐行表](lines.csv) · [逐位表](positions.csv)
 
 [最新研究 · 第三十六批 动词否定与原典铁证高频再突破](frontier2.md) · [28 项突破与硬骨头表](frontier36.csv) · [残余 6 条待核表](audit33_conflicts.csv)
 

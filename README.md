@@ -4,9 +4,33 @@
 
 ## [逐行对读 · 26 个录文单元](docs/atlas/)
 
-[下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [怎样加载本地字形包](docs/atlas/#从-github-下载的代码怎样加载本地字形图) · [逐行 CSV](docs/atlas/lines.csv)
+[成果总览单页（One-Page）](docs/atlas/onepage.html) · [下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [怎样加载本地字形包](docs/atlas/#从-github-下载的代码怎样加载本地字形图) · [逐行 CSV](docs/atlas/lines.csv)
 
-从耶律玦的封赐数字读起。全库 711 行已编成 [133 个候选段落](docs/atlas/paragraphs.csv)。401 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
+从耶律玦的封赐数字读起。全库 26 个录文单元、711 行（22,664 位）已编成 [133 个候选段落](docs/atlas/paragraphs.csv)，并全部纳入研判层（史传对读 8 行、片段研判 703 行）。完整位 21,407 处中已有 **8,616 位提示（40.2%）**，12,791 处未释与 1,257 处残缺全部原位保留，跨源冲突由 40 条系统消歧至 6 条待核。打开 [成果总览单页](docs/atlas/onepage.html) 可一览全库进展，或在离线阅读器中逐位检索。
+
+[![第 26 至 36 批跨行消歧、白塔乙大定纪年与大康年号小字字形对照。](docs/disambig.svg)](docs/atlas/disambig.md)
+
+[第三十六批 · 动词否定与原典铁证高频再突破（完整位 40.2%）](docs/atlas/frontier2.md) · [28 项突破与硬骨头表](docs/atlas/frontier36.csv)
+
+[第三十五批 · 残余五词深挖与十二高频原典词突破](docs/atlas/frontier.md) · [32 项前沿表](docs/atlas/frontier35.csv)
+
+[第三十四批 · 跨源冲突 40→6 系统消歧与突破](docs/atlas/disambig.md) · [241 处逐位消歧表](docs/atlas/disambig34.csv) · [40 条去向表](docs/atlas/disambig34_summary.csv)
+
+[第三十三批 · 全库 26 篇 711 行交叉核验总审](docs/atlas/crosscheck.md) · [26 篇汇总表](docs/atlas/audit33_summary.csv) · [残余待核表](docs/atlas/audit33_conflicts.csv)
+
+[第三十二批 · 许王、萧仲恭与萧令公长篇对读](docs/atlas/chronicles_b.md) · [十一篇墓志表](docs/atlas/epitaphs29_32.csv)
+
+[第三十一批 · 耶律迪烈王与萧胡睹堇对读](docs/atlas/chronicles_a.md) · [十一篇墓志表](docs/atlas/epitaphs29_32.csv)
+
+[第三十批 · 萧敌鲁与耶律详稳存疑二碑专审](docs/atlas/disputed.md) · [十一篇墓志表](docs/atlas/epitaphs29_32.csv)
+
+[第二十九批 · 韩高十、故耶律氏、娘子与室鲁专著详注对读](docs/atlas/monographs.md) · [十一篇墓志表](docs/atlas/epitaphs29_32.csv)
+
+[第二十八批 · 宣懿与兴宗哀册及四哀册套语互证](docs/atlas/eulogies_b.md) · [四哀册表](docs/atlas/eulogies27_28.csv)
+
+[第二十七批 · 道宗与仁懿两篇汉契哀册对读](docs/atlas/eulogies_a.md) · [四哀册表](docs/atlas/eulogies27_28.csv)
+
+[第二十六批 · 汉契双语锚点与三件短题记复核](docs/atlas/bilingual.md) · [郎君行记逐块表](docs/atlas/bilingual26.csv) · [短题记表](docs/atlas/short26.csv)
 
 [第二十五批 · “志曰”之前，哪一块表示书写？](docs/atlas/link.md) · [末串对照](docs/atlas/link.csv)
 
@@ -130,6 +154,7 @@
 | 小字可重建底本 | 25 个文本单元、21 个分组 | [文本](data/corpus/documents.tsv) · [七版校验值](data/corpus/snapshots.tsv) |
 | 逐处校勘记录 | 2,325 | [改动表](data/apparatus/changes.tsv) · [《韩高十墓志》九例](data/apparatus/gao9.tsv) · [174 与 175](data/apparatus/pair_audit.tsv) |
 | 大字《耶律凖墓志》 | 原印 1,430 位，三处拟补 | [原印](data/apparatus/zhun/zfinal.tsv) · [对齐](data/apparatus/zhun/zchosen.tsv) · [三处疑字](data/apparatus/zhun_candidates.tsv) |
+| 逐行对读与交叉核验 | 26 篇 / 711 行 / 22,664 位（完整位提示 40.2%） | [成果单页](docs/atlas/onepage.html) · [离线阅读器](docs/atlas/reader.html) · [总审报告](docs/atlas/crosscheck.md) |
 
 221 条目录记录包含大字 88、小字 80、待分 39、辨伪 12、汉文对照 2。其中 106 条带有图版线索，67 条带有成段录文或摹抄，47 条兼有。合目、分目与不同版本可能指向同一件实物，总数随获取和辨伪进展变动。
 
@@ -156,6 +181,7 @@ python3 -m khitan --pretty evidence Gao 15 15
 python3 -m khitan search A976 --script large
 python3 tools/zhun_check.py
 python3 -m unittest discover -s tests
+python3 tools/atlas_crosscheck.py
 ~~~
 
 `build` 生成 `local/research.sqlite`，默认包含总目、引据、校勘、实验摘录与一篇大字对齐表，`cells` 表中有大字 1,433 位。不同数据层的边界见[SQL 和字段说明](docs/schema.md)。

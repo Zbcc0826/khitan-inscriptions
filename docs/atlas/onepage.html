@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>契丹文字破译：全库碑志校勘与交叉核验成果</title>
+<meta name="description" content="契丹文字破译项目成果总览：221 条目录著录、26 个录文单元、711 行与 22,664 位全库交叉核验台账。">
+<style>
+/* Hallmark · v2.0.0 · genre: editorial · theme: almanac (1/3, seed prompt-13d2·4c599133·2026-12-23·r0) · draw: 181a2c (swap shape->Almanac Ledger, hero->Stage, footer->colophon) · nav: edge-aligned · imagery: none · posture: restrained · job: listen · signature: 26-stele live archival ledger on printed sheet */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, classic editorial sheet layout; differentiated with an interactive 26-stele epigraphic index, SVG milestone chart, and dark CLI specimen band */
+
+:root {
+  --color-paper: oklch(84% 0.012 245);
+  --color-paper-2: oklch(81% 0.012 245);
+  --color-paper-3: oklch(77% 0.012 245);
+  --color-sheet: oklch(93.5% 0.008 245);
+  --color-ink: oklch(16% 0.020 245);
+  --color-ink-2: oklch(24% 0.018 245);
+  --color-muted: oklch(38% 0.016 245);
+  --color-rule: oklch(73% 0.013 240);
+  --color-rule-2: oklch(32% 0.018 240);
+  --color-accent: oklch(45% 0.180 350);
+  --color-accent-2: oklch(37% 0.160 350);
+  --color-accent-ink: oklch(97% 0.006 245);
+  --color-focus: oklch(46% 0.190 350);
+  --color-ink-sheet: oklch(90% 0.010 245);
+  --color-ink-rule: oklch(30% 0.016 245);
+  --color-accent-soft: oklch(90% 0.032 350);
+  --color-accent-on-dark: oklch(74% 0.145 350);
+  --plate-bg: oklch(97.5% 0.011 95);
+  --plate-hi: oklch(91.5% 0.029 48);
+  --plate-ink: oklch(29% 0.032 192);
+  --plate-teal: oklch(42% 0.068 182);
+  --plate-red: oklch(45% 0.125 34);
+  --plate-muted: oklch(43% 0.024 190);
+  --plate-rule: oklch(79% 0.025 162);
+
+  --font-display: "Hanken Grotesk", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", "Songti SC", "STSong", "Noto Serif SC", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 168px;
+
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+
+  --text-display: clamp(2.5rem, 4.1vw, 4.2rem);
+  --text-display-s: clamp(2rem, 3.1vw, 3.25rem);
+  --text-section: clamp(2rem, 2.9vw, 3rem);
+  --text-title: 1.375rem;
+  --text-lead: 1.1875rem;
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+
+  --radius-card: 0px;
+  --radius-pill: 2px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-base: 1;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-toast: 500;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-rule-2) var(--color-paper-2);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 12ch;
+}
+
+h2 {
+  font-size: var(--text-section);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+h3 {
+  font-size: var(--text-title);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+  color: var(--color-accent-2);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-sheet);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+.skip:focus-visible { top: var(--space-md); }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Nav */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.site-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 64px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark:hover { color: var(--color-accent); }
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__links a {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block: var(--space-2xs);
+  border-bottom: var(--rule-hair) solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.site-nav__links a:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.btn:active { background: var(--color-paper-3); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.btn--primary:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+.btn--primary:active { background: var(--color-ink); border-color: var(--color-ink); }
+
+/* Hero (Stage posture) */
+.hero {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-xl);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.hero__lead {
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  max-width: 34ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xs);
+}
+
+/* Printed Sheet */
+.sheet {
+  background: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding: var(--space-lg);
+  min-width: 0;
+}
+
+.sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  margin-bottom: var(--space-md);
+}
+
+.sheet__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Segmented Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.tab-btn:active { background: var(--color-paper-3); }
+.tab-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.tab-btn[aria-selected="true"] {
+  background: var(--color-paper-2);
+  border-color: var(--color-ink);
+  border-bottom: var(--rule-bar) solid var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+thead th {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: left;
+  padding: var(--space-xs) var(--space-sm) var(--space-sm) 0;
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  white-space: nowrap;
+}
+
+thead th.num {
+  text-align: right;
+  padding-right: 0;
+  padding-left: var(--space-sm);
+}
+
+tbody td {
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink-2);
+  vertical-align: top;
+}
+
+tbody tr:first-child td { border-top: none; }
+
+tbody tr.is-highlight td {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+tbody tr.is-highlight td:first-child { padding-left: var(--space-xs); }
+tbody tr.is-highlight td:last-child { padding-right: var(--space-xs); }
+
+.num, td.num {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 0;
+  padding-left: var(--space-sm);
+}
+
+.code-inline {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.sheet__caption {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-gap-s);
+}
+
+.section--wide-gap {
+  padding-block: var(--section-gap);
+}
+
+.section--band {
+  background: var(--color-paper-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.section--ink {
+  background: var(--color-ink);
+  color: var(--color-ink-sheet);
+}
+
+.section--ink h2,
+.section--ink h3,
+.section--ink a {
+  color: var(--color-ink-sheet);
+}
+
+.section--ink a {
+  text-decoration-color: var(--color-accent-on-dark);
+}
+
+.section--ink a:hover {
+  color: var(--color-accent-on-dark);
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--gap-columns);
+  align-items: end;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  margin-bottom: var(--space-xl);
+}
+
+.section--ink .section__head {
+  border-bottom-color: var(--color-ink-rule);
+}
+
+.section__lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-muted);
+  max-width: 44ch;
+}
+
+.section--ink .section__lead {
+  color: var(--color-ink-sheet);
+}
+
+/* Figures Row */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: var(--space-2xl);
+}
+
+.stat {
+  padding-inline: var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.stat__num {
+  font-family: var(--font-outlier);
+  font-size: var(--text-display-s);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.stat__label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  max-width: 24ch;
+}
+
+/* Hairline Rows */
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-item {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.row-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.row-item p {
+  max-width: 62ch;
+}
+
+/* Corpus Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.search-label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.search-input {
+  min-height: 44px;
+  width: 220px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.search-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.corpus-count {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  min-height: 1lh;
+}
+
+/* Glyph Comparison Plates */
+.plate-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule-hair) solid var(--color-rule);
+}
+.plate-svg g {
+  font-family: var(--font-display);
+}
+
+/* Data Chart */
+.chart-figure {
+  margin: 0 0 var(--space-xl) 0;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-axis-line { stroke: var(--color-rule-2); stroke-width: 1.5; }
+.chart-grid-line { stroke: var(--color-rule); stroke-width: 1; }
+.chart-series-hint { fill: none; stroke: var(--color-accent); stroke-width: 2.5; }
+.chart-series-conf { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart-point-hint { fill: var(--color-accent); }
+.chart-point-conf { fill: var(--color-ink); }
+.chart-label-main { font-family: var(--font-outlier); font-size: 13px; fill: var(--color-ink); font-weight: 500; }
+.chart-label-accent { font-family: var(--font-outlier); font-size: 13px; fill: var(--color-accent); font-weight: 500; }
+.chart-label-muted { font-family: var(--font-body); font-size: 13px; fill: var(--color-muted); }
+
+/* Method Switcher Panel */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--gap-columns);
+  padding-top: var(--space-lg);
+}
+
+.evidence-item {
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.evidence-item p {
+  max-width: 56ch;
+}
+
+/* Boundaries 2-col */
+.bounds-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl) var(--gap-columns);
+}
+
+.spec-list {
+  margin: 0;
+  padding: 0;
+}
+
+.spec-list > div {
+  padding-block: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.spec-list > div:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.spec-list dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+.spec-list dd {
+  margin: 0;
+  color: var(--color-ink-2);
+  max-width: 54ch;
+}
+
+.block-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs) var(--gap-columns);
+  margin: var(--space-md) 0 var(--space-lg) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block-list li {
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  font-size: var(--text-sm);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Dark Band CLI Specimen */
+.repro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-xl) var(--gap-columns);
+  align-items: start;
+}
+
+.cli-box {
+  margin: 0;
+  padding: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-accent-on-dark);
+  border-bottom: var(--rule-hair) solid var(--color-ink-rule);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: var(--color-ink-sheet);
+  overflow-x: auto;
+}
+
+.cli-ok { color: var(--color-accent-on-dark); }
+
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-list li {
+  padding-block: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-ink-rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.entry-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.entry-note {
+  color: var(--color-paper);
+  text-align: right;
+}
+
+/* Footer Colophon */
+.site-footer {
+  padding-block: var(--space-2xl);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap-columns);
+  align-items: end;
+}
+
+.footer-note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 60ch;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.footer-links a {
+  white-space: nowrap;
+}
+
+/* Panel visibility without script: show all with reduced spacing, tabs hide inactive under .js */
+.js [role="tabpanel"][hidden] { display: none; }
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+  }
+  .site-nav__links { gap: var(--space-sm); }
+  .hero { min-height: auto; padding-block: var(--space-xl); }
+  .hero__grid,
+  .section__head,
+  .row-item,
+  .panel-grid,
+  .bounds-grid,
+  .repro-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+  .stat { padding-inline: 0; border-left: none; border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-md); }
+  .footer-links { justify-content: flex-start; }
+  .search-input { width: 100%; }
+  .search-wrap { width: 100%; }
+  .site-nav__links a { font-size: var(--text-md); }
+}
+
+@media (max-width: 40rem) {
+  .site-nav__inner { flex-wrap: wrap; padding-block: var(--space-xs); }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .block-list { grid-template-columns: minmax(0, 1fr); }
+  .spec-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  a, .btn, .tab-btn, .site-nav__links a { transition: none; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-nav">
+  <div class="container site-nav__inner">
+    <a class="wordmark" href="#top" aria-label="契丹文字破译首页">契丹文字破译</a>
+    <nav aria-label="主导航">
+      <ul class="site-nav__links">
+        <li><a href="#scale">数据底座</a></li>
+        <li><a href="#corpus">全库录文</a></li>
+        <li><a href="#plates">原字图版</a></li>
+        <li><a href="#methods">方法突破</a></li>
+        <li><a href="#boundaries">科学边界</a></li>
+        <li><a href="#reproduce">离线复跑</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-label="项目总览">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1>契丹碑志全库校勘与释读</h1>
+        <p class="hero__lead">26 个录文单元、711 行与 22,664 位完整入库，对照史传、字形与跨碑反证持续校勘。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="reader.html">打开离线阅读器</a>
+          <a class="btn" href="#corpus">查阅 26 篇台账</a>
+        </div>
+      </div>
+
+      <div class="sheet" data-switch>
+        <div class="sheet__head">
+          <span class="sheet__title">全库核验快照（第 36 批）</span>
+          <div class="tabs" role="tablist" aria-label="快照视图">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="hero-tab-1" id="ht1">里程碑</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="hero-tab-2" id="ht2" tabindex="-1">字位构成</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="hero-tab-3" id="ht3" tabindex="-1">十二纪年</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="hero-tab-1" aria-labelledby="ht1">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>批次阶段</th>
+                  <th>核心进展</th>
+                  <th class="num">研判行</th>
+                  <th class="num">提示位</th>
+                  <th class="num">冲突</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>v0.3.2</td>
+                  <td>目录 221 目与大字原印、字形实验</td>
+                  <td class="num">底座</td>
+                  <td class="num">22,664</td>
+                  <td class="num">基线</td>
+                </tr>
+                <tr>
+                  <td>第 25 批</td>
+                  <td>玦、回琏、蒲速里与句法框架</td>
+                  <td class="num">401</td>
+                  <td class="num">既有窗口</td>
+                  <td class="num">待汇总</td>
+                </tr>
+                <tr>
+                  <td>第 33 批</td>
+                  <td>26 篇 711 行全入账与五项审计</td>
+                  <td class="num">711</td>
+                  <td class="num">7,617</td>
+                  <td class="num">40</td>
+                </tr>
+                <tr>
+                  <td>第 34 批</td>
+                  <td>20 组上下文规则与伪冲突清理</td>
+                  <td class="num">711</td>
+                  <td class="num">7,620</td>
+                  <td class="num">7</td>
+                </tr>
+                <tr>
+                  <td>第 35 批</td>
+                  <td>残余五词深挖与原典 12+12 词</td>
+                  <td class="num">711</td>
+                  <td class="num">8,219</td>
+                  <td class="num">6</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td>第 36 批</td>
+                  <td>动词否定与高频原典再突破</td>
+                  <td class="num">711</td>
+                  <td class="num">8,616</td>
+                  <td class="num">6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__caption">提示率按 21,407 个完整位计算达 40.2%。全部 1,257 处残缺位零误译，105 项单元测试通过。</p>
+        </div>
+
+        <div role="tabpanel" id="hero-tab-2" aria-labelledby="ht2" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>状态分类</th>
+                  <th>含义与证据要求</th>
+                  <th class="num">位次数</th>
+                  <th class="num">总占比</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>单块</td>
+                  <td>双语、多源或稳定词根单块命中</td>
+                  <td class="num">3,616</td>
+                  <td class="num">16.0%</td>
+                </tr>
+                <tr>
+                  <td>组内</td>
+                  <td>多块短语与已知固定句式组读</td>
+                  <td class="num">1,097</td>
+                  <td class="num">4.8%</td>
+                </tr>
+                <tr>
+                  <td>存疑</td>
+                  <td>单源候选或待核译法，一律加问号</td>
+                  <td class="num">3,903</td>
+                  <td class="num">17.2%</td>
+                </tr>
+                <tr>
+                  <td>未释</td>
+                  <td>尚无足够独立锚点，诚实留空</td>
+                  <td class="num">12,791</td>
+                  <td class="num">56.4%</td>
+                </tr>
+                <tr>
+                  <td>残缺</td>
+                  <td>石面缺损或录文缺框，严禁臆补</td>
+                  <td class="num">1,257</td>
+                  <td class="num">5.5%</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td>有提示合计</td>
+                  <td>完整位 21,407 处中占 40.2%</td>
+                  <td class="num">8,616</td>
+                  <td class="num">38.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__caption">数据来源：<span class="code-inline">docs/atlas/positions.csv</span> 精确统计（2026-12-23 快照）。</p>
+        </div>
+
+        <div role="tabpanel" id="hero-tab-3" aria-labelledby="ht3" hidden>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>篇号</th>
+                  <th>碑铭</th>
+                  <th class="num">公元纪年</th>
+                  <th>篇号</th>
+                  <th>碑铭</th>
+                  <th class="num">公元纪年</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="code-inline">Xing</td>
+                  <td>兴宗皇帝哀册</td>
+                  <td class="num">1055</td>
+                  <td class="code-inline">Nan</td>
+                  <td>耶律迪烈王墓志</td>
+                  <td class="num">1092</td>
+                </tr>
+                <tr>
+                  <td class="code-inline">Gao</td>
+                  <td>韩高十墓志</td>
+                  <td class="num">1068</td>
+                  <td class="code-inline">Dao</td>
+                  <td>道宗皇帝哀册</td>
+                  <td class="num">1101</td>
+                </tr>
+                <tr>
+                  <td class="code-inline">Z</td>
+                  <td>耶律凖墓志</td>
+                  <td class="num">1068</td>
+                  <td class="code-inline">Xuan</td>
+                  <td>宣懿皇后哀册</td>
+                  <td class="num">1101</td>
+                </tr>
+                <tr>
+                  <td class="code-inline">JU</td>
+                  <td>耶律玦墓志铭</td>
+                  <td class="num">1071</td>
+                  <td class="code-inline">PU</td>
+                  <td>耶律蒲速里碑铭</td>
+                  <td class="num">1105</td>
+                </tr>
+                <tr>
+                  <td class="code-inline">Ren</td>
+                  <td>仁懿皇后哀册</td>
+                  <td class="num">1076</td>
+                  <td class="code-inline">Lang</td>
+                  <td>郎君行记</td>
+                  <td class="num">1134</td>
+                </tr>
+                <tr>
+                  <td class="code-inline">Hu</td>
+                  <td>萧胡睹堇墓志</td>
+                  <td class="num">1091</td>
+                  <td class="code-inline">B</td>
+                  <td>白塔题记乙</td>
+                  <td class="num">1173</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet__caption">12 个辽金纪年硬锚点全部通过 <span class="code-inline">atlas_crosscheck.py</span> 第四项一致性审计。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Repository Scale -->
+  <section id="scale" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>四层公开底座撑起全库考据</h2>
+        <p class="section__lead">总目、校勘、小字重建底本、大字原印与逐行对读分层保存，所有判断都可回查原址与反例。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__num">221</span>
+          <span class="stat__label">实物与分目著录（645 来源、1,107 引据、249 影像）</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">711</span>
+          <span class="stat__label">全库录文行纳入研判层（史传对读 8、片段研判 703）</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">40.2%</span>
+          <span class="stat__label">21,407 完整位已有提示（8,616 位），未释 12,791 位</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">105</span>
+          <span class="stat__label">自动化单元测试全部通过，叠加五项交叉审计</span>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row-item">
+          <h3>总目与逐处校勘</h3>
+          <p>收录大字 88、小字 80、待分 39、辨伪 12、汉文对照 2，共 2,325 条逐处校勘记录，区分同物、版本与真伪争议。</p>
+        </div>
+        <div class="row-item">
+          <h3>可重建小字底本</h3>
+          <p>25 个小字单元共 21,234 位，完整块 19,977 个，七版校验值锁定。克隆仓库后可离线编译为 SQLite 检索库。</p>
+        </div>
+        <div class="row-item">
+          <h3>大字原印与字形实验</h3>
+          <p>保留《耶律凖墓志》大字原印 1,430 位与三处拟补。提供 470 原字离线 PDF 检索器，留出三篇读回 2,682 / 3,187 块。</p>
+        </div>
+        <div class="row-item">
+          <h3>逐行对读与离线阅读器</h3>
+          <p>从第 1 批至第 36 批累计编成 133 个候选段落，附零联网单文件阅读器，可在本地按需加载字形图包核对。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 26-Unit Interactive Corpus Index -->
+  <section id="corpus" class="section section--band">
+    <div class="container">
+      <div class="section__head">
+        <h2>26 个录文单元台账</h2>
+        <p class="section__lead">覆盖 25 个小字单元与 1 篇大字原印。数据直读全库总审表，可按阶段筛选或即时检索。</p>
+      </div>
+
+      <div class="sheet">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="录文单元分组">
+            <button type="button" class="tab-btn corpus-filter" role="tab" aria-selected="true" data-group="early">双语与哀册 (8)</button>
+            <button type="button" class="tab-btn corpus-filter" role="tab" aria-selected="false" data-group="epitaph">专著与史传志 (11)</button>
+            <button type="button" class="tab-btn corpus-filter" role="tab" aria-selected="false" data-group="anchored">既窗与大字 (7)</button>
+            <button type="button" class="tab-btn corpus-filter" role="tab" aria-selected="false" data-group="all">全部 26 篇</button>
+          </div>
+          <div class="search-wrap">
+            <label class="search-label" for="corpus-search">筛选</label>
+            <input class="search-input" id="corpus-search" type="search" placeholder="篇号或碑名" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>篇号</th>
+                <th>篇名</th>
+                <th class="num">行数</th>
+                <th class="num">完整位</th>
+                <th class="num">残缺</th>
+                <th class="num">有提示</th>
+                <th class="num">覆盖率</th>
+                <th class="num">冲突</th>
+              </tr>
+            </thead>
+            <tbody id="corpus-tbody">
+              <tr class="is-highlight">
+                <td class="code-inline">Lang</td>
+                <td>大金皇弟都统经略郎君行记</td>
+                <td class="num">6</td>
+                <td class="num">92</td>
+                <td class="num">0</td>
+                <td class="num">82</td>
+                <td class="num">89.1%</td>
+                <td class="num">0</td>
+              </tr>
+              <tr>
+                <td class="code-inline">B</td>
+                <td>呼和浩特白塔题记乙</td>
+                <td class="num">3</td>
+                <td class="num">34</td>
+                <td class="num">3</td>
+                <td class="num">15</td>
+                <td class="num">40.5%</td>
+                <td class="num">0</td>
+              </tr>
+              <tr>
+                <td class="code-inline">A</td>
+                <td>呼和浩特白塔题记甲</td>
+                <td class="num">4</td>
+                <td class="num">31</td>
+                <td class="num">1</td>
+                <td class="num">4</td>
+                <td class="num">12.5%</td>
+                <td class="num">1</td>
+              </tr>
+              <tr>
+                <td class="code-inline">Mir</td>
+                <td>开城镜铭</td>
+                <td class="num">7</td>
+                <td class="num">28</td>
+                <td class="num">0</td>
+                <td class="num">11</td>
+                <td class="num">39.3%</td>
+                <td class="num">0</td>
+              </tr>
+              <tr>
+                <td class="code-inline">Dao</td>
+                <td>道宗皇帝哀册</td>
+                <td class="num">37</td>
+                <td class="num">1095</td>
+                <td class="num">39</td>
+                <td class="num">359</td>
+                <td class="num">31.7%</td>
+                <td class="num">1</td>
+              </tr>
+              <tr>
+                <td class="code-inline">Ren</td>
+                <td>仁懿皇后哀册</td>
+                <td class="num">32</td>
+                <td class="num">557</td>
+                <td class="num">20</td>
+                <td class="num">205</td>
+                <td class="num">35.5%</td>
+                <td class="num">1</td>
+              </tr>
+              <tr>
+                <td class="code-inline">Xuan</td>
+                <td>宣懿皇后哀册</td>
+                <td class="num">30</td>
+                <td class="num">621</td>
+                <td class="num">0</td>
+                <td class="num">227</td>
+                <td class="num">36.6%</td>
+                <td class="num">1</td>
+              </tr>
+              <tr>
+                <td class="code-inline">Xing</td>
+                <td>兴宗皇帝哀册</td>
+                <td class="num">36</td>
+                <td class="num">821</td>
+                <td class="num">40</td>
+                <td class="num">279</td>
+                <td class="num">32.4%</td>
+                <td class="num">2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sheet__caption corpus-count" id="corpus-status" aria-live="polite">当前显示双语与哀册 8 篇。覆盖率列沿用总审表（有提示位 / 总位置数）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2.5: Authentic Khitan Glyph Comparison Plates -->
+  <section id="plates" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>契丹原字对照图版</h2>
+        <p class="section__lead">四幅原字矢量排写图版直接内嵌于本页，离线清晰缩放。全部依 Noto 契丹小字原字表生成，非摹拓。</p>
+      </div>
+
+      <div class="sheet" data-switch>
+        <div class="sheet__head">
+          <span class="sheet__title">原字块与跨碑对照（可切换四幅）</span>
+          <div class="tabs" role="tablist" aria-label="原字图版切换">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="p-tab-1" id="pt1">跨行消歧与年号</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="p-tab-2" id="pt2" tabindex="-1">诸事三字词界</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="p-tab-3" id="pt3" tabindex="-1">祸福与四时无常</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="p-tab-4" id="pt4" tabindex="-1">单块 119 排写</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p-tab-1" aria-labelledby="pt1">
+          <svg class="plate-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" width="1060" height="540" role="img" aria-labelledby="plate-disambig-title plate-disambig-desc">
+    <title id="plate-disambig-title">第 26-36 批关键消歧与纪年原字对照</title>
+    <desc id="plate-disambig-desc">韩高十志跨行招討、迪烈王与胡睹堇 178-345 同形消歧、白塔乙大定纪年三源互证、宣懿哀册大康元年双块锁定。字形按 Noto 排写，非摹拓。</desc>
+    <rect width="1060" height="540" fill="var(--plate-bg)"/>
+    <g fill="var(--plate-ink)">
+<text x="38" y="44" text-anchor="start" fill="var(--plate-muted)" font-size="20" font-weight="500">篇名 / 坐标</text>
+<text x="375" y="44" text-anchor="middle" fill="var(--plate-ink)" font-size="20" font-weight="600">前项</text>
+<text x="550" y="44" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">对照项一</text>
+<text x="735" y="44" text-anchor="middle" fill="var(--plate-red)" font-size="20" font-weight="600">对照项二</text>
+<text x="925" y="44" text-anchor="middle" fill="var(--plate-muted)" font-size="20" font-weight="600">后项</text>
+<path d="M30 62H1030" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="38" y="108" text-anchor="start" fill="var(--plate-ink)" font-size="21" font-weight="600">韩高十志 · 跨行招討</text>
+<text x="38" y="140" text-anchor="start" fill="var(--plate-muted)" font-size="16" font-weight="400">Gao 23.30-24.2</text>
+<path fill="var(--plate-ink)" transform="translate(375 104) scale(0.053648 -0.053648) translate(-499.0 -302.0)" d="M252 320Q194 314 130 301L54 361L59 374Q108 370 156 370Q197 370 217 372Q348 380 466 389Q466 537 463 636Q462 667 452.0 699.5Q442 732 420 756L431 768L538 682Q528 639 528 579L527 394Q626 402 714 411Q763 415 791.0 421.0Q819 427 843 442Q847 444 852 441L944 388L941 373Q759 363 527 344V211Q525 -39 525 -158L512 -164L447 -96Q445 -94 447 -87Q459 -60 461 -22Q466 109 466 339Q364 330 252 320Z"/>
+<text x="375" y="145" text-anchor="middle" fill="var(--plate-ink)" font-size="15" font-weight="500">040</text>
+<text x="375" y="163" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">西</text>
+<path fill="var(--plate-teal)" transform="translate(550 104) scale(0.056243 -0.056243) translate(-499.5 -277.0)" d="M259 594Q198 588 134 577L55 635L60 648Q110 642 171 642Q205 642 222 643L416 657Q628 672 705 679Q759 683 788.0 688.5Q817 694 842 707Q845 709 850 706L944 652L941 638Q751 628 514 612L541 588Q531 545 531 485L530 168Q528 -48 528 -149L515 -155L450 -87Q448 -85 450 -78Q462 -51 464 -13Q469 114 469 351Q469 487 467 542Q466 579 457 608Q361 602 259 594ZM734 -95 729 -97Q725 -97 722 -92Q700 -57 664.0 -13.5Q628 30 585 71L599 89L720 5Q725 2 727 2Q733 2 739 11Q772 61 772 112Q772 201 676 272L773 416Q779 424 772 423Q730 418 702.5 411.5Q675 405 645 395L580 447L587 460Q614 457 645 457Q695 457 744 465Q767 471 779.0 475.5Q791 480 800.5 487.5Q810 495 827 512Q830 517 835 512L887 447Q891 442 886 440Q862 430 827 399Q815 389 799.0 371.5Q783 354 767.5 334.5Q752 315 740.5 300.5Q729 286 726 283Q724 281 722 278Q778 238 805.5 190.5Q833 143 833 92Q833 34 797 -24Q761 -82 734 -95ZM257 -102 252 -104Q248 -104 245 -99Q225 -67 185.0 -20.5Q145 26 99 69L113 87L243 -2Q250 -7 253 -7Q257 -7 262 4Q286 51 286 98Q286 190 202 262L199 264L216 289H217L303 410Q309 418 302 417Q231 405 165 385L100 437L107 450Q131 447 159 447Q214 447 278 460Q301 465 313.5 469.0Q326 473 335.5 480.5Q345 488 362 504Q367 509 370 504L419 437Q423 432 418 430Q391 419 356 391Q338 378 316.5 353.5Q295 329 262 287L246 267Q297 226 322.0 177.5Q347 129 347 78Q347 22 320 -31Q308 -55 291.5 -74.5Q275 -94 257 -102Z"/>
+<text x="550" y="145" text-anchor="middle" fill="var(--plate-teal)" font-size="15" font-weight="500">015</text>
+<text x="550" y="163" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">招（旧误百）</text>
+<rect x="661" y="70" width="148" height="96" rx="6" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(735 104) scale(0.058275 -0.058275) translate(-521.5 -275.0)" d="M307 308Q247 293 186 273L100 318L102 332Q131 333 154.0 335.0Q177 337 202.5 341.0Q228 345 263 351Q340 368 417 387Q398 467 385 564Q354 557 321 550Q287 542 226 523L202 515L119 561L122 575Q215 579 279 593Q456 630 556 654Q607 667 632.0 676.0Q657 685 679 702Q683 704 688 702L785 663L784 648Q643 620 449 578Q453 532 460.0 488.0Q467 444 477 401Q520 411 564 422L651 443Q694 453 722.5 463.5Q751 474 774 490Q777 493 783 491L885 452L884 438Q697 399 490 351Q507 294 529.5 241.5Q552 189 581 142Q627 177 663.0 212.0Q699 247 725 281Q745 307 751.5 330.5Q758 354 759 381L774 382L818 271L793 247Q777 229 766 219Q730 186 692.0 155.0Q654 124 613 96Q621 85 629 76Q714 -30 843 -72Q852 -75 857 -75Q863 -75 863 -67L867 125L891 126Q898 47 912.0 -26.5Q926 -100 942 -142L943 -145Q943 -151 933 -153L915 -154Q822 -154 714 -87Q622 -30 557 58Q465 0 356.5 -48.0Q248 -96 116 -133L104 -101Q233 -57 339.0 -4.5Q445 48 527 103Q496 153 472.0 211.0Q448 269 430 337Q391 327 351 318Q318 311 307 308Z"/>
+<text x="735" y="145" text-anchor="middle" fill="var(--plate-red)" font-size="15" font-weight="500">029</text>
+<text x="735" y="163" text-anchor="middle" fill="var(--plate-red)" font-size="13" font-weight="500">跨行討（旧误五）</text>
+<path fill="var(--plate-muted)" transform="translate(925 104) scale(0.055494 -0.055494) translate(-490.5 -314.5)" d="M172 406 156 405 122 481Q121 483 121 486Q121 491 126 495Q207 558 207 672Q207 698 202 716L221 722Q244 691 249 641Q303 644 365.5 649.0Q428 654 492.0 660.0Q556 666 615.0 672.0Q674 678 721 683Q777 690 813 718Q818 722 822 718L888 645Q894 639 887 636L850 613Q824 598 730 454L706 464L765 622Q772 637 762 635L249 592Q244 543 222.5 495.0Q201 447 172 406ZM250 153Q185 138 127 120L40 169L44 182Q130 183 208 198Q342 223 423 239V381Q423 450 380 503L391 515L497 428Q487 390 487 326V251Q537 261 568 267Q677 289 696 293Q747 303 777.0 312.5Q807 322 831 339Q835 341 839 339L941 297L940 283Q709 243 487 200V56Q487 10 497.5 -7.5Q508 -25 550 -28Q576 -30 633 -30Q733 -30 800 -20Q816 -19 821.0 -13.0Q826 -7 827 9L835 207H859Q863 159 869.5 109.0Q876 59 883.5 16.5Q891 -26 900 -51Q901 -52 901 -55Q901 -60 896 -62Q859 -78 784 -85Q702 -93 631 -93Q585 -93 537 -90Q476 -87 449.5 -56.0Q423 -25 423 43V187Q336 170 250 153Z"/>
+<text x="925" y="145" text-anchor="middle" fill="var(--plate-muted)" font-size="15" font-weight="500">368</text>
+<text x="925" y="163" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">四</text>
+<path d="M30 174H1030" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="38" y="220" text-anchor="start" fill="var(--plate-ink)" font-size="21" font-weight="600">迪烈 / 胡睹堇 · 同形消歧</text>
+<text x="38" y="252" text-anchor="start" fill="var(--plate-muted)" font-size="16" font-weight="400">Nan 24.7-8 / Hu 10.23-24</text>
+<path fill="var(--plate-ink)" transform="translate(358 216) scale(0.034783 -0.034783) translate(-475.0 -306.0)" d="M367 160Q454 128 533 95Q610 164 650 244Q665 277 665 304Q665 311 663 325L678 330L743 227Q712 204 676 160Q636 111 591 71Q700 23 792 -27Q798 -30 800 -41L824 -147L813 -153Q749 -99 682.5 -55.5Q616 -12 539 29Q448 -40 337.0 -83.0Q226 -126 91 -154L84 -123Q204 -93 305.5 -47.5Q407 -2 485 57Q462 68 437.0 80.5Q412 93 386 105Q362 116 332.5 125.5Q303 135 284 137L283 174Q297 173 311.5 181.0Q326 189 334 204Q357 248 382 303Q364 336 338.5 372.5Q313 409 284 444Q212 293 87 144L63 161Q223 394 264 578Q267 592 267 606Q267 639 252 671L265 681L355 587Q333 555 316 516Q307 494 297 471Q360 430 407 392Q413 386 413 379L412 370Q441 438 465.5 505.0Q490 572 505 626Q511 646 511 676Q511 724 496 757L511 766L598 644Q575 614 545 541Q471 365 367 160ZM883 234 864 226Q845 257 817.0 294.0Q789 331 755.5 368.5Q722 406 689 440Q653 388 608.0 333.0Q563 278 513 228L490 249Q541 306 584.5 370.5Q628 435 658.0 494.0Q688 553 698 594Q703 612 703 637Q703 666 694 688L708 695L789 596Q776 579 752 538Q731 502 703 461Q832 384 881 345Q887 339 887 333Z"/>
+<path fill="var(--plate-ink)" transform="translate(392 216) scale(0.033195 -0.033195) translate(-511.0 -295.0)" d="M815 263Q811 260 810 260Q808 260 806 263L775 334Q526 322 292 304Q242 300 229 290L198 267Q191 262 188 267L143 330Q139 336 143 340Q157 351 167.5 374.5Q178 398 178 431Q178 455 176.5 481.0Q175 507 173 524Q169 552 155.0 583.5Q141 615 121 634L131 647L240 574Q233 544 233 490Q233 450 236 367Q236 358 238.0 355.0Q240 352 247 352Q347 357 488 367Q488 556 485 632Q484 663 474.0 695.5Q464 728 442 752L453 764L560 678Q550 635 550 575Q550 448 549 372Q560 373 571 374L626 378Q677 383 704.5 388.0Q732 393 756 407Q760 409 765 406L798 387Q803 409 805.5 429.5Q808 450 809.5 474.5Q811 499 813 536Q814 565 803.5 599.5Q793 634 772 658L783 670L886 577Q876 545 873 498Q868 409 854 343Q848 319 836.5 296.0Q825 273 815 263ZM29 -147Q96 -104 154.5 -55.0Q213 -6 256.5 44.0Q300 94 323 139Q336 165 336 196Q336 210 333 220L349 226L415 94Q382 68 339 29Q295 -10 251.5 -43.0Q208 -76 158.0 -107.5Q108 -139 46 -174ZM710 132Q792 38 818 13Q869 -37 908.0 -61.0Q947 -85 993 -97L992 -123L858 -130Q846 -130 840 -123Q741 14 649 125Q629 149 607.5 163.5Q586 178 551 188L550 204L651 212Q671 180 710 132Z"/>
+<text x="375" y="257" text-anchor="middle" fill="var(--plate-ink)" font-size="15" font-weight="500">264-289</text>
+<text x="375" y="275" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">獄（Nan 24.7）</text>
+<rect x="476" y="182" width="148" height="96" rx="6" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(533 216) scale(0.034483 -0.034483) translate(-496.0 -282.0)" d="M242 -24Q173 -104 50 -160L32 -132Q140 -73 199.0 5.5Q258 84 280 179Q301 274 301 403V591Q301 622 291.0 655.0Q281 688 259 712L270 724L375 632Q478 643 544 653Q567 656 594.0 667.5Q621 679 641 701Q646 707 652 701L711 639Q718 632 711 625L687 602Q681 597 679 582Q663 318 663 -8Q663 -58 716 -59Q752 -61 769 -61Q819 -61 858 -53Q884 -49 886 -26L893 163H916Q930 56 939 1Q947 -55 958 -80Q960 -86 960 -87Q960 -92 955 -95Q931 -108 860 -116Q797 -123 754 -123Q727 -123 698 -120Q600 -112 600 -21Q600 252 610 588V590Q610 605 598 603Q443 588 367 579Q366 565 366 547V386Q366 255 338.5 155.5Q311 56 242 -24Z"/>
+<path fill="var(--plate-red)" transform="translate(567 216) scale(0.034595 -0.034595) translate(-505.5 -313.0)" d="M552 -25 529 -142H512Q494 -76 460.0 -2.0Q426 72 385 132Q358 99 325 70Q229 -14 57 -92L43 -63Q146 -9 218.5 45.0Q291 99 338.0 161.5Q385 224 414 303Q456 420 466 605Q468 642 458.5 685.0Q449 728 425 756L436 768L546 685Q538 659 534 611Q524 477 500 379Q505 373 512 365Q516 361 519 357Q565 388 612.0 425.5Q659 463 696.0 499.5Q733 536 750 562Q777 603 779 641L795 642L840 521Q815 509 772 475Q716 432 661.5 397.5Q607 363 543 327Q685 155 760 75Q795 37 823.0 17.0Q851 -3 883 -14Q915 -26 968 -37L967 -64L781 -76Q771 -76 767 -69Q739 -20 694.0 46.5Q649 113 594.5 185.5Q540 258 485 325Q455 229 405 159Q451 114 486.5 75.5Q522 37 550 -2Q553 -8 553 -14Q553 -21 552 -25ZM151 596Q210 547 257.0 495.0Q304 443 330 400Q334 395 334 388Q334 384 332 376L310 255H294Q271 344 228.5 430.0Q186 516 132 579Z"/>
+<text x="550" y="257" text-anchor="middle" fill="var(--plate-red)" font-size="15" font-weight="500">178-345</text>
+<text x="550" y="275" text-anchor="middle" fill="var(--plate-red)" font-size="13" font-weight="500">空（Nan 24.8）</text>
+<rect x="661" y="182" width="148" height="96" rx="6" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(718 216) scale(0.034483 -0.034483) translate(-496.0 -282.0)" d="M242 -24Q173 -104 50 -160L32 -132Q140 -73 199.0 5.5Q258 84 280 179Q301 274 301 403V591Q301 622 291.0 655.0Q281 688 259 712L270 724L375 632Q478 643 544 653Q567 656 594.0 667.5Q621 679 641 701Q646 707 652 701L711 639Q718 632 711 625L687 602Q681 597 679 582Q663 318 663 -8Q663 -58 716 -59Q752 -61 769 -61Q819 -61 858 -53Q884 -49 886 -26L893 163H916Q930 56 939 1Q947 -55 958 -80Q960 -86 960 -87Q960 -92 955 -95Q931 -108 860 -116Q797 -123 754 -123Q727 -123 698 -120Q600 -112 600 -21Q600 252 610 588V590Q610 605 598 603Q443 588 367 579Q366 565 366 547V386Q366 255 338.5 155.5Q311 56 242 -24Z"/>
+<path fill="var(--plate-red)" transform="translate(752 216) scale(0.034595 -0.034595) translate(-505.5 -313.0)" d="M552 -25 529 -142H512Q494 -76 460.0 -2.0Q426 72 385 132Q358 99 325 70Q229 -14 57 -92L43 -63Q146 -9 218.5 45.0Q291 99 338.0 161.5Q385 224 414 303Q456 420 466 605Q468 642 458.5 685.0Q449 728 425 756L436 768L546 685Q538 659 534 611Q524 477 500 379Q505 373 512 365Q516 361 519 357Q565 388 612.0 425.5Q659 463 696.0 499.5Q733 536 750 562Q777 603 779 641L795 642L840 521Q815 509 772 475Q716 432 661.5 397.5Q607 363 543 327Q685 155 760 75Q795 37 823.0 17.0Q851 -3 883 -14Q915 -26 968 -37L967 -64L781 -76Q771 -76 767 -69Q739 -20 694.0 46.5Q649 113 594.5 185.5Q540 258 485 325Q455 229 405 159Q451 114 486.5 75.5Q522 37 550 -2Q553 -8 553 -14Q553 -21 552 -25ZM151 596Q210 547 257.0 495.0Q304 443 330 400Q334 395 334 388Q334 384 332 376L310 255H294Q271 344 228.5 430.0Q186 516 132 579Z"/>
+<text x="735" y="257" text-anchor="middle" fill="var(--plate-red)" font-size="15" font-weight="500">178-345</text>
+<text x="735" y="275" text-anchor="middle" fill="var(--plate-red)" font-size="13" font-weight="500">孔（Hu 10.23）</text>
+<path fill="var(--plate-muted)" transform="translate(908 216) scale(0.034152 -0.034152) translate(-503.5 -298.5)" d="M254 175Q190 167 128 157L48 213L53 226Q113 220 158 220Q179 220 217 222Q292 228 358 233Q397 236 435 239Q435 240 436 241Q470 366 474 551Q418 547 370.0 543.5Q322 540 288 537Q268 505 246 475Q322 417 371 366Q376 361 376 356L374 347L354 278H341Q322 319 292.0 369.0Q262 419 231 454Q170 371 112 312L91 331Q130 377 168.0 435.0Q206 493 236.5 553.5Q267 614 286 667Q296 697 296 726Q296 747 292 762L304 767L375 672Q364 659 335 613Q328 601 321 589Q627 608 698 618Q740 623 776 641Q780 643 782 642Q784 640 785 640L867 595L865 578Q827 576 774.5 572.5Q722 569 661.5 565.0Q601 561 541 556Q536 372 501 244Q557 248 717 261Q766 264 797.0 271.0Q828 278 855 292Q859 293 863 291L959 239L956 225Q780 216 536 197L572 160Q605 126 628.5 101.5Q652 77 674.5 55.5Q697 34 726 8Q771 -32 806.0 -53.5Q841 -75 874 -85Q907 -96 956 -104L955 -130L764 -141Q750 -141 747 -137Q718 -96 677.0 -41.5Q636 13 587.0 73.5Q538 134 488 194Q486 194 485 194Q460 123 423.5 68.5Q387 14 339 -27Q239 -114 71 -170L59 -140Q203 -83 289.5 -2.5Q376 78 418 188Q339 182 254 175ZM564 296Q607 338 641.5 383.0Q676 428 690 459Q698 477 701.0 494.0Q704 511 702 537L717 543L776 440Q746 418 726 398Q697 368 657.5 334.5Q618 301 582 277Z"/>
+<path fill="var(--plate-muted)" transform="translate(942 216) scale(0.034632 -0.034632) translate(-499.0 -279.0)" d="M241 193Q175 188 115 176L37 234L42 247Q90 242 143 242Q184 242 204 243L379 255Q411 257 445 259Q466 365 466 515Q466 541 460.0 572.5Q454 604 443 628Q390 623 352.0 619.0Q314 615 304 614Q251 609 212 600L144 653L149 665Q180 661 210 661Q226 661 244 663Q262 664 271 664Q311 667 365.5 671.5Q420 676 476.0 681.5Q532 687 578.5 691.5Q625 696 649 699Q692 707 725 723Q729 725 734 722L818 678L815 661Q776 658 719.0 653.0Q662 648 599.5 642.5Q537 637 479 632L547 583Q539 535 535 457Q529 348 510 264Q613 271 725 281Q776 285 804.0 290.5Q832 296 857 310Q860 312 866 308L959 256L956 241Q707 226 506 213Q646 71 706 18Q751 -23 790.0 -46.5Q829 -70 870.0 -82.5Q911 -95 961 -102L960 -128L771 -142H767Q759 -142 754 -137Q629 17 484 176Q458 107 419.0 54.5Q380 2 327 -37Q231 -110 71 -167L59 -137Q225 -68 312.5 19.0Q400 106 432 207Q330 200 241 193ZM573 341Q621 384 656.5 429.0Q692 474 709 513Q730 560 727 596L742 600L798 500L780 481Q741 439 742 440Q708 407 673.5 378.5Q639 350 591 319ZM199 551Q314 463 366 404Q370 400 370 395Q370 390 367 382L342 309L327 311Q310 347 286.0 388.0Q262 429 235.0 467.5Q208 506 181 534Z"/>
+<text x="925" y="257" text-anchor="middle" fill="var(--plate-muted)" font-size="15" font-weight="500">207-011</text>
+<text x="925" y="275" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">孟之（Hu 10.24）</text>
+<path d="M30 286H1030" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="38" y="332" text-anchor="start" fill="var(--plate-ink)" font-size="21" font-weight="600">白塔题记乙 · 1173 铁证</text>
+<text x="38" y="364" text-anchor="start" fill="var(--plate-muted)" font-size="16" font-weight="400">B 1.1-4</text>
+<path fill="var(--plate-ink)" transform="translate(375 328) scale(0.055866 -0.055866) translate(-497.5 -285.5)" d="M586 733Q647 671 699.5 609.5Q752 548 806.0 476.5Q860 405 924 312Q928 307 926 302L897 190L881 191Q839 285 791.5 371.0Q744 457 687.0 541.0Q630 625 561 713ZM65 180Q262 386 361 610Q377 646 377 685Q377 695 375 713L387 718L462 610Q440 586 418 553Q265 309 86 157ZM439 181Q390 177 317 162L241 217L246 230Q304 225 338 225Q371 225 404 228Q449 231 485 234Q499 289 505 353Q508 382 499.5 418.0Q491 454 470 481L483 493L588 409Q581 392 576.5 367.5Q572 343 571 337L566 307Q560 271 551 239Q557 239 564 240Q612 244 640.5 250.0Q669 256 692 271Q697 273 701 270L793 221L790 206Q721 202 663.0 198.5Q605 195 545 190Q649 68 712 2Q751 -39 784.0 -62.0Q817 -85 851.5 -96.0Q886 -107 930 -112V-140L741 -145Q727 -145 723 -138Q612 29 520 145Q473 32 388.0 -42.5Q303 -117 170 -162L157 -132Q279 -77 356.0 -0.5Q433 76 471 184Q455 183 439 181Z"/>
+<text x="375" y="369" text-anchor="middle" fill="var(--plate-ink)" font-size="15" font-weight="500">243</text>
+<text x="375" y="387" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">天</text>
+<rect x="476" y="294" width="148" height="96" rx="6" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(534 314) scale(0.030238 -0.030238) translate(-523.5 -300.0)" d="M221 497Q298 500 414 508Q434 615 438 670Q440 688 435.0 710.5Q430 733 417 753L429 763L516 678Q503 655 495 616Q490 592 485.0 565.5Q480 539 475 512Q580 520 712 530Q763 535 790.5 540.0Q818 545 842 559Q846 561 851 558L943 502L940 487Q843 483 766.5 479.0Q690 475 618.0 470.5Q546 466 466 460Q458 416 451.5 375.5Q445 335 441 306L440 300Q440 290 452 291L497 294Q589 300 635 306Q664 310 685.0 321.0Q706 332 726 352Q731 357 735 352L801 292Q806 288 801 283L776 258Q772 254 769.0 251.0Q766 248 766 241Q760 147 734.0 60.5Q708 -26 675 -87Q662 -112 644.5 -133.0Q627 -154 614 -162Q612 -163 609 -163Q604 -163 599 -158Q568 -130 512.0 -93.5Q456 -57 387.5 -19.5Q319 18 250 51L262 78L594 -55Q602 -57 604 -57Q612 -57 617 -47Q649 15 671.0 91.5Q693 168 695 244Q695 255 684 254L460 240Q448 239 439 231L409 208Q402 202 398 208L345 277Q341 283 345 287Q360 301 368.5 316.5Q377 332 383.0 354.5Q389 377 396 413Q400 435 404 456Q371 453 334.5 450.5Q298 448 257 445Q207 441 194 431L163 408Q156 403 153 408L108 471Q104 477 108 481Q148 510 161 565Q165 581 169 609Q170 614 170 625Q170 650 161.5 680.5Q153 711 139 732L152 742L252 639Q243 622 236.5 607.5Q230 593 224.0 570.5Q218 548 211 507L210 502Q210 497 214.0 497.0Q218 497 221 497Z"/>
+<path fill="var(--plate-red)" transform="translate(566 314) scale(0.029630 -0.029630) translate(-500.5 -319.0)" d="M225 -109Q160 -114 103 -126L28 -67L33 -54Q93 -60 139 -60Q157 -60 191 -58Q310 -53 472 -43V287Q472 381 472 450Q389 444 304 437Q248 434 182 420L106 478L111 491Q157 486 209 486Q229 486 269 488Q376 495 472 502Q472 609 471 632Q470 661 459.0 694.5Q448 728 426 752L437 764L541 678Q532 631 532 575V506Q617 513 693 520Q743 524 770.5 529.5Q798 535 822 549Q826 551 828 550Q830 548 831 548L922 495L919 480Q729 469 532 455V70Q594 121 644.0 179.0Q694 237 720 284Q739 324 739 361Q739 372 738 377L753 381L807 269Q796 259 784 244Q768 226 759 218Q706 165 652.0 117.5Q598 70 532 28V-39Q631 -33 744 -25Q794 -22 822.0 -16.5Q850 -11 873 3Q877 5 879 4Q881 2 882 2L973 -52L970 -67Q603 -83 225 -109ZM180 337Q299 218 351 151Q355 147 352 139L330 46L308 44Q289 93 268.0 137.0Q247 181 221.0 225.5Q195 270 159 321Z"/>
+<path fill="var(--plate-red)" transform="translate(550 344) scale(0.031355 -0.031355) translate(-480.5 -292.0)" d="M447 474Q412 330 359.5 217.5Q307 105 231.5 17.5Q156 -70 54 -139L34 -112Q126 -38 193.0 50.5Q260 139 305.5 249.0Q351 359 379 497Q384 524 384 542Q384 569 374 598Q327 593 298 590Q233 583 195 575L118 630L123 643Q165 637 208 637Q220 637 283 640Q325 643 374.0 647.5Q423 652 470.5 656.5Q518 661 557.0 664.5Q596 668 618 671Q685 679 725 719Q730 724 734 719L790 655Q795 650 790 645L766 624Q757 616 752 605L662 403Q661 401 661 398Q661 392 668 393Q716 397 767 404Q790 407 802.5 411.0Q815 415 825.0 423.0Q835 431 850 446Q855 452 862 447L921 395Q927 390 921 384L904 367Q894 357 891 345Q864 217 836.0 119.5Q808 22 773 -49Q745 -107 708 -135Q703 -140 696 -140Q689 -140 682 -132Q606 -42 512 40L528 62L682 -37Q687 -40 690 -40Q696 -40 702 -30Q772 84 821 344V349Q821 360 808 359Q731 354 667 342Q644 337 627 328Q623 325 619 325Q615 325 612 329L577 380Q576 382 575 385Q573 387 573 389Q573 393 579 396Q602 409 618 449L681 611L683 620Q683 628 674 626Q576 616 493 609Q449 605 412 602L470 543Q458 521 447 474Z"/>
+<text x="550" y="369" text-anchor="middle" fill="var(--plate-red)" font-size="15" font-weight="500">218-051-184</text>
+<text x="550" y="387" text-anchor="middle" fill="var(--plate-red)" font-size="13" font-weight="500">大定（三源互证）</text>
+<path fill="var(--plate-teal)" transform="translate(735 328) scale(0.056180 -0.056180) translate(-485.0 -318.5)" d="M522 727Q604 663 684.5 587.0Q765 511 864 406Q869 402 867 397L848 285L832 284Q760 399 680.5 500.0Q601 601 500 705ZM40 241Q106 296 162.0 359.5Q218 423 256.5 482.5Q295 542 308 583Q317 614 317 642Q317 657 314 669L330 677L403 569Q393 558 364 520L342 490Q285 416 219.0 350.5Q153 285 63 214ZM325 115Q286 106 228 86L206 78L122 123L125 136Q224 145 282 159L418 192V334Q418 403 375 456L386 468L492 381Q482 343 482 279V207Q499 211 513 215Q520 216 547 223Q597 236 622.0 245.0Q647 254 667 272Q672 274 676 272L775 235V220Q690 202 622.5 187.0Q555 172 482 154V45Q482 13 494.5 -3.0Q507 -19 537 -23Q582 -28 629 -28Q680 -28 731.5 -24.0Q783 -20 819 -13Q838 -10 844.0 -2.5Q850 5 851 23L858 209H882Q886 166 894.0 116.5Q902 67 911.0 23.0Q920 -21 929 -48Q930 -49 930 -52Q930 -57 925 -59Q888 -75 813 -82Q730 -90 638 -90Q574 -90 527 -86Q418 -76 418 29V138Q376 128 325 115Z"/>
+<text x="735" y="369" text-anchor="middle" fill="var(--plate-teal)" font-size="15" font-weight="500">240</text>
+<text x="735" y="387" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">十</text>
+<path fill="var(--plate-muted)" transform="translate(925 328) scale(0.053648 -0.053648) translate(-492.0 -312.0)" d="M839 -136Q697 -149 534 -149Q448 -149 336 -144Q279 -141 254.5 -112.0Q230 -83 230 -18V317Q230 358 217 391Q179 351 137.0 312.5Q95 274 47 237L26 260Q97 325 158.0 396.0Q219 467 265.0 537.5Q311 608 338 673Q347 695 347 723Q347 744 341 766L355 773L431 668Q417 650 391 611Q369 578 346 547Q399 551 458.5 556.5Q518 562 573.0 568.0Q628 574 668 580Q695 584 714.5 593.0Q734 602 752 620Q757 625 763 620L812 575Q816 572 812 566L793 542Q786 534 786 521Q786 417 784 207L783 49L771 43L709 111Q708 112 709 115Q709 118 709 120Q721 147 723 185Q728 358 728 511Q728 524 726.0 528.0Q724 532 715 531L692 529Q673 527 635.0 524.0Q597 521 550.5 517.0Q504 513 458.0 508.5Q412 504 376.5 500.5Q341 497 325 495Q320 494 304 492Q273 453 240 416L300 365L393 374Q443 379 471.0 385.5Q499 392 523 406Q527 408 532 405L625 354L622 339L543 333Q446 327 293 315Q291 292 291 262V178Q374 186 413 189Q462 193 490.5 199.5Q519 206 542 220Q546 222 551 219L644 167L641 152L291 130V-5Q291 -49 301.5 -65.0Q312 -81 346 -83Q438 -88 524 -88Q687 -88 822 -75Q857 -71 869.0 -59.5Q881 -48 882 -22L890 156H914Q918 111 925.0 62.0Q932 13 940.0 -30.0Q948 -73 957 -99L958 -103Q958 -110 951 -113Q914 -129 839 -136Z"/>
+<text x="925" y="369" text-anchor="middle" fill="var(--plate-muted)" font-size="15" font-weight="500">166</text>
+<text x="925" y="387" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">三</text>
+<path d="M30 398H1030" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="38" y="444" text-anchor="start" fill="var(--plate-ink)" font-size="21" font-weight="600">宣懿哀册 · 大康元年</text>
+<text x="38" y="476" text-anchor="start" fill="var(--plate-muted)" font-size="16" font-weight="400">Xuan 5.1-4</text>
+<path fill="var(--plate-ink)" transform="translate(375 440) scale(0.056497 -0.056497) translate(-500.0 -279.5)" d="M147 409 131 408 90 481 88 486Q88 491 94 495Q122 517 146.5 557.0Q171 597 178 653Q179 660 179 675Q179 696 174 716L193 722Q217 691 221 638Q554 660 750 683Q806 690 842 718Q847 722 851 718L917 645Q923 639 916 636L879 613Q853 598 759 454L735 464L797 622Q804 637 794 635L221 590Q216 542 195.0 495.5Q174 449 147 409ZM322 311Q301 333 274.0 344.5Q247 356 204 360L200 374L308 405Q324 382 360 342Q450 247 512 183Q569 266 603 368Q613 398 613 432Q613 466 602 502L618 511L702 407Q690 388 680.5 365.0Q671 342 669 337L658 310Q618 213 558 136Q594 99 616 78Q689 8 739.5 -27.5Q790 -63 831 -77Q872 -92 941 -107L938 -134L742 -142Q729 -142 720 -133L623 -22Q595 10 570.0 38.5Q545 67 522 93Q443 6 331.0 -57.0Q219 -120 70 -163L59 -131Q200 -79 304.0 -12.0Q408 55 480 141Q437 189 399.0 230.0Q361 271 322 311Z"/>
+<text x="375" y="481" text-anchor="middle" fill="var(--plate-ink)" font-size="15" font-weight="500">373</text>
+<text x="375" y="499" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">大</text>
+<rect x="476" y="406" width="148" height="96" rx="6" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(534 426) scale(0.030837 -0.030837) translate(-507.0 -325.5)" d="M464 554Q422 501 358.5 442.0Q295 383 221.0 327.5Q147 272 73 227L53 256Q145 321 227.0 395.5Q309 470 370.5 543.5Q432 617 461 679Q471 703 471 729Q471 746 467 761L480 767L554 660Q532 635 514 614L582 565Q588 560 694 482Q749 442 790.5 416.5Q832 391 872.0 377.0Q912 363 961 357V335L801 317L790 316Q781 316 776 322Q652 447 488 583Q474 566 464 554ZM423 245Q375 237 325 221L245 276L251 289Q293 284 320 284Q352 284 395 289Q472 298 558 313Q598 320 638 358Q642 362 646 357L675 322Q691 305 704 287Q710 281 703 278Q674 266 651 241Q642 231 580 146Q534 81 506 44Q587 21 668 -7Q675 -10 676 -14L697 -107L683 -116Q579 -54 470.5 -6.5Q362 41 236 78L245 106Q358 84 470 54Q516 129 581 259Q582 261 582 264Q582 270 575 268Q494 257 423 245Z"/>
+<path fill="var(--plate-red)" transform="translate(566 426) scale(0.032295 -0.032295) translate(-500.0 -294.5)" d="M281 611Q214 604 156 593L77 651L82 664Q130 659 183 659Q224 659 244 660Q517 682 690 697Q738 701 767.0 707.0Q796 713 820 726Q824 728 829 725L923 672L920 658Q813 652 709.5 644.5Q606 637 499 629L540 599Q538 584 537 564Q535 543 534 532L533 511Q531 472 528 439Q694 452 714 455Q785 469 819 503Q824 508 829 503L889 440Q894 436 889 431L864 408Q854 400 854 391Q854 184 850 92Q845 0 830 -65Q819 -113 795 -136Q792 -139 789 -139Q784 -139 780 -134Q742 -88 632 -10L643 10L751 -38Q757 -41 760 -41Q765 -41 767 -30Q788 46 788 254Q788 348 786 399Q786 412 776 410Q694 403 521 390Q512 340 496 296Q552 271 607.5 242.0Q663 213 701 189Q707 183 707 179L712 90L696 81Q664 119 633.0 150.0Q602 181 566.5 210.0Q531 239 486 269Q463 216 428 167Q370 88 267 21L249 44Q347 120 395.0 203.5Q443 287 457 385Q289 372 222 366Q220 340 220 310V-133L206 -139L143 -71Q140 -68 143 -62Q158 -31 158 3Q160 111 160 182Q160 256 158 360Q157 390 146.5 426.0Q136 462 115 486L127 497L222 418L285 422Q385 429 462 435Q464 463 464 495Q464 538 461 581Q459 604 451 625Q409 622 367.0 618.5Q325 615 281 611Z"/>
+<path fill="var(--plate-red)" transform="translate(550 456) scale(0.032787 -0.032787) translate(-460.0 -280.5)" d="M347 253Q298 249 225 234L149 291L154 304Q212 299 246 299Q279 299 312 302Q362 306 404 309Q434 387 454 480Q465 531 465 556Q465 568 463 579Q381 571 314 564Q270 560 211 548L135 610L140 623Q185 616 237 616Q264 616 300 618Q359 622 424.0 627.5Q489 633 548.5 638.5Q608 644 652.0 648.5Q696 653 711 656Q740 661 765.5 672.5Q791 684 809 702Q814 707 818 702L882 633Q887 628 882 623L858 603Q851 597 850.0 595.0Q849 593 848 586L838 464Q824 274 809.5 148.0Q795 22 771 -58Q754 -112 731 -139Q725 -146 718 -139Q620 -47 528 15L543 40L691 -35Q697 -37 698 -37Q702 -37 707 -26Q715 -5 723.5 40.0Q732 85 740.0 147.5Q748 210 755 282Q692 279 645.5 276.0Q599 273 555.0 270.0Q511 267 454 262Q382 102 266 -2Q176 -82 47 -139L33 -114Q156 -46 241.5 45.0Q327 136 382 256Q366 255 347 253ZM674 351 757 302Q764 374 769.0 449.5Q774 525 777 596Q777 609 767 608Q619 594 500 583L550 514Q530 484 520 448Q500 376 476 315Q512 318 537 321Q585 325 613.5 331.0Q642 337 665 352Q670 354 674 351Z"/>
+<text x="550" y="481" text-anchor="middle" fill="var(--plate-red)" font-size="15" font-weight="500">247-019-137</text>
+<text x="550" y="499" text-anchor="middle" fill="var(--plate-red)" font-size="13" font-weight="500">康（双块锁定）</text>
+<path fill="var(--plate-teal)" transform="translate(718 440) scale(0.034520 -0.034520) translate(-500.0 -300.5)" d="M283 373Q229 370 162 356L87 414L92 427Q137 422 189 422Q210 422 248 424Q320 428 411 435Q420 501 426 578Q428 608 428 620Q428 695 394 754L407 764L513 676Q504 630 496 562Q493 530 489.0 499.5Q485 469 481 441Q580 449 698 460Q747 464 774.5 469.5Q802 475 826 489Q829 490 834 488L924 435L921 420Q761 411 583 397L631 357Q621 319 621 255V-5Q621 -36 627.5 -47.0Q634 -58 656 -59Q698 -61 723 -61Q794 -61 852 -53Q868 -52 873.0 -46.0Q878 -40 879 -24L887 163H911Q923 4 952 -82Q953 -83 953 -86Q953 -91 948 -93Q911 -109 836 -116Q793 -121 733 -121Q705 -121 645 -119Q598 -117 578.5 -93.5Q559 -70 559 -18V310Q559 355 540 394Q507 391 472 389Q452 279 416.0 192.0Q380 105 315 26Q225 -82 62 -163L47 -138Q199 -45 277.5 63.0Q356 171 385 288Q395 332 404 383Q344 378 283 373Z"/>
+<path fill="var(--plate-teal)" transform="translate(752 440) scale(0.034446 -0.034446) translate(-500.0 -294.5)" d="M234 425Q174 421 112 407L36 465L41 478Q85 474 130 474Q153 474 199 476Q315 483 422 491Q438 559 449 619Q452 633 452 651Q452 676 446.5 702.5Q441 729 431 749L444 759L547 645Q524 608 504 538Q498 518 492 497Q620 508 735 520Q787 526 813.5 531.0Q840 536 864 550Q867 552 873 549L964 497L961 482Q849 474 711 464Q678 231 563 86Q698 32 826 -34Q831 -36 833 -47L853 -156L842 -163Q761 -102 681.5 -53.0Q602 -4 519 37Q441 -40 333.0 -91.0Q225 -142 83 -170L74 -137Q201 -103 296.5 -55.0Q392 -7 461 65Q427 81 391 96Q366 107 336.5 116.0Q307 125 288 126L286 163Q301 163 315.5 171.5Q330 180 336 195Q354 244 373.0 308.0Q392 372 409 440Q325 433 234 425ZM374 154Q438 133 500 110Q523 139 542 172Q610 286 637 458Q560 452 476 445Q432 304 374 154ZM781 355Q858 270 913 172Q915 165 913 160L872 62H850Q818 221 760 341ZM234 227Q229 205 214.5 171.5Q200 138 183.0 105.5Q166 73 151 53L132 51L90 139Q88 144 92 146Q124 161 139 176Q172 210 188.5 258.5Q205 307 202 351L223 355Q238 295 238 262Q238 242 234 227Z"/>
+<text x="735" y="481" text-anchor="middle" fill="var(--plate-teal)" font-size="15" font-weight="500">092-097</text>
+<text x="735" y="499" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">元</text>
+<path fill="var(--plate-muted)" transform="translate(925 440) scale(0.052854 -0.052854) translate(-501.0 -303.5)" d="M235 112Q179 107 108 96L28 155L34 168Q96 161 149 161Q183 161 199 162Q257 165 311.0 168.0Q365 171 415 174Q417 287 417 418Q417 444 417 467Q374 464 335.5 461.0Q297 458 267 455Q219 450 167 437L90 493L95 506Q132 501 181 501Q204 501 246 503Q338 508 417 514Q416 598 415 640Q414 671 404.0 703.5Q394 736 372 760L383 772L488 686Q478 643 478 583Q478 551 478 518Q580 526 657 533Q705 537 741 573Q746 578 752 573L803 529Q807 526 803 520L784 496Q777 488 777 475Q775 436 774 397Q773 358 772 323L769 196Q802 199 825.5 205.0Q849 211 870 221Q873 223 878 220L974 166L971 152L870 147Q645 136 474 127Q473 -62 473 -159L460 -165L397 -97Q395 -95 397 -88Q409 -61 411 -23Q413 46 415 123Q314 118 235 112ZM475 211Q475 194 475 178Q519 180 559.5 182.5Q600 185 635 187L709 192Q712 256 716 438Q717 448 717 467Q717 480 715.0 484.0Q713 488 704 487Q652 484 593.5 480.0Q535 476 478 471Q477 343 475 211Z"/>
+<text x="925" y="481" text-anchor="middle" fill="var(--plate-muted)" font-size="15" font-weight="500">122</text>
+<text x="925" y="499" text-anchor="middle" fill="var(--plate-muted)" font-size="13" font-weight="400">年</text>
+<path d="M30 510H1030" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="38" y="530" text-anchor="start" fill="var(--plate-muted)" font-size="14" font-weight="400">字形按 Noto Serif Khitan Small Script 原字表排写，非摹拓。红底标出第 26-36 批关键消歧与原典锁定块。</text>
+</g></svg>
+          <p class="sheet__caption">第 26-36 批代表性原字对照：韩高十志跨行“招討”、<span class="code-inline">178-345</span> 同形“空/孔”消歧、白塔乙大定纪年（1173）与宣懿哀册“大康元年”。详见 <a href="disambig.md">冲突消歧报告</a>。</p>
+        </div>
+
+        <div role="tabpanel" id="p-tab-2" aria-labelledby="pt2" hidden>
+          <svg class="plate-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 418" width="1080" height="418" role="img" aria-labelledby="plate-affairs-title plate-affairs-desc">
+    <title id="plate-affairs-title">契丹大字的「诸事」在哪里结束？</title>
+    <desc id="plate-affairs-desc">第十九行前三字内部各空六像素，下一间隔为十一。第三十行前三字后只空四像素，第四字后空八像素。右侧为对应的小字假说，额外的原字是三四一。</desc>
+    <rect width="1080" height="418" fill="var(--plate-bg)"/>
+    <g fill="var(--plate-ink)">
+<text x="27" y="42" text-anchor="start" fill="var(--plate-ink)" font-size="21" font-weight="600">《耶律凖》</text>
+<text x="440" y="42" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">大字印本代号及拓片字间净空</text>
+<text x="884" y="42" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">小字对读假说</text>
+<path d="M24 60H1056" stroke="var(--plate-rule)" stroke-width="1.5"/>
+<text x="30" y="122" text-anchor="start" fill="var(--plate-ink)" font-size="24" font-weight="600">第 19 行</text>
+<text x="30" y="160" text-anchor="start" fill="var(--plate-muted)" font-size="17" font-weight="400">19.21-19.23</text>
+<rect x="196" y="111.20" width="14" height="44.80" fill="var(--plate-red)" rx="1.8"/>
+<text x="203" y="182" text-anchor="middle" fill="var(--plate-red)" font-size="20" font-weight="600">14</text>
+<text x="261.5" y="110" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E49C</text>
+<text x="261.5" y="147" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">262</text>
+<rect x="313" y="136.80" width="14" height="19.20" fill="var(--plate-teal)" rx="1.8"/>
+<text x="320" y="182" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">6</text>
+<text x="378.5" y="110" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E699</text>
+<text x="378.5" y="147" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">244</text>
+<rect x="430" y="136.80" width="14" height="19.20" fill="var(--plate-teal)" rx="1.8"/>
+<text x="437" y="182" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">6</text>
+<text x="495.5" y="110" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E846</text>
+<text x="495.5" y="147" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">254</text>
+<rect x="547" y="120.80" width="14" height="35.20" fill="var(--plate-red)" rx="1.8"/>
+<text x="554" y="182" text-anchor="middle" fill="var(--plate-red)" font-size="20" font-weight="600">11</text>
+<path fill="var(--plate-ink)" transform="translate(861 96) scale(0.041622 -0.041622) translate(-506.5 -293.5)" d="M337 -20Q230 -119 64 -175L52 -143Q207 -80 303.0 20.5Q399 121 444.0 265.0Q489 409 490 603Q490 704 450 750L461 762L570 678Q562 654 559 596Q553 441 524 322Q558 272 590 226Q630 282 662.0 344.5Q694 407 712.0 464.5Q730 522 730 564Q730 599 716 628L729 636L816 542Q814 538 803 521Q792 503 784 483Q766 442 744 401Q867 327 917 286Q923 280 923 274L919 175L900 167Q872 211 826.0 268.0Q780 325 730 375Q705 329 674.5 283.5Q644 238 610 198Q688 88 754 6Q783 -30 811.0 -51.0Q839 -72 874.5 -84.0Q910 -96 961 -105V-132L773 -144Q762 -144 759 -136Q682 4 510 268Q455 90 337 -20ZM378 190Q357 229 326.0 272.5Q295 316 260 354Q224 287 180.5 223.0Q137 159 86 102L63 121Q140 225 190.0 331.5Q240 438 259 533Q261 547 261 555Q261 596 244 625L256 636L350 545Q334 522 314 472Q295 426 273 380Q331 345 395 298Q401 292 401 286L397 198Z"/>
+<path fill="var(--plate-ink)" transform="translate(907 96) scale(0.041578 -0.041578) translate(-503.5 -301.0)" d="M470 556Q425 503 359.0 444.0Q293 385 216.5 328.5Q140 272 65 226L46 256Q139 319 223.5 394.0Q308 469 372.0 544.0Q436 619 469 683Q482 709 482 737Q482 752 478 765L492 770L562 661Q539 636 518 612L582 565Q588 560 694 482Q749 442 790.5 416.5Q832 391 872.0 377.0Q912 363 961 357V335L801 317L790 316Q781 316 776 322Q653 446 491 581Q480 568 470 556ZM369 131Q307 127 246 115L172 173L178 186Q244 178 287 178Q303 178 335 180Q427 184 465 187Q466 220 466 247Q466 289 465 307Q463 363 435 415L450 426L538 353Q529 315 528 250Q527 221 527 191Q609 195 657.5 200.5Q706 206 731 222Q736 224 740 221L831 169L828 154Q763 152 714.0 150.0Q665 148 620.5 146.0Q576 144 526 141Q523 -1 523 -162L511 -168L443 -100Q441 -98 443 -91Q454 -65 457 -26Q459 4 461.0 47.5Q463 91 464 137Q443 136 419.5 134.5Q396 133 369 131Z"/>
+<path fill="var(--plate-ink)" transform="translate(884 142) scale(0.041009 -0.041009) translate(-499.5 -332.5)" d="M368 592Q265 495 132 417L115 442Q200 507 265.0 571.0Q330 635 359 689Q372 715 372 739Q372 749 371 755L386 760L441 663Q431 655 422 646ZM601 745Q731 665 841 579Q847 575 847 566L855 462L835 453Q788 520 722.5 592.5Q657 665 586 725ZM472 383Q423 332 352.0 275.0Q281 218 200.5 164.5Q120 111 41 68L24 94Q98 139 167.0 191.0Q236 243 296.5 298.5Q357 354 403.5 408.0Q450 462 478 510Q494 537 494 567Q494 578 491 590L506 595L570 483Q557 470 545 457Q562 444 579.5 429.5Q597 415 607 406Q626 391 654 369Q682 346 724 313Q762 284 788.0 264.5Q814 245 836.5 232.5Q859 220 885 210Q924 194 975 189V167L826 149H817Q806 149 801 155Q670 295 516 429Q490 402 472 383ZM316 -79Q281 -81 220 -91L193 -95L118 -38L123 -25Q188 -31 236 -31Q266 -31 281 -30Q399 -24 496 -19Q496 101 495 141Q494 170 483.0 203.5Q472 237 450 261L461 273L567 187Q558 140 558 84V-15Q607 -13 650 -10L684 -8Q736 -3 762.0 2.0Q788 7 811 21Q817 21 820 19L911 -35L908 -50Q824 -53 761.0 -55.0Q698 -57 646.5 -59.5Q595 -62 546.0 -64.5Q497 -67 442.0 -70.5Q387 -74 316 -79Z"/>
+<text x="884" y="194" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">ui-s-d</text>
+<path d="M24 214H1056" stroke="var(--plate-rule)" stroke-width="1.5"/>
+<text x="30" y="276" text-anchor="start" fill="var(--plate-ink)" font-size="24" font-weight="600">第 30 行</text>
+<text x="30" y="314" text-anchor="start" fill="var(--plate-muted)" font-size="17" font-weight="400">30.23-30.26</text>
+<rect x="196" y="281.20" width="14" height="28.80" fill="var(--plate-red)" rx="1.8"/>
+<text x="203" y="336" text-anchor="middle" fill="var(--plate-red)" font-size="20" font-weight="600">9</text>
+<text x="261.5" y="264" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E49C</text>
+<text x="261.5" y="301" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">262</text>
+<rect x="313" y="297.20" width="14" height="12.80" fill="var(--plate-teal)" rx="1.8"/>
+<text x="320" y="336" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">4</text>
+<text x="378.5" y="264" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E699</text>
+<text x="378.5" y="301" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">244</text>
+<rect x="430" y="294.00" width="14" height="16.00" fill="var(--plate-teal)" rx="1.8"/>
+<text x="437" y="336" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">5</text>
+<text x="495.5" y="264" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">E846</text>
+<text x="495.5" y="301" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="400">254</text>
+<rect x="547" y="297.20" width="14" height="12.80" fill="var(--plate-teal)" rx="1.8"/>
+<text x="554" y="336" text-anchor="middle" fill="var(--plate-teal)" font-size="20" font-weight="600">4</text>
+<text x="612.5" y="264" text-anchor="middle" fill="var(--plate-red)" font-size="21" font-weight="600">E600</text>
+<text x="612.5" y="301" text-anchor="middle" fill="var(--plate-red)" font-size="21" font-weight="400">341</text>
+<rect x="664" y="284.40" width="14" height="25.60" fill="var(--plate-red)" rx="1.8"/>
+<text x="671" y="336" text-anchor="middle" fill="var(--plate-red)" font-size="20" font-weight="600">8</text>
+<path fill="var(--plate-ink)" transform="translate(861 250) scale(0.041622 -0.041622) translate(-506.5 -293.5)" d="M337 -20Q230 -119 64 -175L52 -143Q207 -80 303.0 20.5Q399 121 444.0 265.0Q489 409 490 603Q490 704 450 750L461 762L570 678Q562 654 559 596Q553 441 524 322Q558 272 590 226Q630 282 662.0 344.5Q694 407 712.0 464.5Q730 522 730 564Q730 599 716 628L729 636L816 542Q814 538 803 521Q792 503 784 483Q766 442 744 401Q867 327 917 286Q923 280 923 274L919 175L900 167Q872 211 826.0 268.0Q780 325 730 375Q705 329 674.5 283.5Q644 238 610 198Q688 88 754 6Q783 -30 811.0 -51.0Q839 -72 874.5 -84.0Q910 -96 961 -105V-132L773 -144Q762 -144 759 -136Q682 4 510 268Q455 90 337 -20ZM378 190Q357 229 326.0 272.5Q295 316 260 354Q224 287 180.5 223.0Q137 159 86 102L63 121Q140 225 190.0 331.5Q240 438 259 533Q261 547 261 555Q261 596 244 625L256 636L350 545Q334 522 314 472Q295 426 273 380Q331 345 395 298Q401 292 401 286L397 198Z"/>
+<path fill="var(--plate-ink)" transform="translate(907 250) scale(0.041578 -0.041578) translate(-503.5 -301.0)" d="M470 556Q425 503 359.0 444.0Q293 385 216.5 328.5Q140 272 65 226L46 256Q139 319 223.5 394.0Q308 469 372.0 544.0Q436 619 469 683Q482 709 482 737Q482 752 478 765L492 770L562 661Q539 636 518 612L582 565Q588 560 694 482Q749 442 790.5 416.5Q832 391 872.0 377.0Q912 363 961 357V335L801 317L790 316Q781 316 776 322Q653 446 491 581Q480 568 470 556ZM369 131Q307 127 246 115L172 173L178 186Q244 178 287 178Q303 178 335 180Q427 184 465 187Q466 220 466 247Q466 289 465 307Q463 363 435 415L450 426L538 353Q529 315 528 250Q527 221 527 191Q609 195 657.5 200.5Q706 206 731 222Q736 224 740 221L831 169L828 154Q763 152 714.0 150.0Q665 148 620.5 146.0Q576 144 526 141Q523 -1 523 -162L511 -168L443 -100Q441 -98 443 -91Q454 -65 457 -26Q459 4 461.0 47.5Q463 91 464 137Q443 136 419.5 134.5Q396 133 369 131Z"/>
+<path fill="var(--plate-ink)" transform="translate(861 296) scale(0.041009 -0.041009) translate(-499.5 -332.5)" d="M368 592Q265 495 132 417L115 442Q200 507 265.0 571.0Q330 635 359 689Q372 715 372 739Q372 749 371 755L386 760L441 663Q431 655 422 646ZM601 745Q731 665 841 579Q847 575 847 566L855 462L835 453Q788 520 722.5 592.5Q657 665 586 725ZM472 383Q423 332 352.0 275.0Q281 218 200.5 164.5Q120 111 41 68L24 94Q98 139 167.0 191.0Q236 243 296.5 298.5Q357 354 403.5 408.0Q450 462 478 510Q494 537 494 567Q494 578 491 590L506 595L570 483Q557 470 545 457Q562 444 579.5 429.5Q597 415 607 406Q626 391 654 369Q682 346 724 313Q762 284 788.0 264.5Q814 245 836.5 232.5Q859 220 885 210Q924 194 975 189V167L826 149H817Q806 149 801 155Q670 295 516 429Q490 402 472 383ZM316 -79Q281 -81 220 -91L193 -95L118 -38L123 -25Q188 -31 236 -31Q266 -31 281 -30Q399 -24 496 -19Q496 101 495 141Q494 170 483.0 203.5Q472 237 450 261L461 273L567 187Q558 140 558 84V-15Q607 -13 650 -10L684 -8Q736 -3 762.0 2.0Q788 7 811 21Q817 21 820 19L911 -35L908 -50Q824 -53 761.0 -55.0Q698 -57 646.5 -59.5Q595 -62 546.0 -64.5Q497 -67 442.0 -70.5Q387 -74 316 -79Z"/>
+<rect x="885" y="274" width="44" height="44" fill="var(--plate-hi)" rx="6"/>
+<path fill="var(--plate-red)" transform="translate(907 296) scale(0.041357 -0.041357) translate(-498.0 -298.5)" d="M498 531Q538 556 575.0 588.0Q612 620 640.0 650.5Q668 681 681 703Q698 733 695 764L712 770L773 678Q762 671 741 652Q719 632 710 626Q664 592 620.0 565.0Q576 538 513 506ZM199 733Q337 677 410 623Q420 616 420 601L419 510L404 504Q379 539 342.5 578.0Q306 617 264.5 651.5Q223 686 185 709ZM36 135Q111 174 177.5 218.5Q244 263 295.5 308.5Q347 354 376 397Q394 424 394 462Q394 472 393 477L410 481L462 360Q450 353 433.0 339.5Q416 326 409 320L383 299Q308 242 230.0 195.5Q152 149 52 104ZM653 377Q717 315 765 277Q822 231 866.0 210.5Q910 190 959 185L960 159L824 139H819Q810 139 806 144Q734 227 598 365Q574 388 553.0 400.0Q532 412 493 419V435L590 451Q599 436 612.5 420.0Q626 404 653 377ZM758 -167Q700 -100 625.5 -33.5Q551 33 471 87Q406 11 331.5 -51.5Q257 -114 160 -173L142 -145Q211 -98 272.0 -42.5Q333 13 379.0 71.5Q425 130 450 185Q466 224 466 260Q466 273 465 279L478 284L537 165Q528 156 508 132L493 114Q552 84 598.5 58.0Q645 32 687.5 4.5Q730 -23 775 -56Q779 -59 779 -65L774 -164Z"/>
+<text x="884" y="348" text-anchor="middle" fill="var(--plate-red)" font-size="21" font-weight="600">ui-s-d-er ？</text>
+<text x="28" y="399" text-anchor="start" fill="var(--plate-muted)" font-size="17" font-weight="400">竖条为净空像素数。红条是拟定的组外间隔，绿条在组内。数字为小字原字号。右图按字表排写。</text>
+</g></svg>
+          <p class="sheet__caption">《耶律凖墓志》第 19 行与第 30 行大字拓片字间净空像素实测与小字 <span class="code-inline">262-244-254(-341)</span> 对读假说。详见 <a href="../affairs.md">诸事词界札记</a>。</p>
+        </div>
+
+        <div role="tabpanel" id="p-tab-3" aria-labelledby="pt3" hidden>
+          <svg class="plate-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 414" width="1060" height="414" role="img" aria-labelledby="plate-fortune-title plate-fortune-desc">
+    <title id="plate-fortune-title">祸福和四时之后的九个原字</title>
+    <desc id="plate-fortune-desc">两组各有第三个原字不同。副部署是 254 和 349，详稳是 349 和 107。按字体排写，未改字。</desc>
+    <rect width="1060" height="414" fill="var(--plate-bg)"/>
+    <g fill="var(--plate-ink)">
+<text x="26" y="40" text-anchor="start" fill="var(--plate-muted)" font-size="21" font-weight="400">行位</text>
+<text x="279" y="40" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">祸  /  四</text>
+<text x="431" y="40" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">福  /  时</text>
+<text x="668" y="40" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">常 ？</text>
+<text x="927" y="40" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">无 ？</text>
+<path d="M24 57H1036" stroke="var(--plate-rule)" stroke-width="1.4"/>
+<text x="26" y="124" text-anchor="start" fill="var(--plate-ink)" font-size="26" font-weight="600">耶律副部署</text>
+<text x="26" y="160" text-anchor="start" fill="var(--plate-muted)" font-size="18" font-weight="400">UMR   32</text>
+<path fill="var(--plate-ink)" transform="translate(261 103) scale(0.033514 -0.033514) translate(-479.5 -295.5)" d="M911 671Q901 628 901 568Q901 391 898 203Q896 -49 896 -161L883 -167L820 -99Q818 -97 820 -90Q832 -63 834 -25Q840 151 840 409Q840 565 838 625Q837 656 827.0 688.5Q817 721 795 745L806 757ZM48 -119Q161 -73 242.5 -11.5Q324 50 382.0 128.0Q440 206 482 303L484 309Q484 318 469 316Q372 305 329 299L280 293Q261 290 240 279Q236 276 232 276Q228 276 225 280L188 334Q184 339 184 343Q184 347 190 350Q225 364 250 389Q282 422 316.0 465.0Q350 508 381.5 553.5Q413 599 437 640Q440 645 440 648Q440 657 430 655L261 634Q231 631 202.5 625.0Q174 619 165 616L86 673L91 686Q116 682 157 682Q184 682 198 683Q215 684 251.0 687.0Q287 690 328.0 694.5Q369 699 401 704Q440 710 459.5 720.5Q479 731 501 753Q506 758 510 753L577 686Q583 680 577 676L549 657Q548 656 545.0 654.0Q542 652 537 649Q528 643 524 637Q398 453 307 359Q304 356 304 354Q304 347 313 349L371 355Q458 365 453 364Q478 367 492.5 375.0Q507 383 527 404Q529 407 533 407Q537 407 539 405L592 350Q595 346 595.5 344.5Q596 343 592 339L578 325Q567 314 562 303Q492 139 373.0 26.5Q254 -86 60 -150ZM637 577Q725 464 788 343Q790 337 790 335Q790 330 787 324L744 220L721 221Q710 302 683.0 392.0Q656 482 616 564Z"/>
+<text x="233.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">151</text>
+<text x="256.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(297 103) scale(0.032874 -0.032874) translate(-500.5 -299.5)" d="M239 427Q175 420 118 407L40 465L45 478Q87 475 120 475Q149 475 203 479L280 485Q281 542 281 591V641Q281 669 271.5 700.0Q262 731 242 753L254 765L358 676Q352 652 348.5 629.5Q345 607 345 573L343 490Q504 503 620 513Q625 563 629 618Q632 651 621.0 691.0Q610 731 585 759L596 771L706 685Q701 669 700 645Q698 620 697 613Q694 564 689 520Q711 522 731 524Q778 529 807.0 535.5Q836 542 860 556Q865 559 869 556L961 503L958 487L893 482Q781 474 683 466Q666 347 635.0 258.0Q604 169 554 102Q606 67 667 27Q728 -14 774.0 -38.5Q820 -63 862.0 -74.5Q904 -86 954 -89V-115L786 -138H782Q774 -138 770 -135Q717 -92 652.0 -40.5Q587 11 521 62Q484 22 436 -12Q310 -101 78 -172L68 -140Q215 -89 313.5 -29.5Q412 30 474 100Q437 128 401.5 155.5Q366 183 334 207Q331 119 330 70L317 64L256 135Q253 138 256 144Q270 170 272 208Q274 244 276.0 304.5Q278 365 280 431Q258 429 239 427ZM338 322Q337 290 336 261Q418 197 504 137Q527 169 544.0 203.0Q561 237 573 273Q598 351 613 460Q457 448 341 437Z"/>
+<text x="279.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">081</text>
+<text x="302.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(279 137) scale(0.033477 -0.033477) translate(-467.0 -306.0)" d="M298 482Q233 475 195 467L118 522L123 535Q165 529 208 529Q220 529 283 532Q324 535 374 540Q379 571 383 605Q386 625 386 654Q386 722 358 758L369 769L474 678Q465 652 457 607Q452 575 447 547Q509 553 566.5 559.0Q624 565 666.0 570.0Q708 575 722 578Q795 592 829 626Q834 631 838 626L896 562Q901 557 896 552L872 531Q865 525 864.0 523.0Q863 521 862 514Q818 45 748 -91Q738 -112 724.0 -128.0Q710 -144 698 -151Q694 -154 689 -154Q684 -154 682 -151Q617 -55 525 16L537 37L675 -40Q681 -43 685 -43Q690 -43 695 -35Q708 -14 720.5 30.5Q733 75 744.5 134.5Q756 194 765.5 261.0Q775 328 782.0 395.0Q789 462 792 520Q792 533 782 532L597 513Q515 505 438 497Q431 461 424 428Q476 420 533.5 406.0Q591 392 641 376Q645 372 647.5 372.0Q650 372 652 363L672 272L661 265Q634 288 593.0 312.5Q552 337 506.0 359.5Q460 382 418 397Q404 339 390 290Q442 272 500.5 244.5Q559 217 605 191Q613 186 613 176V80L601 75Q575 105 537.5 140.0Q500 175 458.5 207.5Q417 240 381 262Q358 195 329.5 138.5Q301 82 263 31Q185 -74 49 -157L33 -129Q150 -39 219.5 66.5Q289 172 325 298Q349 382 367 490Q332 486 298 482Z"/>
+<text x="325.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">189</text>
+<path fill="var(--plate-ink)" transform="translate(413 120) scale(0.033049 -0.033049) translate(-511.0 -301.0)" d="M735 582Q735 540 735.0 491.5Q735 443 736 392L892 489L910 459L736 338Q737 269 738.0 202.5Q739 136 740.0 82.0Q741 28 742 -4Q744 -40 739 -69Q733 -102 726.0 -120.0Q719 -138 707 -156Q700 -168 692 -168Q686 -168 679 -161Q595 -84 469 -16L482 9L652 -55Q655 -56 659 -56Q669 -56 671 -38Q675 7 675 171Q675 230 675 296L311 43Q258 5 219 -31L113 10L112 24Q185 48 243 84L674 353Q674 413 673.5 466.5Q673 520 672.0 561.0Q671 602 670 623Q669 655 658.0 694.5Q647 734 626 758L638 770L744 684Q735 637 735 582ZM235 650Q370 519 435 433Q438 430 438 423Q438 418 435 407L405 298H388Q372 350 344.5 411.0Q317 472 283.0 530.5Q249 589 214 634Z"/>
+<text x="408.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">335</text>
+<text x="431.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(449 120) scale(0.032979 -0.032979) translate(-503.0 -302.5)" d="M221 571Q255 587 297.0 610.0Q339 633 374.5 656.5Q410 680 425 696Q439 711 443.0 726.0Q447 741 447 761L465 768L529 675Q512 668 475 650Q449 637 415.0 619.5Q381 602 350.0 586.0Q319 570 303 561L262 539L712 576Q656 636 590 694L603 711Q659 679 699.5 654.5Q740 630 770.5 609.0Q801 588 827 566Q833 561 833 550L834 459L815 451Q781 497 742 543L582 524Q609 497 644.5 464.0Q680 431 713.0 400.0Q746 369 768 350Q806 316 837.5 295.0Q869 274 901.0 262.5Q933 251 973 244V220L828 203H825Q814 203 805 213L536 519L370 500L415 431Q394 411 349 362Q285 297 213.5 243.0Q142 189 48 138L33 164Q104 207 166.0 259.5Q228 312 272.5 362.0Q317 412 335 449Q346 471 346 493V498L271 489Q247 487 221 476Q195 465 189 463L186 462Q183 462 181 465Q179 467 178 468L141 540Q140 541 140 544Q140 551 146 552Q188 556 221 571ZM412 166Q339 157 290 146L214 196L220 210Q262 207 292 207Q330 207 377 210Q416 212 465 217Q465 251 464 256Q462 300 457.5 329.0Q453 358 442 379L455 390L532 326Q522 278 522 240Q522 233 521 223Q569 228 593.0 235.0Q617 242 640 258Q645 260 649 257L742 210L739 195Q617 187 521 178Q521 173 521 168Q521 93 525 -17Q527 -60 518.5 -94.5Q510 -129 484 -156Q478 -163 470 -157Q393 -88 319 -41L330 -20L444 -63Q446 -64 450 -64Q458 -64 461 -52Q466 -30 466 101Q466 142 466 172Q438 169 412 166ZM626 130Q727 49 788 -12Q796 -20 793 -30L775 -123L753 -126Q727 -67 690.0 -4.0Q653 59 609 114ZM290 15Q282 -4 264.0 -29.5Q246 -55 224.5 -80.5Q203 -106 184 -123L167 -120L143 -39Q142 -35 147 -33Q176 -27 190 -18Q218 1 244.5 35.5Q271 70 272 110H291Q297 77 297 55Q297 35 290 15Z"/>
+<text x="454.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">277</text>
+<path fill="var(--plate-ink)" transform="translate(650 86) scale(0.034141 -0.034141) translate(-507.0 -325.5)" d="M464 554Q422 501 358.5 442.0Q295 383 221.0 327.5Q147 272 73 227L53 256Q145 321 227.0 395.5Q309 470 370.5 543.5Q432 617 461 679Q471 703 471 729Q471 746 467 761L480 767L554 660Q532 635 514 614L582 565Q588 560 694 482Q749 442 790.5 416.5Q832 391 872.0 377.0Q912 363 961 357V335L801 317L790 316Q781 316 776 322Q652 447 488 583Q474 566 464 554ZM423 245Q375 237 325 221L245 276L251 289Q293 284 320 284Q352 284 395 289Q472 298 558 313Q598 320 638 358Q642 362 646 357L675 322Q691 305 704 287Q710 281 703 278Q674 266 651 241Q642 231 580 146Q534 81 506 44Q587 21 668 -7Q675 -10 676 -14L697 -107L683 -116Q579 -54 470.5 -6.5Q362 41 236 78L245 106Q358 84 470 54Q516 129 581 259Q582 261 582 264Q582 270 575 268Q494 257 423 245Z"/>
+<text x="576.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">247</text>
+<text x="599.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(686 86) scale(0.032461 -0.032461) translate(-486.5 -304.0)" d="M273 -152 260 -158 194 -90Q192 -88 194 -81Q206 -56 209 -16Q217 110 217 278Q217 326 215 394Q214 415 210 434Q165 383 118.0 337.0Q71 291 28 256L9 278Q67 335 121.5 402.0Q176 469 220.0 535.5Q264 602 290 658Q305 691 305 732Q305 743 303 761L315 766L385 662Q370 647 341 607Q320 575 296.0 541.5Q272 508 245 475L288 440Q279 402 278 337Q273 115 273 -152ZM551 -77Q502 -81 429 -96L353 -41L358 -28Q416 -33 450 -33Q483 -33 516 -30Q554 -28 591 -25Q596 107 598 276Q563 273 521 269Q472 265 399 250L323 305L328 318Q386 313 420 313Q453 313 486 316Q544 320 599 324Q599 384 599 448Q599 578 597 632Q596 663 586.0 695.5Q576 728 554 752L565 764L670 678Q660 635 660 575Q660 507 660.0 446.0Q660 385 659 330Q663 331 667 331L735 337Q783 341 811.5 347.0Q840 353 863 368Q868 370 872 367L964 318L961 303Q867 297 797.5 292.0Q728 287 659 281Q658 230 657.5 186.0Q657 142 657 106Q655 26 655 -19Q657 -19 660 -19L708 -15Q756 -11 784.5 -5.0Q813 1 836 16Q841 18 845 15L937 -34L934 -49Q792 -57 592 -73Q577 -75 551 -77ZM754 637Q847 566 885 527Q889 522 889 517Q889 511 888 508L867 429H854Q841 458 822.0 493.0Q803 528 780.5 561.0Q758 594 737 619Z"/>
+<text x="622.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">224</text>
+<text x="645.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<rect x="633" y="103" width="34" height="34" rx="5" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(650 120) scale(0.032597 -0.032597) translate(-499.5 -332.5)" d="M368 592Q265 495 132 417L115 442Q200 507 265.0 571.0Q330 635 359 689Q372 715 372 739Q372 749 371 755L386 760L441 663Q431 655 422 646ZM601 745Q731 665 841 579Q847 575 847 566L855 462L835 453Q788 520 722.5 592.5Q657 665 586 725ZM472 383Q423 332 352.0 275.0Q281 218 200.5 164.5Q120 111 41 68L24 94Q98 139 167.0 191.0Q236 243 296.5 298.5Q357 354 403.5 408.0Q450 462 478 510Q494 537 494 567Q494 578 491 590L506 595L570 483Q557 470 545 457Q562 444 579.5 429.5Q597 415 607 406Q626 391 654 369Q682 346 724 313Q762 284 788.0 264.5Q814 245 836.5 232.5Q859 220 885 210Q924 194 975 189V167L826 149H817Q806 149 801 155Q670 295 516 429Q490 402 472 383ZM316 -79Q281 -81 220 -91L193 -95L118 -38L123 -25Q188 -31 236 -31Q266 -31 281 -30Q399 -24 496 -19Q496 101 495 141Q494 170 483.0 203.5Q472 237 450 261L461 273L567 187Q558 140 558 84V-15Q607 -13 650 -10L684 -8Q736 -3 762.0 2.0Q788 7 811 21Q817 21 820 19L911 -35L908 -50Q824 -53 761.0 -55.0Q698 -57 646.5 -59.5Q595 -62 546.0 -64.5Q497 -67 442.0 -70.5Q387 -74 316 -79Z"/>
+<text x="668.0" y="198" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="650">254</text>
+<text x="691.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(686 120) scale(0.035388 -0.035388) translate(-496.0 -307.5)" d="M256 320Q196 316 134 302L58 360L63 373Q107 369 152 369Q175 369 221 371Q253 373 287 375V531Q287 600 244 653L255 665L358 578Q348 540 348 476V380Q457 388 581 399V607Q581 676 538 729L549 741L655 654Q645 616 645 552V404Q675 407 705 410Q757 416 783.5 421.0Q810 426 834 440Q837 442 843 439L934 387L931 372Q800 364 645 352V-8Q645 -39 651.5 -50.0Q658 -61 680 -62Q693 -63 720 -63Q777 -63 828 -56Q844 -55 849.0 -49.0Q854 -43 855 -27L863 166H887Q891 119 897.5 70.0Q904 21 911.5 -20.5Q919 -62 928 -87Q929 -88 929 -91Q929 -96 924 -98Q884 -115 812 -122Q758 -126 725 -126Q705 -126 667 -124Q621 -122 601.0 -98.0Q581 -74 581 -21V347Q470 339 348 328V39L528 117L541 89L262 -59Q194 -95 161 -119L66 -85V-72Q140 -51 200 -25L287 13V323Q272 321 256 320Z"/>
+<text x="714.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">080</text>
+<text x="737.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(668 154) scale(0.033084 -0.033084) translate(-466.5 -303.5)" d="M267 463Q223 459 164 447L88 509L93 522Q138 515 190 515Q217 515 253 517Q285 519 321.5 522.0Q358 525 397 528Q396 601 395 640Q394 671 384.0 703.5Q374 736 352 760L363 772L468 686Q458 643 458 583Q458 558 458 533Q518 538 571.5 543.5Q625 549 663.0 553.0Q701 557 714 559Q743 564 768.5 575.5Q794 587 812 605Q817 610 821 605L885 536Q890 531 885 526L861 506Q854 500 853.0 498.0Q852 496 851 489L848 461Q836 334 825.5 241.0Q815 148 802.0 76.5Q789 5 771 -58Q756 -110 731 -139Q725 -146 718 -139Q620 -47 528 15L543 40L691 -35Q697 -37 698 -37Q704 -37 707 -26Q718 3 729.0 57.0Q740 111 750.5 182.5Q761 254 768.5 335.0Q776 416 780 499Q780 512 770 511Q732 507 711 506Q658 501 594.0 495.0Q530 489 458 482Q458 432 457 383Q577 324 666 259Q677 253 677 237L681 128L666 122Q627 175 572.5 230.0Q518 285 457 334Q456 273 455 211Q453 -41 453 -159L440 -165L377 -97Q375 -95 377 -88Q389 -61 391 -23Q396 127 397 323Q337 229 251.0 136.0Q165 43 63 -35L43 -10Q288 227 397 476Q365 473 332.5 469.5Q300 466 267 463Z"/>
+<text x="760.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">140</text>
+<path fill="var(--plate-ink)" transform="translate(909 103) scale(0.033441 -0.033441) translate(-501.0 -292.5)" d="M238 -43Q173 -48 116 -60L40 -5L45 8Q86 4 131 4Q154 4 202 6Q308 13 407 19Q436 21 464 23L465 335Q376 328 307 323Q250 318 185 305L109 360L114 373Q160 368 212 368Q232 368 272 370L415 379Q441 381 465 382Q465 554 463 624Q462 653 450.5 686.5Q439 720 417 744L428 756L536 670Q526 627 526 567V386Q622 393 663 397Q713 401 740.5 406.5Q768 412 792 426Q797 428 801 426L892 376L889 361Q681 349 526 339V27Q565 29 603 32L756 43Q824 47 885 75Q892 78 895 75L958 14Q962 11 958 7Q952 0 934.5 -17.5Q917 -35 893.5 -57.5Q870 -80 845.5 -102.5Q821 -125 800.5 -143.5Q780 -162 769 -171L745 -147Q768 -124 792.5 -95.5Q817 -67 836.5 -43.0Q856 -19 862 -9Q867 -1 859 -1Q529 -19 238 -43Z"/>
+<text x="858.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">067</text>
+<text x="881.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(945 103) scale(0.033477 -0.033477) translate(-500.0 -276.0)" d="M175 407 159 406 118 479 116 484Q116 489 122 493Q150 515 174.5 555.0Q199 595 206 651Q207 658 207 673Q207 694 202 714L221 720Q244 689 249 639Q304 642 367.5 647.0Q431 652 496.0 658.0Q561 664 620.0 670.0Q679 676 726 681Q776 687 813 716Q818 720 822 716L888 643Q894 637 887 634L850 611Q839 605 816.5 579.5Q794 554 768.0 520.5Q742 487 723 457L703 469L769 620Q776 635 766 633L249 590Q244 541 223.5 494.0Q203 447 175 407ZM244 203Q189 197 118 184L37 242L42 255Q87 250 139 250Q163 250 207 252Q335 262 442 270Q454 271 467 272Q467 288 467 305Q467 365 465 447Q464 478 454.0 510.5Q444 543 422 567L433 579L538 493Q528 450 528 390Q528 334 527 277Q590 282 652 287L719 293Q770 297 801.0 303.5Q832 310 858 324Q861 326 866 323L963 270L960 256Q722 241 527 226Q526 170 525 113Q523 -75 523 -162L510 -168L447 -100Q445 -98 447 -91Q459 -64 461 -26Q466 81 467 222Q347 212 244 203Z"/>
+<text x="904.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">366</text>
+<text x="927.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<rect x="892" y="120" width="34" height="34" rx="5" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(909 137) scale(0.033405 -0.033405) translate(-509.5 -303.0)" d="M787 166Q648 328 493 476Q433 356 331.5 266.5Q230 177 74 105L61 134Q180 201 263.0 274.0Q346 347 398.5 432.5Q451 518 480 625Q485 641 485 666Q485 715 460 756L474 767L569 671Q562 658 549 617L534 572Q525 545 514 520L566 473Q585 456 603 439Q638 468 670.0 500.5Q702 533 725.5 562.5Q749 592 759 612Q778 649 778 693L793 696L846 579Q832 571 799 544Q796 541 781 529Q695 458 629 416Q691 362 741 320Q775 293 798.5 275.0Q822 257 841.0 246.0Q860 235 881 227Q913 214 958 209V183L811 159L803 158Q795 158 787 166ZM189 683Q274 612 333 525Q336 522 336 515Q336 509 333 501L305 403L289 402Q275 469 243.0 540.5Q211 612 171 666ZM295 -13Q320 13 349.0 51.0Q378 89 402.5 127.0Q427 165 440 192Q459 230 459 267Q459 274 457 286L474 294L545 197Q521 178 505 159Q476 124 401 39Q352 -15 326 -46L645 -5Q625 27 602.5 59.0Q580 91 553 125L571 141Q693 43 769 -32Q774 -37 773 -46L752 -154L731 -161Q713 -126 696.5 -95.0Q680 -64 662 -34L331 -105Q304 -111 266 -126Q260 -128 256 -122L213 -61Q211 -59 211 -56Q211 -51 217 -49Q246 -44 263.5 -35.5Q281 -27 295 -13Z"/>
+<text x="950.0" y="198" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="650">349</text>
+<text x="973.0" y="197" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(945 137) scale(0.032979 -0.032979) translate(-516.0 -297.0)" d="M779 204Q649 356 504 496Q449 378 350.0 293.0Q251 208 95 145L82 174Q198 230 278.0 296.0Q358 362 407.0 443.0Q456 524 480 625Q484 640 484 663Q484 719 460 756L474 767L569 671Q560 655 545 607L534 572Q529 556 523 542L565 504Q592 480 616 459Q648 487 677.5 517.5Q707 548 728.5 575.0Q750 602 759 621Q778 658 778 702L793 705L846 588Q832 580 799 553Q796 550 781 538Q704 475 644 435Q694 391 733 358Q783 317 812.0 296.5Q841 276 873 264Q905 252 950 247V221L803 197L795 196Q787 196 779 204ZM189 683Q274 612 333 525Q336 522 336 515Q336 509 333 501L305 403L289 402Q275 469 243.0 540.5Q211 612 171 666ZM620 -169Q615 -173 612 -173Q609 -173 606 -169Q545 -98 472 -46L485 -25L600 -80Q602 -81 606 -81Q613 -81 617 -74Q635 -41 649.0 12.5Q663 66 664 115Q664 127 655 126Q592 119 540 115Q499 111 469 108Q438 39 397.0 -10.0Q356 -59 299 -94Q235 -134 139 -163L128 -135Q218 -101 278.0 -56.5Q338 -12 377 53Q390 75 402 101Q376 98 352.0 94.5Q328 91 307 85L233 137L239 149Q256 145 286.0 143.5Q316 142 338 143Q382 146 421 150Q431 179 440 211Q448 240 448 278Q448 304 444 324L460 333L529 239Q512 213 489 156Q575 165 633 173Q669 178 700 209Q704 213 708 209L762 156Q766 152 761 147L737 126Q730 120 729.0 118.0Q728 116 727 109Q713 -23 675 -96Q663 -120 647.0 -140.5Q631 -161 620 -169Z"/>
+<text x="996.0" y="198" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">348</text>
+<path d="M24 215H1036" stroke="var(--plate-rule)" stroke-width="1.4"/>
+<text x="26" y="282" text-anchor="start" fill="var(--plate-ink)" font-size="26" font-weight="600">耶律详稳</text>
+<text x="26" y="318" text-anchor="start" fill="var(--plate-muted)" font-size="18" font-weight="400">Xiang   34.15 至 18</text>
+<path fill="var(--plate-ink)" transform="translate(279 278) scale(0.059933 -0.059933) translate(-490.5 -314.5)" d="M172 406 156 405 122 481Q121 483 121 486Q121 491 126 495Q207 558 207 672Q207 698 202 716L221 722Q244 691 249 641Q303 644 365.5 649.0Q428 654 492.0 660.0Q556 666 615.0 672.0Q674 678 721 683Q777 690 813 718Q818 722 822 718L888 645Q894 639 887 636L850 613Q824 598 730 454L706 464L765 622Q772 637 762 635L249 592Q244 543 222.5 495.0Q201 447 172 406ZM250 153Q185 138 127 120L40 169L44 182Q130 183 208 198Q342 223 423 239V381Q423 450 380 503L391 515L497 428Q487 390 487 326V251Q537 261 568 267Q677 289 696 293Q747 303 777.0 312.5Q807 322 831 339Q835 341 839 339L941 297L940 283Q709 243 487 200V56Q487 10 497.5 -7.5Q508 -25 550 -28Q576 -30 633 -30Q733 -30 800 -20Q816 -19 821.0 -13.0Q826 -7 827 9L835 207H859Q863 159 869.5 109.0Q876 59 883.5 16.5Q891 -26 900 -51Q901 -52 901 -55Q901 -60 896 -62Q859 -78 784 -85Q702 -93 631 -93Q585 -93 537 -90Q476 -87 449.5 -56.0Q423 -25 423 43V187Q336 170 250 153Z"/>
+<text x="279.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">368</text>
+<path fill="var(--plate-ink)" transform="translate(413 278) scale(0.033405 -0.033405) translate(-476.5 -297.0)" d="M635 -161 622 -167 557 -98Q555 -96 557 -89Q569 -62 571 -24Q578 188 578 409Q578 535 575 629Q574 660 564.0 692.5Q554 725 532 749L543 761L650 675Q640 632 640 572Q640 502 639 386Q688 432 726.5 480.0Q765 528 783 568Q798 611 798 639Q798 646 796 662L811 667L874 554L825 504Q742 416 639 341Q639 312 639 281Q720 218 791.5 155.5Q863 93 908 42Q912 38 911 31L892 -87L878 -89Q783 84 638 235Q638 221 638 206Q635 19 635 -161ZM435 -161 422 -167 357 -98Q355 -96 357 -89Q369 -62 371 -24Q374 74 376 173L232 60Q169 11 142 -16L43 17L41 30Q112 58 170 95L377 231Q378 317 378 404Q378 527 375 620Q374 651 364.0 683.5Q354 716 332 740L343 752L450 666Q440 623 440 563Q440 464 439 271L519 324L536 298L438 221Q438 211 438 201Q435 17 435 -161ZM146 553Q221 483 297 398Q302 393 301 384L288 255L273 252Q218 400 127 538Z"/>
+<text x="408.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">279</text>
+<text x="431.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(449 278) scale(0.033991 -0.033991) translate(-492.0 -298.0)" d="M523 546Q518 530 511 510Q503 489 494 462Q440 314 432 283L431 279Q431 266 442 268L517 274L595 281Q660 287 700 327Q706 333 711 327L768 265Q774 260 768 254L749 236Q741 229 738 224Q735 218 734 216Q708 170 674 131Q819 53 917 -21Q925 -28 925 -43L922 -151L907 -158Q874 -113 831.0 -65.5Q788 -18 741.5 26.5Q695 71 649 105Q562 16 421.0 -45.5Q280 -107 68 -153L59 -117Q221 -75 335.0 -27.5Q449 20 526.0 79.0Q603 138 652 215Q657 225 657 228Q657 236 643 234L440 215Q424 213 418 210L391 198Q384 195 381 200L341 269Q337 276 343 280Q361 291 370.5 305.0Q380 319 392 350Q399 367 413.0 408.0Q427 449 443.0 503.5Q459 558 474 617Q480 643 480 665Q480 711 461 745L474 754L568 646Q545 611 523 546ZM568 416Q609 449 648.5 486.0Q688 523 718.0 557.5Q748 592 762 615Q786 656 786 696L801 699L854 582Q839 573 789 532Q677 441 585 390ZM153 683Q242 608 310 507Q313 504 313 497Q313 491 310 483L282 385L266 384Q250 456 215.0 532.0Q180 608 135 666Z"/>
+<text x="454.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">354</text>
+<path fill="var(--plate-ink)" transform="translate(650 244) scale(0.034141 -0.034141) translate(-507.0 -325.5)" d="M464 554Q422 501 358.5 442.0Q295 383 221.0 327.5Q147 272 73 227L53 256Q145 321 227.0 395.5Q309 470 370.5 543.5Q432 617 461 679Q471 703 471 729Q471 746 467 761L480 767L554 660Q532 635 514 614L582 565Q588 560 694 482Q749 442 790.5 416.5Q832 391 872.0 377.0Q912 363 961 357V335L801 317L790 316Q781 316 776 322Q652 447 488 583Q474 566 464 554ZM423 245Q375 237 325 221L245 276L251 289Q293 284 320 284Q352 284 395 289Q472 298 558 313Q598 320 638 358Q642 362 646 357L675 322Q691 305 704 287Q710 281 703 278Q674 266 651 241Q642 231 580 146Q534 81 506 44Q587 21 668 -7Q675 -10 676 -14L697 -107L683 -116Q579 -54 470.5 -6.5Q362 41 236 78L245 106Q358 84 470 54Q516 129 581 259Q582 261 582 264Q582 270 575 268Q494 257 423 245Z"/>
+<text x="576.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">247</text>
+<text x="599.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(686 244) scale(0.032461 -0.032461) translate(-486.5 -304.0)" d="M273 -152 260 -158 194 -90Q192 -88 194 -81Q206 -56 209 -16Q217 110 217 278Q217 326 215 394Q214 415 210 434Q165 383 118.0 337.0Q71 291 28 256L9 278Q67 335 121.5 402.0Q176 469 220.0 535.5Q264 602 290 658Q305 691 305 732Q305 743 303 761L315 766L385 662Q370 647 341 607Q320 575 296.0 541.5Q272 508 245 475L288 440Q279 402 278 337Q273 115 273 -152ZM551 -77Q502 -81 429 -96L353 -41L358 -28Q416 -33 450 -33Q483 -33 516 -30Q554 -28 591 -25Q596 107 598 276Q563 273 521 269Q472 265 399 250L323 305L328 318Q386 313 420 313Q453 313 486 316Q544 320 599 324Q599 384 599 448Q599 578 597 632Q596 663 586.0 695.5Q576 728 554 752L565 764L670 678Q660 635 660 575Q660 507 660.0 446.0Q660 385 659 330Q663 331 667 331L735 337Q783 341 811.5 347.0Q840 353 863 368Q868 370 872 367L964 318L961 303Q867 297 797.5 292.0Q728 287 659 281Q658 230 657.5 186.0Q657 142 657 106Q655 26 655 -19Q657 -19 660 -19L708 -15Q756 -11 784.5 -5.0Q813 1 836 16Q841 18 845 15L937 -34L934 -49Q792 -57 592 -73Q577 -75 551 -77ZM754 637Q847 566 885 527Q889 522 889 517Q889 511 888 508L867 429H854Q841 458 822.0 493.0Q803 528 780.5 561.0Q758 594 737 619Z"/>
+<text x="622.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">224</text>
+<text x="645.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<rect x="633" y="261" width="34" height="34" rx="5" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(650 278) scale(0.033405 -0.033405) translate(-509.5 -303.0)" d="M787 166Q648 328 493 476Q433 356 331.5 266.5Q230 177 74 105L61 134Q180 201 263.0 274.0Q346 347 398.5 432.5Q451 518 480 625Q485 641 485 666Q485 715 460 756L474 767L569 671Q562 658 549 617L534 572Q525 545 514 520L566 473Q585 456 603 439Q638 468 670.0 500.5Q702 533 725.5 562.5Q749 592 759 612Q778 649 778 693L793 696L846 579Q832 571 799 544Q796 541 781 529Q695 458 629 416Q691 362 741 320Q775 293 798.5 275.0Q822 257 841.0 246.0Q860 235 881 227Q913 214 958 209V183L811 159L803 158Q795 158 787 166ZM189 683Q274 612 333 525Q336 522 336 515Q336 509 333 501L305 403L289 402Q275 469 243.0 540.5Q211 612 171 666ZM295 -13Q320 13 349.0 51.0Q378 89 402.5 127.0Q427 165 440 192Q459 230 459 267Q459 274 457 286L474 294L545 197Q521 178 505 159Q476 124 401 39Q352 -15 326 -46L645 -5Q625 27 602.5 59.0Q580 91 553 125L571 141Q693 43 769 -32Q774 -37 773 -46L752 -154L731 -161Q713 -126 696.5 -95.0Q680 -64 662 -34L331 -105Q304 -111 266 -126Q260 -128 256 -122L213 -61Q211 -59 211 -56Q211 -51 217 -49Q246 -44 263.5 -35.5Q281 -27 295 -13Z"/>
+<text x="668.0" y="356" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="650">349</text>
+<text x="691.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(686 278) scale(0.035388 -0.035388) translate(-496.0 -307.5)" d="M256 320Q196 316 134 302L58 360L63 373Q107 369 152 369Q175 369 221 371Q253 373 287 375V531Q287 600 244 653L255 665L358 578Q348 540 348 476V380Q457 388 581 399V607Q581 676 538 729L549 741L655 654Q645 616 645 552V404Q675 407 705 410Q757 416 783.5 421.0Q810 426 834 440Q837 442 843 439L934 387L931 372Q800 364 645 352V-8Q645 -39 651.5 -50.0Q658 -61 680 -62Q693 -63 720 -63Q777 -63 828 -56Q844 -55 849.0 -49.0Q854 -43 855 -27L863 166H887Q891 119 897.5 70.0Q904 21 911.5 -20.5Q919 -62 928 -87Q929 -88 929 -91Q929 -96 924 -98Q884 -115 812 -122Q758 -126 725 -126Q705 -126 667 -124Q621 -122 601.0 -98.0Q581 -74 581 -21V347Q470 339 348 328V39L528 117L541 89L262 -59Q194 -95 161 -119L66 -85V-72Q140 -51 200 -25L287 13V323Q272 321 256 320Z"/>
+<text x="714.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">080</text>
+<text x="737.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(668 312) scale(0.033084 -0.033084) translate(-466.5 -303.5)" d="M267 463Q223 459 164 447L88 509L93 522Q138 515 190 515Q217 515 253 517Q285 519 321.5 522.0Q358 525 397 528Q396 601 395 640Q394 671 384.0 703.5Q374 736 352 760L363 772L468 686Q458 643 458 583Q458 558 458 533Q518 538 571.5 543.5Q625 549 663.0 553.0Q701 557 714 559Q743 564 768.5 575.5Q794 587 812 605Q817 610 821 605L885 536Q890 531 885 526L861 506Q854 500 853.0 498.0Q852 496 851 489L848 461Q836 334 825.5 241.0Q815 148 802.0 76.5Q789 5 771 -58Q756 -110 731 -139Q725 -146 718 -139Q620 -47 528 15L543 40L691 -35Q697 -37 698 -37Q704 -37 707 -26Q718 3 729.0 57.0Q740 111 750.5 182.5Q761 254 768.5 335.0Q776 416 780 499Q780 512 770 511Q732 507 711 506Q658 501 594.0 495.0Q530 489 458 482Q458 432 457 383Q577 324 666 259Q677 253 677 237L681 128L666 122Q627 175 572.5 230.0Q518 285 457 334Q456 273 455 211Q453 -41 453 -159L440 -165L377 -97Q375 -95 377 -88Q389 -61 391 -23Q396 127 397 323Q337 229 251.0 136.0Q165 43 63 -35L43 -10Q288 227 397 476Q365 473 332.5 469.5Q300 466 267 463Z"/>
+<text x="760.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">140</text>
+<path fill="var(--plate-ink)" transform="translate(909 261) scale(0.033441 -0.033441) translate(-501.0 -292.5)" d="M238 -43Q173 -48 116 -60L40 -5L45 8Q86 4 131 4Q154 4 202 6Q308 13 407 19Q436 21 464 23L465 335Q376 328 307 323Q250 318 185 305L109 360L114 373Q160 368 212 368Q232 368 272 370L415 379Q441 381 465 382Q465 554 463 624Q462 653 450.5 686.5Q439 720 417 744L428 756L536 670Q526 627 526 567V386Q622 393 663 397Q713 401 740.5 406.5Q768 412 792 426Q797 428 801 426L892 376L889 361Q681 349 526 339V27Q565 29 603 32L756 43Q824 47 885 75Q892 78 895 75L958 14Q962 11 958 7Q952 0 934.5 -17.5Q917 -35 893.5 -57.5Q870 -80 845.5 -102.5Q821 -125 800.5 -143.5Q780 -162 769 -171L745 -147Q768 -124 792.5 -95.5Q817 -67 836.5 -43.0Q856 -19 862 -9Q867 -1 859 -1Q529 -19 238 -43Z"/>
+<text x="858.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">067</text>
+<text x="881.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(945 261) scale(0.033477 -0.033477) translate(-500.0 -276.0)" d="M175 407 159 406 118 479 116 484Q116 489 122 493Q150 515 174.5 555.0Q199 595 206 651Q207 658 207 673Q207 694 202 714L221 720Q244 689 249 639Q304 642 367.5 647.0Q431 652 496.0 658.0Q561 664 620.0 670.0Q679 676 726 681Q776 687 813 716Q818 720 822 716L888 643Q894 637 887 634L850 611Q839 605 816.5 579.5Q794 554 768.0 520.5Q742 487 723 457L703 469L769 620Q776 635 766 633L249 590Q244 541 223.5 494.0Q203 447 175 407ZM244 203Q189 197 118 184L37 242L42 255Q87 250 139 250Q163 250 207 252Q335 262 442 270Q454 271 467 272Q467 288 467 305Q467 365 465 447Q464 478 454.0 510.5Q444 543 422 567L433 579L538 493Q528 450 528 390Q528 334 527 277Q590 282 652 287L719 293Q770 297 801.0 303.5Q832 310 858 324Q861 326 866 323L963 270L960 256Q722 241 527 226Q526 170 525 113Q523 -75 523 -162L510 -168L447 -100Q445 -98 447 -91Q459 -64 461 -26Q466 81 467 222Q347 212 244 203Z"/>
+<text x="904.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">366</text>
+<text x="927.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<rect x="892" y="278" width="34" height="34" rx="5" fill="var(--plate-hi)"/>
+<path fill="var(--plate-red)" transform="translate(909 295) scale(0.033333 -0.033333) translate(-503.0 -300.5)" d="M270 464Q210 460 148 446L72 504L77 517Q121 513 166 513Q189 513 235 515Q309 520 388 526Q416 579 440 635Q460 685 460 729Q460 745 457 758L473 764L537 646Q525 632 513.0 611.0Q501 590 484 559Q477 545 469 532Q581 541 700 552Q752 558 778.5 563.0Q805 568 829 582Q832 584 838 581L929 529L926 514Q760 504 569 489L603 455Q682 374 719 341Q771 294 805.5 269.5Q840 245 878 231Q915 217 968 211V185L791 173Q784 173 778 181Q745 224 699.5 278.0Q654 332 605.5 386.0Q557 440 515 485Q477 481 438 478Q291 240 56 85L38 109Q135 187 215.0 278.5Q295 370 357 471Q314 468 270 464ZM767 -160 750 -163Q697 -92 625.5 -19.5Q554 53 474 113Q414 35 338.5 -32.5Q263 -100 164 -161L145 -134Q367 26 444 204Q459 240 459 276Q459 283 457 299L470 304L532 187Q515 169 494 140Q552 105 599.0 75.0Q646 45 688.0 14.5Q730 -16 774 -53Q778 -56 778 -62Z"/>
+<text x="950.0" y="356" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="650">107</text>
+<text x="973.0" y="355" text-anchor="middle" fill="var(--plate-muted)" font-size="16" font-weight="400">·</text>
+<path fill="var(--plate-ink)" transform="translate(945 295) scale(0.032979 -0.032979) translate(-516.0 -297.0)" d="M779 204Q649 356 504 496Q449 378 350.0 293.0Q251 208 95 145L82 174Q198 230 278.0 296.0Q358 362 407.0 443.0Q456 524 480 625Q484 640 484 663Q484 719 460 756L474 767L569 671Q560 655 545 607L534 572Q529 556 523 542L565 504Q592 480 616 459Q648 487 677.5 517.5Q707 548 728.5 575.0Q750 602 759 621Q778 658 778 702L793 705L846 588Q832 580 799 553Q796 550 781 538Q704 475 644 435Q694 391 733 358Q783 317 812.0 296.5Q841 276 873 264Q905 252 950 247V221L803 197L795 196Q787 196 779 204ZM189 683Q274 612 333 525Q336 522 336 515Q336 509 333 501L305 403L289 402Q275 469 243.0 540.5Q211 612 171 666ZM620 -169Q615 -173 612 -173Q609 -173 606 -169Q545 -98 472 -46L485 -25L600 -80Q602 -81 606 -81Q613 -81 617 -74Q635 -41 649.0 12.5Q663 66 664 115Q664 127 655 126Q592 119 540 115Q499 111 469 108Q438 39 397.0 -10.0Q356 -59 299 -94Q235 -134 139 -163L128 -135Q218 -101 278.0 -56.5Q338 -12 377 53Q390 75 402 101Q376 98 352.0 94.5Q328 91 307 85L233 137L239 149Q256 145 286.0 143.5Q316 142 338 143Q382 146 421 150Q431 179 440 211Q448 240 448 278Q448 304 444 324L460 333L529 239Q512 213 489 156Q575 165 633 173Q669 178 700 209Q704 213 708 209L762 156Q766 152 761 147L737 126Q730 120 729.0 118.0Q728 116 727 109Q713 -23 675 -96Q663 -120 647.0 -140.5Q631 -161 620 -169Z"/>
+<text x="996.0" y="356" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="400">348</text>
+<text x="26" y="398" text-anchor="start" fill="var(--plate-muted)" font-size="17" font-weight="400">红字标出差异。各块从左至右，依原字号排写。</text>
+</g></svg>
+          <p class="sheet__caption">《耶律副部署》与《耶律详稳》九字对照，七字相同、两处差异皆在第三格，保留《详稳》真伪争议标记。详见 <a href="../fortune.md">祸福无常札记</a>。</p>
+        </div>
+
+        <div role="tabpanel" id="p-tab-4" aria-labelledby="pt4" hidden>
+          <svg class="plate-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 420" width="1020" height="420" role="img" aria-labelledby="plate-119-title plate-119-desc">
+    <title id="plate-119-title">单块 119 与相邻字组</title>
+    <desc id="plate-119-desc">两篇哀册为 280、262、119。萧仲恭志为 026、262、119。第四块各异。字形按 Noto 排写，非摹拓。</desc>
+    <rect width="1020" height="420" fill="var(--plate-bg)"/>
+    <rect x="598" y="12" width="138" height="384" rx="8" fill="var(--plate-hi)"/>
+    <g fill="var(--plate-ink)">
+<text x="42" y="45" text-anchor="start" fill="var(--plate-muted)" font-size="20" font-weight="400">碑  名   /   起始行位</text>
+<text x="337" y="45" text-anchor="middle" fill="var(--plate-ink)" font-size="21" font-weight="600">何 / 一</text>
+<text x="499" y="45" text-anchor="middle" fill="var(--plate-teal)" font-size="21" font-weight="600">事</text>
+<text x="667" y="45" text-anchor="middle" fill="var(--plate-red)" font-size="21" font-weight="600">待释</text>
+<text x="876" y="45" text-anchor="middle" fill="var(--plate-muted)" font-size="21" font-weight="600">下一块</text>
+<path d="M34 62H988" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="42" y="109" text-anchor="start" fill="var(--plate-ink)" font-size="26" font-weight="600">道宗哀册</text>
+<text x="42" y="143" text-anchor="start" fill="var(--plate-muted)" font-size="19" font-weight="400">Dao  30.31</text>
+<path fill="var(--plate-ink)" transform="translate(337 105) scale(0.055260 -0.055260) translate(-501.5 -321.5)" d="M231 -108Q176 -111 108 -125L31 -67L36 -54Q82 -59 135 -59Q156 -59 196 -57Q238 -55 279.5 -52.5Q321 -50 363 -47Q365 129 365 399Q365 572 363 630Q362 658 352.0 690.5Q342 723 323 746L334 758L436 676Q426 633 426 573L425 -43Q495 -38 568 -32L569 444Q569 612 568 640Q567 668 557.0 700.5Q547 733 528 756L539 768L641 686Q631 643 631 583V428Q678 469 715.5 512.5Q753 556 771 593Q790 633 790 669Q790 680 789 686L805 690L862 574Q846 560 810 526Q723 445 631 383V316Q749 262 870 185Q875 180 876 174L887 63L874 56Q826 111 763.5 167.0Q701 223 631 275L630 -27Q684 -23 741 -18Q792 -13 819.5 -8.0Q847 -3 871 11Q875 13 880 10L972 -43L969 -58Q648 -74 231 -108ZM110 492Q174 433 216.5 387.5Q259 342 299 292Q303 287 303 278L294 141L276 138Q242 226 198.5 307.0Q155 388 91 477Z"/>
+<text x="337" y="161" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="500">280</text>
+<path fill="var(--plate-teal)" transform="translate(499 105) scale(0.055496 -0.055496) translate(-506.5 -293.5)" d="M337 -20Q230 -119 64 -175L52 -143Q207 -80 303.0 20.5Q399 121 444.0 265.0Q489 409 490 603Q490 704 450 750L461 762L570 678Q562 654 559 596Q553 441 524 322Q558 272 590 226Q630 282 662.0 344.5Q694 407 712.0 464.5Q730 522 730 564Q730 599 716 628L729 636L816 542Q814 538 803 521Q792 503 784 483Q766 442 744 401Q867 327 917 286Q923 280 923 274L919 175L900 167Q872 211 826.0 268.0Q780 325 730 375Q705 329 674.5 283.5Q644 238 610 198Q688 88 754 6Q783 -30 811.0 -51.0Q839 -72 874.5 -84.0Q910 -96 961 -105V-132L773 -144Q762 -144 759 -136Q682 4 510 268Q455 90 337 -20ZM378 190Q357 229 326.0 272.5Q295 316 260 354Q224 287 180.5 223.0Q137 159 86 102L63 121Q140 225 190.0 331.5Q240 438 259 533Q261 547 261 555Q261 596 244 625L256 636L350 545Q334 522 314 472Q295 426 273 380Q331 345 395 298Q401 292 401 286L397 198Z"/>
+<text x="499" y="161" text-anchor="middle" fill="var(--plate-teal)" font-size="19" font-weight="500">262</text>
+<path fill="var(--plate-red)" transform="translate(667 105) scale(0.055202 -0.055202) translate(-501.0 -285.0)" d="M307 594Q239 587 185 576L108 631L113 644Q148 640 187 640Q216 640 270 644Q524 662 743 682Q816 690 871 716Q878 719 881 716L942 637Q944 634 944 631Q944 627 942 625Q918 603 882.0 571.0Q846 539 807.5 505.5Q769 472 738 445L714 468Q740 496 769.0 529.0Q798 562 820.0 590.0Q842 618 849 629Q854 637 846 637Q535 616 307 594ZM602 356Q591 387 574.5 408.5Q558 430 526 448L532 464L645 439L644 424Q644 410 648.0 394.5Q652 379 662 348Q686 279 760 104Q791 29 819.0 -13.0Q847 -55 883 -78Q918 -101 972 -111V-133L800 -145H798Q792 -145 787.5 -141.5Q783 -138 781 -134Q758 -69 694 104ZM30 -122Q157 -10 232.5 112.5Q308 235 330 358Q332 370 332 377Q332 408 317 438L329 447L421 366Q412 348 392 297Q344 168 258.5 54.5Q173 -59 53 -149Z"/>
+<text x="667" y="161" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="500">119</text>
+<path fill="var(--plate-muted)" transform="translate(860 90) scale(0.030205 -0.030205) translate(-464.5 -296.5)" d="M290 392Q237 387 187 376L111 438L116 451Q161 444 213 444Q240 444 276 446Q317 449 363.0 452.5Q409 456 454 460Q468 524 478 596Q481 616 481 642Q481 711 452 748L464 760L569 669Q560 643 552 598Q539 526 526 467Q594 473 646.5 479.0Q699 485 719 488Q748 493 773.5 504.5Q799 516 817 534Q822 539 826 534L890 465Q895 460 890 455L866 435Q859 430 857.5 426.0Q856 422 856 418Q844 349 827.0 278.0Q810 207 791.0 140.0Q772 73 751.0 16.0Q730 -41 709 -81Q682 -134 658 -156Q656 -158 652 -158Q648 -158 645 -153Q561 -49 482 21L501 44L634 -46Q636 -48 641 -48Q646 -48 651 -40Q670 -10 690.0 41.5Q710 93 728.0 157.0Q746 221 761.0 291.0Q776 361 785 428V431Q785 442 775 440Q654 429 513 414Q480 290 432.5 195.5Q385 101 312 23Q214 -81 50 -167L34 -139Q179 -47 268.5 58.5Q358 164 406 293Q426 346 442 407Q368 400 290 392Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 90) scale(0.030303 -0.030303) translate(-496.0 -299.0)" d="M267 460Q207 456 145 442L69 500L74 513Q118 509 163 509Q186 509 232 511Q285 514 337 518Q356 569 371.0 613.5Q386 658 388 674Q390 691 385.0 712.5Q380 734 368 750L379 761L469 679Q453 659 429 598L406 540Q402 531 399 523Q547 534 694 549Q746 555 772.5 560.0Q799 565 823 579Q826 581 832 578L923 526L920 511Q676 495 377 470Q322 332 309 291Q308 289 308 285Q308 275 320 276Q349 278 390.5 281.5Q432 285 476.5 289.5Q521 294 556.5 298.0Q592 302 608 305Q681 319 713 351Q718 356 722 351L784 291Q789 287 784 282L759 257Q749 247 749 240Q717 66 645 -89Q635 -111 616.5 -131.5Q598 -152 580 -161Q576 -163 574 -163Q570 -163 567 -158Q550 -135 521.0 -105.5Q492 -76 456.5 -45.0Q421 -14 386 13L399 32L567 -58Q575 -62 578 -62Q585 -62 591 -50Q622 10 646.5 90.0Q671 170 685 252V254Q685 263 674 262L333 228Q321 227 312 219L282 196Q276 191 271 196L218 265Q214 271 218 275Q232 287 240.5 297.0Q249 307 256.5 323.0Q264 339 277 368Q292 402 316 464Q292 462 267 460Z"/>
+<path fill="var(--plate-muted)" transform="translate(860 120) scale(0.029630 -0.029630) translate(-500.5 -319.0)" d="M225 -109Q160 -114 103 -126L28 -67L33 -54Q93 -60 139 -60Q157 -60 191 -58Q310 -53 472 -43V287Q472 381 472 450Q389 444 304 437Q248 434 182 420L106 478L111 491Q157 486 209 486Q229 486 269 488Q376 495 472 502Q472 609 471 632Q470 661 459.0 694.5Q448 728 426 752L437 764L541 678Q532 631 532 575V506Q617 513 693 520Q743 524 770.5 529.5Q798 535 822 549Q826 551 828 550Q830 548 831 548L922 495L919 480Q729 469 532 455V70Q594 121 644.0 179.0Q694 237 720 284Q739 324 739 361Q739 372 738 377L753 381L807 269Q796 259 784 244Q768 226 759 218Q706 165 652.0 117.5Q598 70 532 28V-39Q631 -33 744 -25Q794 -22 822.0 -16.5Q850 -11 873 3Q877 5 879 4Q881 2 882 2L973 -52L970 -67Q603 -83 225 -109ZM180 337Q299 218 351 151Q355 147 352 139L330 46L308 44Q289 93 268.0 137.0Q247 181 221.0 225.5Q195 270 159 321Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 120) scale(0.029598 -0.029598) translate(-501.0 -303.5)" d="M235 112Q179 107 108 96L28 155L34 168Q96 161 149 161Q183 161 199 162Q257 165 311.0 168.0Q365 171 415 174Q417 287 417 418Q417 444 417 467Q374 464 335.5 461.0Q297 458 267 455Q219 450 167 437L90 493L95 506Q132 501 181 501Q204 501 246 503Q338 508 417 514Q416 598 415 640Q414 671 404.0 703.5Q394 736 372 760L383 772L488 686Q478 643 478 583Q478 551 478 518Q580 526 657 533Q705 537 741 573Q746 578 752 573L803 529Q807 526 803 520L784 496Q777 488 777 475Q775 436 774 397Q773 358 772 323L769 196Q802 199 825.5 205.0Q849 211 870 221Q873 223 878 220L974 166L971 152L870 147Q645 136 474 127Q473 -62 473 -159L460 -165L397 -97Q395 -95 397 -88Q409 -61 411 -23Q413 46 415 123Q314 118 235 112ZM475 211Q475 194 475 178Q519 180 559.5 182.5Q600 185 635 187L709 192Q712 256 716 438Q717 448 717 467Q717 480 715.0 484.0Q713 488 704 487Q652 484 593.5 480.0Q535 476 478 471Q477 343 475 211Z"/>
+<text x="876" y="161" text-anchor="middle" fill="var(--plate-muted)" font-size="19" font-weight="500">139-098-051-122</text>
+<path d="M34 176H988" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="42" y="223" text-anchor="start" fill="var(--plate-ink)" font-size="26" font-weight="600">仁懿哀册</text>
+<text x="42" y="257" text-anchor="start" fill="var(--plate-muted)" font-size="19" font-weight="400">Ren  24.1</text>
+<path fill="var(--plate-ink)" transform="translate(337 219) scale(0.055260 -0.055260) translate(-501.5 -321.5)" d="M231 -108Q176 -111 108 -125L31 -67L36 -54Q82 -59 135 -59Q156 -59 196 -57Q238 -55 279.5 -52.5Q321 -50 363 -47Q365 129 365 399Q365 572 363 630Q362 658 352.0 690.5Q342 723 323 746L334 758L436 676Q426 633 426 573L425 -43Q495 -38 568 -32L569 444Q569 612 568 640Q567 668 557.0 700.5Q547 733 528 756L539 768L641 686Q631 643 631 583V428Q678 469 715.5 512.5Q753 556 771 593Q790 633 790 669Q790 680 789 686L805 690L862 574Q846 560 810 526Q723 445 631 383V316Q749 262 870 185Q875 180 876 174L887 63L874 56Q826 111 763.5 167.0Q701 223 631 275L630 -27Q684 -23 741 -18Q792 -13 819.5 -8.0Q847 -3 871 11Q875 13 880 10L972 -43L969 -58Q648 -74 231 -108ZM110 492Q174 433 216.5 387.5Q259 342 299 292Q303 287 303 278L294 141L276 138Q242 226 198.5 307.0Q155 388 91 477Z"/>
+<text x="337" y="275" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="500">280</text>
+<path fill="var(--plate-teal)" transform="translate(499 219) scale(0.055496 -0.055496) translate(-506.5 -293.5)" d="M337 -20Q230 -119 64 -175L52 -143Q207 -80 303.0 20.5Q399 121 444.0 265.0Q489 409 490 603Q490 704 450 750L461 762L570 678Q562 654 559 596Q553 441 524 322Q558 272 590 226Q630 282 662.0 344.5Q694 407 712.0 464.5Q730 522 730 564Q730 599 716 628L729 636L816 542Q814 538 803 521Q792 503 784 483Q766 442 744 401Q867 327 917 286Q923 280 923 274L919 175L900 167Q872 211 826.0 268.0Q780 325 730 375Q705 329 674.5 283.5Q644 238 610 198Q688 88 754 6Q783 -30 811.0 -51.0Q839 -72 874.5 -84.0Q910 -96 961 -105V-132L773 -144Q762 -144 759 -136Q682 4 510 268Q455 90 337 -20ZM378 190Q357 229 326.0 272.5Q295 316 260 354Q224 287 180.5 223.0Q137 159 86 102L63 121Q140 225 190.0 331.5Q240 438 259 533Q261 547 261 555Q261 596 244 625L256 636L350 545Q334 522 314 472Q295 426 273 380Q331 345 395 298Q401 292 401 286L397 198Z"/>
+<text x="499" y="275" text-anchor="middle" fill="var(--plate-teal)" font-size="19" font-weight="500">262</text>
+<path fill="var(--plate-red)" transform="translate(667 219) scale(0.055202 -0.055202) translate(-501.0 -285.0)" d="M307 594Q239 587 185 576L108 631L113 644Q148 640 187 640Q216 640 270 644Q524 662 743 682Q816 690 871 716Q878 719 881 716L942 637Q944 634 944 631Q944 627 942 625Q918 603 882.0 571.0Q846 539 807.5 505.5Q769 472 738 445L714 468Q740 496 769.0 529.0Q798 562 820.0 590.0Q842 618 849 629Q854 637 846 637Q535 616 307 594ZM602 356Q591 387 574.5 408.5Q558 430 526 448L532 464L645 439L644 424Q644 410 648.0 394.5Q652 379 662 348Q686 279 760 104Q791 29 819.0 -13.0Q847 -55 883 -78Q918 -101 972 -111V-133L800 -145H798Q792 -145 787.5 -141.5Q783 -138 781 -134Q758 -69 694 104ZM30 -122Q157 -10 232.5 112.5Q308 235 330 358Q332 370 332 377Q332 408 317 438L329 447L421 366Q412 348 392 297Q344 168 258.5 54.5Q173 -59 53 -149Z"/>
+<text x="667" y="275" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="500">119</text>
+<path fill="var(--plate-muted)" transform="translate(860 204) scale(0.029443 -0.029443) translate(-500.5 -296.5)" d="M621 651Q650 603 683.5 551.0Q717 499 748.5 452.5Q780 406 804 374Q833 336 858.0 312.5Q883 289 911.0 276.0Q939 263 976 256L974 229L816 217H814Q803 217 798 226Q661 492 564 649Q547 677 526.5 693.5Q506 710 467 720V736L576 740Q579 727 584.0 716.5Q589 706 597.5 691.5Q606 677 621 651ZM25 142Q96 216 155.5 293.5Q215 371 258.5 445.0Q302 519 323 581Q329 599 329 626Q329 651 323 667L339 676L419 568Q408 554 379 511Q365 489 363 486Q227 278 49 117ZM250 0Q276 30 305.0 70.0Q334 110 361.0 151.0Q388 192 409.0 229.0Q430 266 440 291Q458 338 458 378Q458 394 456 402L473 409L546 288Q538 283 524.0 268.5Q510 254 503 244Q408 107 280 -47L701 2Q671 45 637.5 86.0Q604 127 568 165L582 183Q623 155 666.5 121.0Q710 87 750.0 52.0Q790 17 821 -14Q826 -22 826 -25L813 -141L791 -147Q761 -88 722 -29L269 -112Q242 -117 209 -132Q203 -134 199 -128L154 -61Q149 -51 157 -49Q186 -43 211.5 -28.5Q237 -14 250 0Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 204) scale(0.029851 -0.029851) translate(-511.0 -301.0)" d="M735 582Q735 540 735.0 491.5Q735 443 736 392L892 489L910 459L736 338Q737 269 738.0 202.5Q739 136 740.0 82.0Q741 28 742 -4Q744 -40 739 -69Q733 -102 726.0 -120.0Q719 -138 707 -156Q700 -168 692 -168Q686 -168 679 -161Q595 -84 469 -16L482 9L652 -55Q655 -56 659 -56Q669 -56 671 -38Q675 7 675 171Q675 230 675 296L311 43Q258 5 219 -31L113 10L112 24Q185 48 243 84L674 353Q674 413 673.5 466.5Q673 520 672.0 561.0Q671 602 670 623Q669 655 658.0 694.5Q647 734 626 758L638 770L744 684Q735 637 735 582ZM235 650Q370 519 435 433Q438 430 438 423Q438 418 435 407L405 298H388Q372 350 344.5 411.0Q317 472 283.0 530.5Q249 589 214 634Z"/>
+<path fill="var(--plate-muted)" transform="translate(860 234) scale(0.029756 -0.029756) translate(-501.5 -321.5)" d="M231 -108Q176 -111 108 -125L31 -67L36 -54Q82 -59 135 -59Q156 -59 196 -57Q238 -55 279.5 -52.5Q321 -50 363 -47Q365 129 365 399Q365 572 363 630Q362 658 352.0 690.5Q342 723 323 746L334 758L436 676Q426 633 426 573L425 -43Q495 -38 568 -32L569 444Q569 612 568 640Q567 668 557.0 700.5Q547 733 528 756L539 768L641 686Q631 643 631 583V428Q678 469 715.5 512.5Q753 556 771 593Q790 633 790 669Q790 680 789 686L805 690L862 574Q846 560 810 526Q723 445 631 383V316Q749 262 870 185Q875 180 876 174L887 63L874 56Q826 111 763.5 167.0Q701 223 631 275L630 -27Q684 -23 741 -18Q792 -13 819.5 -8.0Q847 -3 871 11Q875 13 880 10L972 -43L969 -58Q648 -74 231 -108ZM110 492Q174 433 216.5 387.5Q259 342 299 292Q303 287 303 278L294 141L276 138Q242 226 198.5 307.0Q155 388 91 477Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 234) scale(0.029851 -0.029851) translate(-511.0 -301.0)" d="M735 582Q735 540 735.0 491.5Q735 443 736 392L892 489L910 459L736 338Q737 269 738.0 202.5Q739 136 740.0 82.0Q741 28 742 -4Q744 -40 739 -69Q733 -102 726.0 -120.0Q719 -138 707 -156Q700 -168 692 -168Q686 -168 679 -161Q595 -84 469 -16L482 9L652 -55Q655 -56 659 -56Q669 -56 671 -38Q675 7 675 171Q675 230 675 296L311 43Q258 5 219 -31L113 10L112 24Q185 48 243 84L674 353Q674 413 673.5 466.5Q673 520 672.0 561.0Q671 602 670 623Q669 655 658.0 694.5Q647 734 626 758L638 770L744 684Q735 637 735 582ZM235 650Q370 519 435 433Q438 430 438 423Q438 418 435 407L405 298H388Q372 350 344.5 411.0Q317 472 283.0 530.5Q249 589 214 634Z"/>
+<text x="876" y="275" text-anchor="middle" fill="var(--plate-muted)" font-size="19" font-weight="500">251-335-280-335</text>
+<path d="M34 290H988" stroke="var(--plate-rule)" stroke-width="1.3"/>
+<text x="42" y="337" text-anchor="start" fill="var(--plate-ink)" font-size="26" font-weight="600">萧仲恭志</text>
+<text x="42" y="371" text-anchor="start" fill="var(--plate-muted)" font-size="19" font-weight="400">Zhong  34.6</text>
+<path fill="var(--plate-ink)" transform="translate(337 333) scale(0.057080 -0.057080) translate(-493.5 -291.5)" d="M832 -115Q729 -122 651 -122Q610 -122 520 -118Q474 -116 454.0 -92.0Q434 -68 434 -15V252Q365 246 292 239L242 235Q175 228 117 217L38 274L43 287Q84 283 126 283Q167 283 205 286Q325 295 434 304V518Q434 561 416 600Q414 600 412 600L346 594Q297 589 224 574L147 630L152 643Q196 639 241 639Q275 639 310 642Q447 652 603 671Q653 677 680.0 683.0Q707 689 731 703Q736 705 740 702L832 652L829 637Q758 632 688.0 626.0Q618 620 558.0 614.5Q498 609 460 605L508 565Q498 527 498 463V309Q610 319 710 329Q760 334 788.5 340.0Q817 346 841 360Q845 362 850 359L944 307L941 292Q739 278 498 257V-2Q498 -33 504.5 -44.0Q511 -55 533 -56Q586 -59 648 -59Q708 -59 764.0 -56.5Q820 -54 848 -50Q864 -48 869.0 -42.5Q874 -37 875 -21L884 130H908Q911 97 917.5 56.5Q924 16 932.0 -21.0Q940 -58 948 -81Q949 -82 949 -85Q949 -90 944 -92Q901 -111 832 -115Z"/>
+<text x="337" y="389" text-anchor="middle" fill="var(--plate-ink)" font-size="19" font-weight="500">026</text>
+<path fill="var(--plate-teal)" transform="translate(499 333) scale(0.055496 -0.055496) translate(-506.5 -293.5)" d="M337 -20Q230 -119 64 -175L52 -143Q207 -80 303.0 20.5Q399 121 444.0 265.0Q489 409 490 603Q490 704 450 750L461 762L570 678Q562 654 559 596Q553 441 524 322Q558 272 590 226Q630 282 662.0 344.5Q694 407 712.0 464.5Q730 522 730 564Q730 599 716 628L729 636L816 542Q814 538 803 521Q792 503 784 483Q766 442 744 401Q867 327 917 286Q923 280 923 274L919 175L900 167Q872 211 826.0 268.0Q780 325 730 375Q705 329 674.5 283.5Q644 238 610 198Q688 88 754 6Q783 -30 811.0 -51.0Q839 -72 874.5 -84.0Q910 -96 961 -105V-132L773 -144Q762 -144 759 -136Q682 4 510 268Q455 90 337 -20ZM378 190Q357 229 326.0 272.5Q295 316 260 354Q224 287 180.5 223.0Q137 159 86 102L63 121Q140 225 190.0 331.5Q240 438 259 533Q261 547 261 555Q261 596 244 625L256 636L350 545Q334 522 314 472Q295 426 273 380Q331 345 395 298Q401 292 401 286L397 198Z"/>
+<text x="499" y="389" text-anchor="middle" fill="var(--plate-teal)" font-size="19" font-weight="500">262</text>
+<path fill="var(--plate-red)" transform="translate(667 333) scale(0.055202 -0.055202) translate(-501.0 -285.0)" d="M307 594Q239 587 185 576L108 631L113 644Q148 640 187 640Q216 640 270 644Q524 662 743 682Q816 690 871 716Q878 719 881 716L942 637Q944 634 944 631Q944 627 942 625Q918 603 882.0 571.0Q846 539 807.5 505.5Q769 472 738 445L714 468Q740 496 769.0 529.0Q798 562 820.0 590.0Q842 618 849 629Q854 637 846 637Q535 616 307 594ZM602 356Q591 387 574.5 408.5Q558 430 526 448L532 464L645 439L644 424Q644 410 648.0 394.5Q652 379 662 348Q686 279 760 104Q791 29 819.0 -13.0Q847 -55 883 -78Q918 -101 972 -111V-133L800 -145H798Q792 -145 787.5 -141.5Q783 -138 781 -134Q758 -69 694 104ZM30 -122Q157 -10 232.5 112.5Q308 235 330 358Q332 370 332 377Q332 408 317 438L329 447L421 366Q412 348 392 297Q344 168 258.5 54.5Q173 -59 53 -149Z"/>
+<text x="667" y="389" text-anchor="middle" fill="var(--plate-red)" font-size="19" font-weight="500">119</text>
+<path fill="var(--plate-muted)" transform="translate(860 318) scale(0.030205 -0.030205) translate(-501.0 -292.5)" d="M238 -43Q173 -48 116 -60L40 -5L45 8Q86 4 131 4Q154 4 202 6Q308 13 407 19Q436 21 464 23L465 335Q376 328 307 323Q250 318 185 305L109 360L114 373Q160 368 212 368Q232 368 272 370L415 379Q441 381 465 382Q465 554 463 624Q462 653 450.5 686.5Q439 720 417 744L428 756L536 670Q526 627 526 567V386Q622 393 663 397Q713 401 740.5 406.5Q768 412 792 426Q797 428 801 426L892 376L889 361Q681 349 526 339V27Q565 29 603 32L756 43Q824 47 885 75Q892 78 895 75L958 14Q962 11 958 7Q952 0 934.5 -17.5Q917 -35 893.5 -57.5Q870 -80 845.5 -102.5Q821 -125 800.5 -143.5Q780 -162 769 -171L745 -147Q768 -124 792.5 -95.5Q817 -67 836.5 -43.0Q856 -19 862 -9Q867 -1 859 -1Q529 -19 238 -43Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 318) scale(0.030238 -0.030238) translate(-500.0 -276.0)" d="M175 407 159 406 118 479 116 484Q116 489 122 493Q150 515 174.5 555.0Q199 595 206 651Q207 658 207 673Q207 694 202 714L221 720Q244 689 249 639Q304 642 367.5 647.0Q431 652 496.0 658.0Q561 664 620.0 670.0Q679 676 726 681Q776 687 813 716Q818 720 822 716L888 643Q894 637 887 634L850 611Q839 605 816.5 579.5Q794 554 768.0 520.5Q742 487 723 457L703 469L769 620Q776 635 766 633L249 590Q244 541 223.5 494.0Q203 447 175 407ZM244 203Q189 197 118 184L37 242L42 255Q87 250 139 250Q163 250 207 252Q335 262 442 270Q454 271 467 272Q467 288 467 305Q467 365 465 447Q464 478 454.0 510.5Q444 543 422 567L433 579L538 493Q528 450 528 390Q528 334 527 277Q590 282 652 287L719 293Q770 297 801.0 303.5Q832 310 858 324Q861 326 866 323L963 270L960 256Q722 241 527 226Q526 170 525 113Q523 -75 523 -162L510 -168L447 -100Q445 -98 447 -91Q459 -64 461 -26Q466 81 467 222Q347 212 244 203Z"/>
+<path fill="var(--plate-muted)" transform="translate(860 348) scale(0.029979 -0.029979) translate(-500.5 -300.0)" d="M266 467Q196 460 144 448L66 505L71 518Q119 515 157 515Q183 515 231 517L377 528Q397 581 411 633Q419 665 419 691Q419 729 405 757L420 767L508 653Q486 618 463 560Q458 547 453 533Q550 540 652 549Q698 553 727.5 560.0Q757 567 782 582Q786 584 791 581L884 529L881 514Q747 504 672 499Q630 496 592 493Q611 456 636.0 412.0Q661 368 686.5 326.5Q712 285 732 254Q767 200 800.0 163.0Q833 126 870.5 105.0Q908 84 958 77V53L798 31H796Q786 31 779 42Q757 80 727.5 132.5Q698 185 665.5 245.5Q633 306 600.5 368.5Q568 431 538 489Q478 484 430 481Q390 393 334.5 305.5Q279 218 211.0 137.5Q143 57 64 -9L43 14Q144 115 224.0 234.0Q304 353 356 475Q299 470 266 467ZM281 -30Q306 -4 335.0 34.0Q364 72 388.5 110.0Q413 148 426 175Q445 213 445 250Q445 257 443 269L460 277L527 180Q503 161 487 142L302 -72L610 -26Q592 1 571.5 28.0Q551 55 527 83L545 99Q592 64 624.5 39.5Q657 15 681.0 -5.0Q705 -25 726 -44Q731 -49 730 -58L714 -160L693 -167Q677 -137 661.5 -110.0Q646 -83 630 -57L317 -124Q275 -133 252 -143Q246 -145 242 -139L199 -78Q197 -76 197 -73Q197 -68 203 -66Q232 -61 249.5 -52.5Q267 -44 281 -30Z"/>
+<path fill="var(--plate-muted)" transform="translate(892 348) scale(0.029692 -0.029692) translate(-498.0 -298.5)" d="M498 531Q538 556 575.0 588.0Q612 620 640.0 650.5Q668 681 681 703Q698 733 695 764L712 770L773 678Q762 671 741 652Q719 632 710 626Q664 592 620.0 565.0Q576 538 513 506ZM199 733Q337 677 410 623Q420 616 420 601L419 510L404 504Q379 539 342.5 578.0Q306 617 264.5 651.5Q223 686 185 709ZM36 135Q111 174 177.5 218.5Q244 263 295.5 308.5Q347 354 376 397Q394 424 394 462Q394 472 393 477L410 481L462 360Q450 353 433.0 339.5Q416 326 409 320L383 299Q308 242 230.0 195.5Q152 149 52 104ZM653 377Q717 315 765 277Q822 231 866.0 210.5Q910 190 959 185L960 159L824 139H819Q810 139 806 144Q734 227 598 365Q574 388 553.0 400.0Q532 412 493 419V435L590 451Q599 436 612.5 420.0Q626 404 653 377ZM758 -167Q700 -100 625.5 -33.5Q551 33 471 87Q406 11 331.5 -51.5Q257 -114 160 -173L142 -145Q211 -98 272.0 -42.5Q333 13 379.0 71.5Q425 130 450 185Q466 224 466 260Q466 273 465 279L478 284L537 165Q528 156 508 132L493 114Q552 84 598.5 58.0Q645 32 687.5 4.5Q730 -23 775 -56Q779 -59 779 -65L774 -164Z"/>
+<text x="876" y="389" text-anchor="middle" fill="var(--plate-muted)" font-size="19" font-weight="500">067-366-112-341</text>
+</g></svg>
+          <p class="sheet__caption">《道宗哀册》《仁懿哀册》与《萧仲恭志》中单块 <span class="code-inline">119</span> 前后字组排写对照，红底标出待释块。详见 <a href="../119.md">119 论证札记</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Chart & Breakthrough Switcher -->
+  <section id="methods" class="section section--band section--wide-gap">
+    <div class="container">
+      <div class="section__head">
+        <h2>方法演进与代表性突破</h2>
+        <p class="section__lead">先按原字和上下文排除误读，再把多源一致的词义写回全库。冲突条数从 40 降至 6。</p>
+      </div>
+
+      <figure class="chart-figure sheet" role="img" aria-label="第 33 批至第 36 批有提示位次增长与跨源冲突下降趋势图">
+        <svg class="chart-svg" viewBox="0 0 1120 300" aria-hidden="true">
+          <!-- Horizontal gridlines -->
+          <line class="chart-grid-line" x1="90" y1="40" x2="1050" y2="40"></line>
+          <line class="chart-grid-line" x1="90" y1="100" x2="1050" y2="100"></line>
+          <line class="chart-grid-line" x1="90" y1="160" x2="1050" y2="160"></line>
+          <line class="chart-axis-line" x1="90" y1="220" x2="1050" y2="220"></line>
+
+          <!-- Y axis labels (left: hinted positions) -->
+          <text class="chart-label-muted" x="78" y="45" text-anchor="end">9,000</text>
+          <text class="chart-label-muted" x="78" y="105" text-anchor="end">8,300</text>
+          <text class="chart-label-muted" x="78" y="165" text-anchor="end">7,600</text>
+          <text class="chart-label-muted" x="78" y="225" text-anchor="end">6,900</text>
+
+          <!-- Legend -->
+          <line class="chart-series-hint" x1="90" y1="274" x2="132" y2="274"></line>
+          <text class="chart-label-muted" x="142" y="279">有提示位次（右轴虚线为残余冲突条数）</text>
+          <line class="chart-series-conf" x1="460" y1="274" x2="502" y2="274"></line>
+          <text class="chart-label-muted" x="512" y="279">残余跨源冲突（40 降至 6）</text>
+
+          <!-- Hinted positions line: 6900 -> y=220, 9000 -> y=40 (scale: 180px / 2100 = 0.085714 px/pos) -->
+          <!-- B33: 7617 -> y=158.5, B34: 7620 -> y=158.3, B35: 8219 -> y=106.9, B36: 8616 -> y=72.9 -->
+          <polyline class="chart-series-hint" points="190,158.5 450,158.3 710,106.9 970,72.9"></polyline>
+          <circle class="chart-point-hint" cx="190" cy="158.5" r="5"></circle>
+          <circle class="chart-point-hint" cx="450" cy="158.3" r="5"></circle>
+          <circle class="chart-point-hint" cx="710" cy="106.9" r="5"></circle>
+          <circle class="chart-point-hint" cx="970" cy="72.9" r="5"></circle>
+
+          <!-- Residual conflicts dashed line mapped to same plot box: 0 -> y=220, 45 -> y=40 (4px/conflict) -->
+          <!-- B33: 40 -> y=60, B34: 7 -> y=192, B35: 6 -> y=196, B36: 6 -> y=196 -->
+          <polyline class="chart-series-conf" points="190,60 450,192 710,196 970,196"></polyline>
+          <circle class="chart-point-conf" cx="190" cy="60" r="4"></circle>
+          <circle class="chart-point-conf" cx="450" cy="192" r="4"></circle>
+          <circle class="chart-point-conf" cx="710" cy="196" r="4"></circle>
+          <circle class="chart-point-conf" cx="970" cy="196" r="4"></circle>
+
+          <!-- Value labels -->
+          <text class="chart-label-accent" x="190" y="143" text-anchor="middle">7,617</text>
+          <text class="chart-label-accent" x="450" y="143" text-anchor="middle">7,620</text>
+          <text class="chart-label-accent" x="710" y="91" text-anchor="middle">8,219</text>
+          <text class="chart-label-accent" x="970" y="57" text-anchor="middle">8,616 (40.2%)</text>
+
+          <text class="chart-label-main" x="190" y="47" text-anchor="middle">40 条冲突</text>
+          <text class="chart-label-main" x="450" y="210" text-anchor="middle">7 条</text>
+          <text class="chart-label-main" x="710" y="214" text-anchor="middle">6 条</text>
+          <text class="chart-label-main" x="970" y="214" text-anchor="middle">6 条</text>
+
+          <!-- X axis batch labels -->
+          <text class="chart-label-muted" x="190" y="246" text-anchor="middle">第 33 批</text>
+          <text class="chart-label-muted" x="450" y="246" text-anchor="middle">第 34 批</text>
+          <text class="chart-label-muted" x="710" y="246" text-anchor="middle">第 35 批</text>
+          <text class="chart-label-muted" x="970" y="246" text-anchor="middle">第 36 批</text>
+        </svg>
+      </figure>
+
+      <div data-switch>
+        <div class="tabs" role="tablist" aria-label="研究突破分期">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="m-tab-1" id="mt1">字形与词界</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="m-tab-2" id="mt2" tabindex="-1">句法框架</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="m-tab-3" id="mt3" tabindex="-1">双语与消歧</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="m-tab-4" id="mt4" tabindex="-1">原典高频</button>
+        </div>
+
+        <div role="tabpanel" id="m-tab-1" aria-labelledby="mt1">
+          <div class="panel-grid">
+            <div class="evidence-item">
+              <h3>《耶律凖墓志》诸事三字词界</h3>
+              <p>实测拓片字距后发现第 19 行第二、三字间隔紧密，第三字后空隙加倍，改拟三字对读小字 <span class="code-inline">262-244-254</span>。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>单块 119 跨碑检验</h3>
+              <p>对照《道宗》《仁懿》哀册与《萧仲恭》，同时记录《梁国王》四德接 119 及《仁先》五德未命中的反证。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>祸福与四时无常</h3>
+              <p>在 25 篇电子录文 151 组比对中，仅《详稳》与《副部署》相差两字，仍保留《详稳》真伪争议标记。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>大字爵号与图像检索</h3>
+              <p>同碑 1,432 字位比对提出“荊？國公”异读。470 原字 PDF 检索在留出三篇中读回 2,682 / 3,187 块。</p>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="m-tab-2" aria-labelledby="mt2" hidden>
+          <div class="panel-grid">
+            <div class="evidence-item">
+              <h3>玦志全篇与双盖题对齐</h3>
+              <p>为《耶律玦》46 行建立完整主题窗口。校验《萧回琏》盖题 14 块与《耶律蒲速里》盖题 9 块同正文首行完全重合。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>单字替换与跨篇对应</h3>
+              <p>沉淀 8,729 例单字替换检索与 1,614 例扁平跨篇对应，分离同形异义的官阶与婚配词尾窗口。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>亲属与“二人之”复查</h3>
+              <p>遮去《许王》《迪烈》两篇后重新验证前项，把 1,337 处疑名候选和家系行次逐一登记防臆断。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>否定、反问与“志曰”收束</h3>
+              <p>对照 26 处引语、22 处异体交替与 321 条结构框，厘清双否定断句和铭辞起点的书写动词。</p>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="m-tab-3" aria-labelledby="mt3" hidden>
+          <div class="panel-grid">
+            <div class="evidence-item">
+              <h3>《郎君行记》92 位逐块对读</h3>
+              <p>检出电子底本在 <span class="code-inline">Lang.4.1</span>、<span class="code-inline">4.9</span>、<span class="code-inline">4.11</span> 与 <span class="code-inline">6.9</span> 的 4 处合写及末字差异，不改冻结层而显式注明。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>白塔乙大定十三年三源互证</h3>
+              <p>以 <span class="code-inline">B.1.1-10</span> 互核清格尔泰、Kane 与 Róna-Tas 三家，锁定金世宗大定十三年（1173）六月二十三日。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>原 40 条冲突四类拆解</h3>
+              <p>修复 15 条伪冲突，过滤 8 条库外专名，11 条由上下文规则全量消歧，累计精准消歧 241 个语料位次。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>跨行与专名实证突破</h3>
+              <p>纠正 <span class="code-inline">Gao.23.31</span> 接 <span class="code-inline">24.1</span> 跨行“招討”，核实 <span class="code-inline">Nan.24.8</span> 獄空、<span class="code-inline">Zhong.21.31</span> 覃慶与 <span class="code-inline">Xiang.21.11</span> 迎兒。</p>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="m-tab-4" aria-labelledby="mt4" hidden>
+          <div class="panel-grid">
+            <div class="evidence-item">
+              <h3>残余五词深挖</h3>
+              <p><span class="code-inline">133-140</span> 借门下/监门限定达成 11/11 全量消歧。补出谢六、劉家奴、副留守与陳留國等专名搭配。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>动词否定 336 与系词</h3>
+              <p>据原典补录 <span class="code-inline">336</span> 动词否定（蒙语 <em>ülü</em>）、<span class="code-inline">076-189-011</span> 后/后裔及 <span class="code-inline">189-290</span> / <span class="code-inline">189-123</span> 系词。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>大康年号与双块限定</h3>
+              <p>双块 <span class="code-inline">373 247-019-137</span> 锁定辽年号大康。裸 <span class="code-inline">247-019-137</span> 兼见人名迪里姑，严守边界不泛化。</p>
+            </div>
+            <div class="evidence-item">
+              <h3>完整位提示率跨过四成</h3>
+              <p>第 35 至 36 批累计净增 996 个有提示位次，完整位占比由 35.6% 升至 40.2%，未释降至 12,791。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Scientific Boundaries -->
+  <section id="boundaries" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>科学边界与诚实留空</h2>
+        <p class="section__lead">100% 行级纳入研判不等于 100% 破译。缺字不补、争议不隐、误释直拒。</p>
+      </div>
+
+      <div class="bounds-grid">
+        <div>
+          <h3>四条核验红线</h3>
+          <dl class="spec-list">
+            <div>
+              <dt>残缺零臆补</dt>
+              <dd>1,257 个石面缺损或录文缺框位次全部保持残缺状态，审计脚本逐位阻断任何猜测译义。</dd>
+            </div>
+            <div>
+              <dt>未释留空</dt>
+              <dd>12,791 个缺乏独立锚点的位次诚实标作未释，单源候选一律加注问号。</dd>
+            </div>
+            <div>
+              <dt>真伪警示</dt>
+              <dd>《萧敌鲁》（51 行）与《耶律详稳》（48 行）每行强制携带真伪争议标记。</dd>
+            </div>
+            <div>
+              <dt>外部对照证伪</dt>
+              <dd>外部协作档案仅作独立旁证轨，明确拒收 <span class="code-inline">378</span> 释“在”及镜铭“葬/鸡/六十”等无据推演。</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h3>6 个确认未定高频硬骨头</h3>
+          <ul class="block-list">
+            <li><span class="code-inline">227</span><span>原典明注存疑</span></li>
+            <li><span class="code-inline">316</span><span>仅见拟音缺汉义</span></li>
+            <li><span class="code-inline">307-020</span><span>原典无对应汉注</span></li>
+            <li><span class="code-inline">021-341</span><span>高频 147 例有分歧</span></li>
+            <li><span class="code-inline">329-361</span><span>拟译“真诚”待外证</span></li>
+            <li><span class="code-inline">247-019-137</span><span>裸块兼见人名与年号</span></li>
+          </ul>
+          <p>残余 6 条跨源冲突集中于两类：<span class="code-inline">029</span> 与 <span class="code-inline">020-327</span> 因紧邻残缺阻断上下文门控；<span class="code-inline">261-019</span>、<span class="code-inline">295-131</span>、<span class="code-inline">340-339</span>、<span class="code-inline">020-161</span> 为多义核心词，待新材料核证。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Reproduce & Public Entries (Ink Band) -->
+  <section id="reproduce" class="section section--ink">
+    <div class="container">
+      <div class="section__head">
+        <h2>本地离线复跑与公开入口</h2>
+        <p class="section__lead">仅依赖 Python 3.10 及以上标准库，不联网，不要求模型密钥，也不随库分发受限原件。</p>
+      </div>
+
+      <div class="repro-grid">
+        <pre class="cli-box" aria-label="复跑检验命令与输出"><code>$ python3 -m khitan verify
+<span class="cli-ok">[PASS]</span> 231 frozen data files verified untouched.
+
+$ python3 -m unittest discover -s tests
+<span class="cli-ok">Ran 105 tests in 3.27s ... OK</span>
+
+$ python3 tools/zhun_check.py
+<span class="cli-ok">All ledger checks passed.</span>
+
+$ python3 tools/atlas_crosscheck.py
+<span class="cli-ok">[PASS]</span> Check 1: 26 docs / 711 lines / 22,664 positions
+<span class="cli-ok">[PASS]</span> Check 2: 1,257/1,257 damaged slots guarded
+<span class="cli-ok">[PASS]</span> Check 3: 40 original -> 6 residual (241 resolved)
+<span class="cli-ok">[PASS]</span> Check 4: 12 Liao-Jin reign/year anchors consistent
+<span class="cli-ok">[PASS]</span> Check 5: public atlas files clean (0 local paths)</code></pre>
+
+        <ul class="entry-list">
+          <li><a href="reader.html">reader.html</a><span class="entry-note">零联网逐行对读阅读器</span></li>
+          <li><a href="lines.csv">lines.csv</a><span class="entry-note">711 行研判主表</span></li>
+          <li><a href="positions.csv">positions.csv</a><span class="entry-note">22,664 位完整分布表</span></li>
+          <li><a href="crosscheck.md">crosscheck.md</a><span class="entry-note">第 33 批全库总审</span></li>
+          <li><a href="disambig.md">disambig.md</a><span class="entry-note">第 34 批 40 至 6 消歧</span></li>
+          <li><a href="frontier.md">frontier.md</a><span class="entry-note">第 35 批前沿深挖</span></li>
+          <li><a href="frontier2.md">frontier2.md</a><span class="entry-note">第 36 批动词否定再突破</span></li>
+          <li><a href="../../README.md">README.md</a><span class="entry-note">仓库首页与底本重建指南</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p class="footer-note">Zbcc0826 与 Codex（契丹文字破译项目）构建数据底座及第 1 至 25 批研究框架，后续接续完成第 26-36 批全库对读、消歧与审计。原创部分依 MITNC-1.0 许可提供，第三方原刊及历史原文权利各自保留。引用请同时标注提交号、层名、碑名、行号与位次。</p>
+    <ul class="footer-links">
+      <li><a href="../../NOTICE.md">来源与许可</a></li>
+      <li><a href="../../CITATION.cff">引用格式</a></li>
+      <li><a href="../../AGENTS.md">协作规范</a></li>
+      <li><a href="README.md">对读目录</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+const CORPUS_DATA = [
+  { group: 'early', code: 'Lang', name: '大金皇弟都统经略郎君行记', lines: 6, intact: 92, dmg: 0, hinted: 82, rate: '89.1%', conf: 0, hi: true },
+  { group: 'early', code: 'B', name: '呼和浩特白塔题记乙', lines: 3, intact: 34, dmg: 3, hinted: 15, rate: '40.5%', conf: 0 },
+  { group: 'early', code: 'A', name: '呼和浩特白塔题记甲', lines: 4, intact: 31, dmg: 1, hinted: 4, rate: '12.5%', conf: 1 },
+  { group: 'early', code: 'Mir', name: '开城镜铭', lines: 7, intact: 28, dmg: 0, hinted: 11, rate: '39.3%', conf: 0 },
+  { group: 'early', code: 'Dao', name: '道宗皇帝哀册', lines: 37, intact: 1095, dmg: 39, hinted: 359, rate: '31.7%', conf: 1 },
+  { group: 'early', code: 'Ren', name: '仁懿皇后哀册', lines: 32, intact: 557, dmg: 20, hinted: 205, rate: '35.5%', conf: 1 },
+  { group: 'early', code: 'Xuan', name: '宣懿皇后哀册', lines: 30, intact: 621, dmg: 0, hinted: 227, rate: '36.6%', conf: 1 },
+  { group: 'early', code: 'Xing', name: '兴宗皇帝哀册', lines: 36, intact: 821, dmg: 40, hinted: 279, rate: '32.4%', conf: 2 },
+  { group: 'epitaph', code: 'Gao', name: '韩高十墓志', lines: 26, intact: 744, dmg: 5, hinted: 473, rate: '63.2%', conf: 0, hi: true },
+  { group: 'epitaph', code: 'Gu', name: '故耶律氏铭石', lines: 25, intact: 673, dmg: 23, hinted: 289, rate: '41.5%', conf: 1 },
+  { group: 'epitaph', code: 'Ye', name: '耶律娘子墓志铭', lines: 20, intact: 508, dmg: 64, hinted: 229, rate: '40.0%', conf: 3 },
+  { group: 'epitaph', code: 'Shi', name: '撒懒室鲁太师墓志', lines: 14, intact: 144, dmg: 16, hinted: 60, rate: '37.5%', conf: 0 },
+  { group: 'epitaph', code: 'DiX', name: '萧敌鲁副使墓志（真伪存疑）', lines: 51, intact: 974, dmg: 161, hinted: 437, rate: '38.5%', conf: 5 },
+  { group: 'epitaph', code: 'Xiang', name: '耶律详稳墓志（真伪存疑）', lines: 48, intact: 1417, dmg: 187, hinted: 550, rate: '34.3%', conf: 5 },
+  { group: 'epitaph', code: 'Nan', name: '耶律迪烈王墓志', lines: 41, intact: 1659, dmg: 54, hinted: 627, rate: '36.6%', conf: 0 },
+  { group: 'epitaph', code: 'Hu', name: '萧胡睹堇墓志', lines: 39, intact: 1532, dmg: 38, hinted: 681, rate: '43.4%', conf: 7 },
+  { group: 'epitaph', code: 'Xu', name: '许王墓志', lines: 64, intact: 1965, dmg: 232, hinted: 714, rate: '32.5%', conf: 3 },
+  { group: 'epitaph', code: 'Zhong', name: '萧仲恭墓志', lines: 50, intact: 2355, dmg: 99, hinted: 937, rate: '38.2%', conf: 3 },
+  { group: 'epitaph', code: 'Ling', name: '萧令公墓志', lines: 32, intact: 549, dmg: 54, hinted: 288, rate: '47.8%', conf: 2 },
+  { group: 'anchored', code: 'JU', name: '耶律玦墓志铭', lines: 46, intact: 2452, dmg: 98, hinted: 942, rate: '36.9%', conf: 6 },
+  { group: 'anchored', code: 'KC', name: '萧回琏墓志盖', lines: 3, intact: 14, dmg: 0, hinted: 10, rate: '71.4%', conf: 0 },
+  { group: 'anchored', code: 'KL', name: '萧回琏墓志铭', lines: 32, intact: 800, dmg: 38, hinted: 343, rate: '40.9%', conf: 2 },
+  { group: 'anchored', code: 'PC', name: '耶律蒲速里墓志盖', lines: 2, intact: 26, dmg: 0, hinted: 26, rate: '100.0%', conf: 0, hi: true },
+  { group: 'anchored', code: 'PU', name: '耶律蒲速里墓志碑铭', lines: 25, intact: 802, dmg: 85, hinted: 424, rate: '47.8%', conf: 4 },
+  { group: 'anchored', code: 'Cha', name: '萧查剌相公墓志节录', lines: 2, intact: 84, dmg: 0, hinted: 31, rate: '36.9%', conf: 0 },
+  { group: 'anchored', code: 'Z', name: '耶律凖墓志（大字原印）', lines: 36, intact: 1430, dmg: 0, hinted: 373, rate: '26.1%', conf: 0 }
+];
+
+// Accessible tab switchers
+document.querySelectorAll('[data-switch]').forEach((wrap) => {
+  const tabs = Array.from(wrap.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const activate = (idx) => {
+    tabs.forEach((t, i) => {
+      const on = i === idx;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+  };
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(idx));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); const n = (idx + 1) % tabs.length; activate(n); tabs[n].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); const n = (idx - 1 + tabs.length) % tabs.length; activate(n); tabs[n].focus(); }
+    });
+  });
+});
+
+// Corpus filter + search
+const tbody = document.getElementById('corpus-tbody');
+const statusEl = document.getElementById('corpus-status');
+const searchEl = document.getElementById('corpus-search');
+const filterBtns = Array.from(document.querySelectorAll('.corpus-filter'));
+let activeGroup = 'early';
+
+const groupNames = {
+  early: '双语与哀册',
+  epitaph: '专著与史传志',
+  anchored: '既窗与大字',
+  all: '全部'
+};
+
+function renderCorpus() {
+  const q = (searchEl.value || '').trim().toLowerCase();
+  const rows = CORPUS_DATA.filter((r) => {
+    const groupOk = q ? true : (activeGroup === 'all' || r.group === activeGroup);
+    const queryOk = !q || r.code.toLowerCase().includes(q) || r.name.toLowerCase().includes(q);
+    return groupOk && queryOk;
+  });
+
+  tbody.innerHTML = rows.map((r) => (
+    `<tr${r.hi ? ' class="is-highlight"' : ''}>` +
+    `<td class="code-inline">${r.code}</td>` +
+    `<td>${r.name}</td>` +
+    `<td class="num">${r.lines}</td>` +
+    `<td class="num">${r.intact}</td>` +
+    `<td class="num">${r.dmg}</td>` +
+    `<td class="num">${r.hinted}</td>` +
+    `<td class="num">${r.rate}</td>` +
+    `<td class="num">${r.conf}</td>` +
+    `</tr>`
+  )).join('');
+
+  if (q) {
+    statusEl.textContent = `检索“${q}”命中 ${rows.length} 篇录文单元。覆盖率列沿用总审表（有提示位 / 总位置数）。`;
+  } else {
+    statusEl.textContent = `当前显示${groupNames[activeGroup]} ${rows.length} 篇。覆盖率列沿用总审表（有提示位 / 总位置数）。`;
+  }
+}
+
+filterBtns.forEach((btn, idx) => {
+  btn.addEventListener('click', () => {
+    activeGroup = btn.dataset.group;
+    filterBtns.forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    renderCorpus();
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); const n = (idx + 1) % filterBtns.length; filterBtns[n].click(); filterBtns[n].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); const n = (idx - 1 + filterBtns.length) % filterBtns.length; filterBtns[n].click(); filterBtns[n].focus(); }
+  });
+});
+
+searchEl.addEventListener('input', renderCorpus);
+</script>
+</body>
+</html>
