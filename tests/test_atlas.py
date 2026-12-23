@@ -9,6 +9,15 @@ def load(name):
         return list(csv.reader(f))[1:]
 
 class Atlas(unittest.TestCase):
+    def test_negation(self):
+        rows=load('negation.csv')
+        frames=[r for r in rows if r[0]=='记述前项']
+        self.assertEqual(len(frames),6)
+        self.assertEqual(Counter(r[1] for r in frames if r[6].startswith('323-162')),
+                         {'Hu':1,'Zhong':2,'JU':1,'Xu':1})
+        self.assertEqual([(r[1],r[2]) for r in rows if r[0]=='宽比较窗' and r[6].endswith(' 178 067-262')],[('Xu','26')])
+        self.assertEqual(sum(r[0]=='记述后项' for r in rows),7)
+
     def test_slots(self):
         rows = load('slots.csv')
         self.assertEqual({tuple(r[1:4]) for r in rows if r[0]=='人无'},
@@ -25,7 +34,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':330,'词组索引':322,'待释':51})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':341,'词组索引':312,'待释':50})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
