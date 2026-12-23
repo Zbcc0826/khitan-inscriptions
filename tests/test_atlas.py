@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':377,'词组索引':277,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':381,'词组索引':273,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -241,3 +241,18 @@ class NameChecks(unittest.TestCase):
             groups[r[0]].add(r[5])
         self.assertEqual(len(groups),3)
         self.assertEqual(set.intersection(*groups.values()),{'028-058-222'})
+
+    def test_bridge(self):
+        rows=load('bridge.csv')
+        self.assertEqual(len(rows),161)
+        self.assertEqual(sum(r[3]=='340-092' for r in rows),5)
+        self.assertEqual([(r[0],r[7]) for r in rows if r[3]=='028-058-356-341'],
+                         [('Nan','076-189-011'),('JU','076-189-011')])
+        c=load('controls22.csv')
+        for cat,total,hits in [('227',59,0),('227-334',15,7),('其他334收尾',180,1),('其他227起首',9,0)]:
+            sub=[r for r in c if r[3]==cat]
+            self.assertEqual((len(sub),sum(r[5]=='146' for r in sub)),(total,hits))
+        self.assertEqual({r[0] for r in c if r[3]=='227-334' and r[5]=='146'},{'JU','Gu','Nan'})
+        p=[r for r in load('praise22.csv') if r[-1]=='1']
+        self.assertEqual([r[10:12] for r in p],[['2','3'],['2','5']])
+        self.assertEqual([i for i in range(3,10) if p[0][i]!=p[1][i]],[7])
