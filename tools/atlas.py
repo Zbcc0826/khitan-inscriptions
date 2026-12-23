@@ -172,6 +172,8 @@ from atlas_slots import annotate as slots
 slots(manual,special,lines)
 from atlas_negation import annotate as negation
 negation(manual,special)
+from atlas_grant import annotate as grant
+grant(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:

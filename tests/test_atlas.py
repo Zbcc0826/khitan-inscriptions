@@ -9,6 +9,17 @@ def load(name):
         return list(csv.reader(f))[1:]
 
 class Atlas(unittest.TestCase):
+    def test_grant(self):
+        rows=load('grant.csv')
+        self.assertEqual(Counter(r[1] for r in rows if r[0]=='职后否定'),
+                         {'JU':2,'PU':1,'Xu':1,'Shi':1})
+        self.assertEqual({r[0] for r in rows if r[0].startswith('配对 ')},
+                         {'配对 218','配对 340-128-020','配对 323-162'})
+        self.assertEqual(sum(r[0]=='323全例' for r in rows),7)
+        self.assertTrue(any(r[:4]==['职后否定','JU','3','56'] and r[6].startswith('146 372-341') for r in rows))
+        self.assertTrue(any(r[:4]==['授后否定','PU','6','6'] for r in rows))
+        self.assertTrue(any(r[:3]==['DiX','27','22'] and r[5]=='残缺' for r in load('positions.csv')))
+
     def test_negation(self):
         rows=load('negation.csv')
         frames=[r for r in rows if r[0]=='记述前项']
@@ -34,7 +45,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':341,'词组索引':312,'待释':50})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':343,'词组索引':311,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
