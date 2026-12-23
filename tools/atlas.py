@@ -184,6 +184,8 @@ from atlas_flat import annotate as flat_notes
 flat_notes(manual,special)
 from atlas_near import annotate as near_notes
 near_notes(manual,special)
+from atlas_lineage import annotate as lineage_notes
+lineage_notes(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
