@@ -157,6 +157,8 @@ from atlas_large import large
 large(manual,special,lines)
 from atlas_sections import books
 books(manual,special,lines)
+from atlas_frames import formulas
+formulas(manual,special,lines)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:

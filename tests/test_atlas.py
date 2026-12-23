@@ -17,7 +17,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':210,'词组索引':434,'待释':59})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':252,'词组索引':398,'待释':53})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
