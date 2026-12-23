@@ -98,6 +98,10 @@ for line in """122 年
     *k,g=line.split()
     lex[tuple(k)]=(g,'gather' if k[0] in ['142-341','162-339-033','189-122','026-244-334'] else
                    'affairs' if g.startswith('诸事') else 'fortune' if g=='四时' else 'JU 类比')
+from atlas_frontier import extend_lex
+extend_lex(lex)
+from atlas_frontier2 import extend_lex2
+extend_lex2(lex)
 manual={}
 for l,n in zip(forms,notes):
     manual['JU',l]=n.split('|')
@@ -198,6 +202,10 @@ from atlas_coord import annotate as coord_notes
 coord_notes(manual,special)
 from atlas_link import annotate as link_notes
 link_notes(manual,special)
+from atlas_bilingual import annotate as bilingual_notes
+bilingual_notes(manual,special)
+from atlas_fulltrans import annotate as fulltrans_notes
+fulltrans_notes(manual,special,lines,set(forms))
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:

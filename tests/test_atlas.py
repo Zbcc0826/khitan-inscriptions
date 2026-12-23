@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal','coord','link']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal','coord','link','bilingual','eulogies_a','eulogies_b','monographs','disputed','chronicles_a','chronicles_b','crosscheck','disambig','frontier','frontier2']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':393,'词组索引':262,'待释':48})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':703})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -298,3 +298,70 @@ class NameChecks(unittest.TestCase):
         self.assertEqual(len(q),26)
         self.assertEqual([(r[1],r[3],r[4],r[5]) for r in q if r[1] or r[5]=='1'],
                          [('AB','5','1','1'),('','','0','1'),('近AB','6','1','1'),('BA','9','0','0'),('AB','19','1','1')])
+
+    def test_bilingual(self):
+        b=load('bilingual26.csv')
+        self.assertEqual(len(b),92)
+        diffs={(r[0],r[1]) for r in b if '合写' in r[4] or 'dbLab末字' in r[4]}
+        for key in [('4','1'),('4','9'),('4','11'),('5','1'),('6','9')]:
+            self.assertIn(key,diffs)
+        s=load('short26.csv')
+        self.assertEqual(len(s),97)
+        self.assertEqual(Counter(r[0] for r in s),{'B':37,'A':32,'Mir':28})
+        by_key={(r[0],r[1],r[2]):r for r in s}
+        self.assertIn('大定',by_key['B','1','2'][6])
+        self.assertIn('Xuan.31.7',by_key['Mir','3','1'][5])
+        self.assertIn('JU.26.51',by_key['Mir','7','2'][5])
+
+    def test_fulltrans_and_crosscheck(self):
+        eul=load('eulogies27_28.csv')
+        self.assertEqual(len(eul),135)
+        self.assertEqual(Counter(r[1] for r in eul),{'Dao':37,'Ren':32,'Xuan':30,'Xing':36})
+        epi=load('epitaphs29_32.csv')
+        self.assertEqual(len(epi),410)
+        for r in epi:
+            if r[1] in ('DiX','Xiang'):
+                self.assertIn('真伪',r[7])
+        summ=load('audit33_summary.csv')
+        self.assertEqual(len(summ),26)
+        self.assertEqual(sum(int(r[3]) for r in summ),711)
+        self.assertEqual(sum(int(r[5]) for r in summ),22664)
+        self.assertTrue(all(int(r[4])==int(r[3]) for r in summ))
+        confs=load('audit33_conflicts.csv')
+        self.assertTrue(5<=len(confs)<20)
+
+    def test_disambig(self):
+        dsum=load('disambig34_summary.csv')
+        self.assertEqual(len(dsum),40)
+        by_code={r[0]:r for r in dsum}
+        self.assertEqual(by_code['340-289'][3],'0')
+        self.assertEqual(by_code['178-345'][3],'0')
+        dev=load('disambig34.csv')
+        self.assertGreaterEqual(len(dev),200)
+        hits={(r[1],r[2],r[3]):(r[0],r[6]) for r in dev}
+        self.assertEqual(hits['Gao','23','31'],('R01_ZHAOTAO_CROSSLINE','招'))
+        self.assertEqual(hits['Gao','24','1'],('R01_ZHAOTAO_CROSSLINE','討'))
+        self.assertEqual(hits['Nan','24','8'],('R08_YUKONG','空'))
+        self.assertEqual(hits['Zhong','21','31'],('R18_TANQING','覃'))
+        self.assertEqual(hits['Xiang','21','11'],('R16_YINGER','兒'))
+
+    def test_frontier(self):
+        fr=load('frontier35.csv')
+        self.assertEqual(len(fr),32)
+        self.assertEqual(Counter(r[0] for r in fr),{'已锚定短语':12,'已锚定高频块':12,'未释前沿':8})
+        dev=load('disambig34.csv')
+        hits={(r[1],r[2],r[3]):(r[0],r[6]) for r in dev}
+        self.assertEqual(hits['Nan','41','24'],('R04_LIU_PROPER_TITLE','劉'))
+        self.assertEqual(hits['Zhong','5','16'],('R04_LIU_PROPER_TITLE','留'))
+        self.assertEqual(hits['Xing','2','3'],('R09_SHEN_GATE','神?'))
+        hinted=sum(1 for r in load('positions.csv') if r[5] not in ('未释','残缺'))
+        self.assertGreater(hinted,8100)
+
+    def test_frontier2(self):
+        fr2=load('frontier36.csv')
+        self.assertEqual(len(fr2),28)
+        self.assertEqual(Counter(r[0] for r in fr2),{'已锚定短语':9,'已锚定高频块':13,'未释硬骨头':6})
+        hinted=sum(1 for r in load('positions.csv') if r[5] not in ('未释','残缺'))
+        self.assertGreater(hinted,8550)
+        ext=(folder/'external.md').read_text(encoding='utf8')
+        self.assertNotIn('/Users/',ext)

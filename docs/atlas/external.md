@@ -22,10 +22,10 @@ P 表示 295-097-244。原预测的前提是连续出现 170 P 146 或 191 P 146
 
 ## 本地复核
 
-按[字形检索说明](../tiles.md)准备依赖和本地 PDF。仓库根目录运行 `/Users/march3rd/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3HONPATH=. python3 tools/atlas_external.py`。24 个文件、109 个 PDF 页面，清单来自 [pages.tsv](../../data/studies/gather/pages.tsv) 与脚本中的来源交集。检索结果写入 local/issue-search.tsv。也可以只用 tiles_scan.py 查询一页。
+按[字形检索说明](../tiles.md)准备依赖和本地 PDF。仓库根目录运行 `PYTHONPATH=. python3 tools/atlas_external.py`。24 个文件、109 个 PDF 页面，清单来自 [pages.tsv](../../data/studies/gather/pages.tsv) 与脚本中的来源交集。检索结果写入 local/issue-search.tsv。也可以只用 tiles_scan.py 查询一页。
 
 ```sh
-/Users/march3rd/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3HONPATH=. python3 tools/tiles_scan.py --pdf local/sources/al420.pdf --first 4 --last 4 --words 295-097-244 146 162-341 --widths 640,850,1128,1500,1990,2640 --run hanIssue
+PYTHONPATH=. python3 tools/tiles_scan.py --pdf local/sources/al420.pdf --first 4 --last 4 --words 295-097-244 146 162-341 --widths 640,850,1128,1500,1990,2640 --run hanIssue
 ```
 
 在读过结果后选取 P 的两位小数评分至少 1.50 的全部15处，加上同碑另版2处，共17处。按 PDF 显示方向从左上角量点，坐标指向 P。模型可能漏检，未逐字穷尽全部页面。分数只用来排序。图形搜索、电子底本、同碑另刊与独立史料的证据强度不同。
