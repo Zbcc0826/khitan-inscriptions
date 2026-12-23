@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal','coord']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':385,'词组索引':269,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':390,'词组索引':264,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -269,3 +269,18 @@ class NameChecks(unittest.TestCase):
         self.assertEqual([(r[5],r[7]) for r in neg if r[5]],
                          [('AB','9'),('近似AB','11'),('BA','13'),('AB','23')])
         self.assertEqual([r[0] for r in neg if r[1]!=r[3]],['Cha.11.34'])
+
+    def test_coord(self):
+        rows=load('coord.csv')
+        self.assertEqual(len(rows),66)
+        for tag,n,near in [('A',5,3),('B',11,6),('首字254',10,0)]:
+            group=[r for r in rows if r[1]==tag]
+            self.assertEqual((len(group),sum(bool(r[7]) for r in group)),(n,near))
+        q=load('quotes24.csv')
+        self.assertEqual(len(q),26)
+        self.assertEqual(Counter((r[4],r[5]) for r in q),{('1','1'):3,('1','0'):1,('0','0'):22})
+        self.assertEqual([r[7] for r in q if r[5]=='1'],['6','7','20'])
+        years=load('years24.csv')
+        self.assertEqual(len(years),32)
+        self.assertEqual([r[6] for r in years if r[5]=='1'],['6','8','4'])
+        self.assertEqual(sum(bool(r[6]) for r in years),9)
