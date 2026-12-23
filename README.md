@@ -8,6 +8,8 @@
 
 从耶律玦的封赐数字读起。全库 711 行已编成 [133 个候选段落](docs/atlas/paragraphs.csv)。334 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
 
+[第十批外碑复核与反证](docs/atlas/external.md) · [17 处原刊坐标](docs/atlas/extra.csv)
+
 [“无后”还是“后嗣未录”？三篇对读](docs/atlas/issue.md) · [原始检索表](docs/atlas/issue.csv)
 
 [《萧胡睹堇》长女婚配后提到的三人是谁？](docs/atlas/#第八批--萧胡睹堇两次婚配之间的三人) · [全部对照](docs/atlas/daughters.csv)

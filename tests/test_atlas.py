@@ -84,3 +84,11 @@ class Atlas(unittest.TestCase):
                          {'KL.7.7','Xiang.9.32','JU.7.23'})
         self.assertEqual(len(rows),84)
         self.assertEqual([r[7] for r in p if r[1]=='Xiang.14.34'],['Xiang.15.1'])
+
+    def test_external(self):
+        rows=load('extra.csv')
+        self.assertEqual(len(rows),17)
+        self.assertEqual(sum(float(r[3])>=1.5 for r in rows),15)
+        self.assertEqual(Counter(r[7] for r in rows if r[8]=='P 146 162-341'),
+                         {'sm22':2,'sm27':2})
+        self.assertEqual(sum(r[8]=='P 019' for r in rows),6)
