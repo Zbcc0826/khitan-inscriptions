@@ -13,13 +13,24 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
                     self.assertTrue((folder/link.split('#')[0]).exists(),link)
+
+    def test_return(self):
+        rows=load('return.csv')
+        a=[r for r in rows if r[0]=='189-082.1']
+        self.assertEqual((len(a),len(set(r[1] for r in a))),(10,6))
+        self.assertEqual([r[1:4] for r in a if r[6].startswith('295-016-')],[['JU','28','36'],['PU','11','16']])
+        self.assertEqual([r[1:4] for r in rows if r[5]=='280-020-339'],[['PU','11','18']])
+        b=[r[5].split() for r in rows if r[0]=='十二原字']
+        self.assertEqual(list(map(len,b)),[5,6])
+        self.assertEqual({'-'.join(x) for x in b},{'028-289-133-339-226-251-101-097-142-131-152-205'})
+        self.assertEqual([r[3:5] for r in load('positions.csv') if r[:3]==['JU','28','39']],[['39–40','枢密']])
 
     def test_goryeo(self):
         rows=load('goryeo.csv')
@@ -76,7 +87,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':350,'词组索引':304,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':351,'词组索引':303,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)

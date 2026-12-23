@@ -178,6 +178,8 @@ from atlas_case import annotate as case_notes
 case_notes(manual,special)
 from atlas_goryeo import annotate as goryeo
 goryeo(manual,special)
+from atlas_return import annotate as returns
+returns(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
