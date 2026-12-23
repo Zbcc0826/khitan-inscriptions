@@ -148,6 +148,10 @@ Xiang 30|时序|四时……|6–7，见 fortune|与34行开头相合，不能�
     d,l=loc.split()
     manual[d,int(l)]=[f,b,c,'未独立对史',e]
 
+from atlas_windows import extend,align
+extend(manual,lines)
+align(special,lines)
+
 def spans(d,l,rs):
     if d=='JU' and l in forms:
         starts=[(int(i),g)for i,g in re.findall(r'(\d+)(\S+)',forms[l])]+[(len(rs)+1,'')]
