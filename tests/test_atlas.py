@@ -1,3 +1,4 @@
+import re
 import csv
 import unittest
 from pathlib import Path
@@ -9,6 +10,25 @@ def load(name):
         return list(csv.reader(f))[1:]
 
 class Atlas(unittest.TestCase):
+    def test_batch_order(self):
+        doc=(folder/'README.md').read_text(encoding='utf8')
+        parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五'])
+        self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo']):
+            self.assertIn(']('+stem+'.md)',body)
+            for link in re.findall(r'\]\(([^)]+)\)',body):
+                if not link.startswith(('http','#')):
+                    self.assertTrue((folder/link.split('#')[0]).exists(),link)
+
+    def test_goryeo(self):
+        rows=load('goryeo.csv')
+        dates=[r[1:4] for r in rows if r[0]=='第二形' and r[6].startswith('368 122 ')]
+        self.assertEqual(dates,[['PU','11','19'],['PU','13','28']])
+        self.assertEqual(sum(r[0]=='返形' for r in rows),15)
+        self.assertEqual(sum(r[0]=='第二形' and r[6].startswith('122 ') for r in rows),4)
+        self.assertEqual([r[6].split()[:3] for r in rows if r[0]=='高丽形'],[['071-154','131-097','372-097']]*2)
+
     def test_case(self):
         rows=load('case.csv')
         for omit,long,short in [((),(19,25),(0,47)),(('JU',),(15,20),(0,41)),(('JU','Xu'),(12,17),(0,35))]:

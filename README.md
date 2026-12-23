@@ -8,6 +8,8 @@
 
 从耶律玦的封赐数字读起。全库 711 行已编成 [133 个候选段落](docs/atlas/paragraphs.csv)。358 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
 
+[第十五批 · 两见高丽王，能认定两次出使吗？](docs/atlas/goryeo.md) · [逐例检验](docs/atlas/goryeo.csv)
+
 [第十四批 · 将军、授职与婚配](docs/atlas/case.md) · [词尾窗口](docs/atlas/case.csv) · [许王字形检验](docs/atlas/case_image.csv)
 
 [第十三批 · 复查“尽”与“未嫁／未授职”](docs/atlas/grant.md) · [逐例窗口](docs/atlas/grant.csv)
