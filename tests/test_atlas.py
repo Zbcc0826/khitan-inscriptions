@@ -17,7 +17,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':252,'词组索引':398,'待释':53})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':298,'词组索引':354,'待释':51})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -30,3 +30,18 @@ class Atlas(unittest.TestCase):
         self.assertNotIn('/Users/',html)
         self.assertIn("default-src 'none'",html)
         self.assertIn('JU.21',html)
+
+    def test_routes(self):
+        rows=load('lines.csv')
+        seen=set()
+        for d,a,b,n,name,note,manual in load('paragraphs.csv'):
+            group=[r for r in rows if r[0]==d and int(a)<=int(r[1])<=int(b)]
+            self.assertEqual(len(group),int(n))
+            self.assertEqual('、'.join(r[1]for r in group if r[2] in ('片段研判','史传对读'))or '仅上下文',manual)
+            for r in group:
+                self.assertEqual(r[12:],[name,note])
+                self.assertNotIn(tuple(r[:2]),seen)
+                seen.add(tuple(r[:2]))
+        self.assertEqual(len(seen),711)
+        self.assertEqual(len(load('frames.csv')),321)
+        self.assertEqual(len(load('paragraphs.csv')),133)

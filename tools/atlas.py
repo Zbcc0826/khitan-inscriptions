@@ -159,6 +159,8 @@ from atlas_sections import books
 books(manual,special,lines)
 from atlas_frames import formulas
 formulas(manual,special,lines)
+from atlas_paragraphs import checks
+checks(manual,special,lines)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:
@@ -233,7 +235,10 @@ def table(name,header,data):
     with (out/name).open('w',encoding='utf-8-sig',newline='')as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow(header.split());w.writerows(data)
-table('lines.csv','篇 行 层次 功能或线索 节译或同形串 依据 史料 限制 位置数 有提示位置 组读',summary)
+from atlas_paragraphs import paragraphs
+segments=paragraphs(summary)
+table('paragraphs.csv','篇 起行 末行 实收行数 段意候选 定位依据及限制 人工研判行',segments)
+table('lines.csv','篇 行 层次 功能或线索 节译或同形串 依据 史料 限制 位置数 有提示位置 组读 段范围 段意候选 段依据及限制',summary)
 table('positions.csv','篇 行 位 组范围 组义 状态 依据 从此最长外篇重合长度 外组数 例前三 版本行',detail)
 table('index.csv','篇 名称 行数 位置数 有提示位置 人工研判行',stats)
 tpl=(root/'tools/atlas.tpl').read_text()
