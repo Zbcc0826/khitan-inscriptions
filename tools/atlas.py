@@ -196,6 +196,8 @@ from atlas_modal import annotate as modal_notes
 modal_notes(manual,special)
 from atlas_coord import annotate as coord_notes
 coord_notes(manual,special)
+from atlas_link import annotate as link_notes
+link_notes(manual,special)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:

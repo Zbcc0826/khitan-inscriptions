@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal','coord']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names','stems','bridge','modal','coord','link']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':390,'词组索引':264,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':393,'词组索引':262,'待释':48})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -284,3 +284,17 @@ class NameChecks(unittest.TestCase):
         self.assertEqual(len(years),32)
         self.assertEqual([r[6] for r in years if r[5]=='1'],['6','8','4'])
         self.assertEqual(sum(bool(r[6]) for r in years),9)
+
+    def test_link(self):
+        rows=load('link.csv')
+        self.assertEqual(Counter(r[2] for r in rows),{'051-098':45,'051-189-098':22,'098-051-122':25,'098-189-122':1})
+        for tail,n,h in [('051-098',3,2),('051-189-098',2,1),('098-051-122',4,2)]:
+            group=[r for r in rows if r[3]=='244-189' and r[2]==tail]
+            self.assertEqual((len(group),sum(int(r[6 if tail.startswith('098') else 7]) for r in group)),(n,h))
+        for mid,n,h in [('067',3,2),('098',11,4)]:
+            right=[r[5] for r in rows if r[1]==f'020-{mid}-051-098']
+            self.assertEqual((len(right),sum(x.startswith('295-') for x in right),sum(x.startswith('052-334-') for x in right)),(n,h,1))
+        q=load('frames25.csv')
+        self.assertEqual(len(q),26)
+        self.assertEqual([(r[1],r[3],r[4],r[5]) for r in q if r[1] or r[5]=='1'],
+                         [('AB','5','1','1'),('','','0','1'),('近AB','6','1','1'),('BA','9','0','0'),('AB','19','1','1')])
