@@ -17,7 +17,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':308,'词组索引':344,'待释':51})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':316,'词组索引':336,'待释':51})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -59,3 +59,16 @@ class Atlas(unittest.TestCase):
             self.assertEqual('-'.join(parts),b)
             self.assertEqual((int(n),int(m)),(len(x.split()),len(y.split())))
         self.assertEqual([r[4] for r in load('positions.csv') if r[:2]==['KL','4'] and r[2] in ('32','33')],['女儿?','子女'])
+
+    def test_daughters(self):
+        data=load('daughters.csv')
+        triples=[x for x in data if x[0]=='子女三']
+        self.assertEqual(len(triples),8)
+        self.assertEqual([r[1] for r in triples if r[4].split()[1] not in
+                          {'373','133-186','133-174-169','133-253-118'}],['Hu.29.10'])
+        self.assertEqual([r[5:7] for r in data if r[1]=='Hu.28.45'],
+                         [['Hu.29.7 Hu.29.22','Hu.29.13']])
+        p={(d,l,u):g for d,l,u,_,g,*_ in load('positions.csv')}
+        self.assertEqual(p['Hu','28','28'],p['Hu','30','9'])
+        self.assertEqual(p['Hu','28','30'],'岁')
+        self.assertEqual(p['Hu','29','12'],'…')
