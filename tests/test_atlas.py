@@ -13,9 +13,9 @@ class Atlas(unittest.TestCase):
     def test_batch_order(self):
         doc=(folder/'README.md').read_text(encoding='utf8')
         parts=re.split(r'^## 第([一二三四五六七八九十]+)批',doc,flags=re.M)
-        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九'])
+        self.assertEqual(parts[1::2],list('一二三四五六七八九十')+['十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'])
         self.assertNotRegex(doc,r'(?m)^\[第[一二三四五六七八九十]+批')
-        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage']):
+        for body,stem in zip(parts[18::2],['issue','external','slots','negation','grant','case','goryeo','return','flat','near','lineage','names']):
             self.assertIn(']('+stem+'.md)',body)
             for link in re.findall(r'\]\(([^)]+)\)',body):
                 if not link.startswith(('http','#')):
@@ -134,7 +134,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':368,'词组索引':286,'待释':49})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':372,'词组索引':282,'待释':49})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -209,3 +209,22 @@ class Atlas(unittest.TestCase):
         self.assertEqual(Counter(r[7] for r in rows if r[8]=='P 146 162-341'),
                          {'sm22':2,'sm27':2})
         self.assertEqual(sum(r[8]=='P 019' for r in rows),6)
+
+class NameChecks(unittest.TestCase):
+    def test_names(self):
+        rows=load('names.csv')
+        self.assertEqual(len(rows),1337)
+        self.assertEqual(sum(r[6]=='待核' for r in rows),1279)
+        self.assertEqual(Counter(r[6] for r in rows if r[3]=='076-261-311-222'),
+            {'题署序候选':7,'娘子前名候选':3,'朔候选':1,'待核':2})
+        tails=load('tails20.csv')
+        self.assertEqual(Counter(r[4] for r in tails),{'1':6,'0':17})
+        self.assertEqual(sorted(r[0] for r in tails if '028-058-261-349' in r[6]),['DiX','JU'])
+        self.assertEqual([r[6] for r in load('days20.csv')],['10','30','3','6','13','4',''])
+
+    def test_masked(self):
+        rows=[r for r in load('dual_controls.csv') if r[0] not in ('Xu','Nan')
+              and r[3]=='241-033-222' and r[6]=='311-168']
+        self.assertFalse(any(r[5]=='162-236-341' for r in rows))
+        self.assertEqual(sorted((r[0],r[4]) for r in rows if r[5] in ('133-186','162-236-361')),
+                         [('JU','134-140'),('Ling','134-140')])
