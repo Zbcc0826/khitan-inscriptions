@@ -165,6 +165,8 @@ from atlas_parallel import annotate
 annotate(manual,special,lines)
 from atlas_daughters import annotate as daughters
 daughters(manual,special,lines)
+from atlas_issue import annotate as issue
+issue(manual,special,lines)
 
 def spans(d,l,rs):
     if d=='JU' and l in forms:

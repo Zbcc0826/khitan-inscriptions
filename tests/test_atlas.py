@@ -17,7 +17,7 @@ class Atlas(unittest.TestCase):
         self.assertEqual(len(cells),711)
         self.assertEqual(sum(map(len,cells.values())),22664)
         rows=load('lines.csv')
-        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':316,'词组索引':336,'待释':51})
+        self.assertEqual(Counter(x[2]for x in rows),{'史传对读':8,'片段研判':326,'词组索引':326,'待释':51})
         for r in rows:
             self.assertEqual(cells.pop(tuple(r[:2])),list(range(1,int(r[8])+1)))
         self.assertFalse(cells)
@@ -71,4 +71,16 @@ class Atlas(unittest.TestCase):
         p={(d,l,u):g for d,l,u,_,g,*_ in load('positions.csv')}
         self.assertEqual(p['Hu','28','28'],p['Hu','30','9'])
         self.assertEqual(p['Hu','28','30'],'岁')
-        self.assertEqual(p['Hu','29','12'],'…')
+        self.assertEqual(p['Hu','29','12'],'有／在?')
+
+    def test_issue(self):
+        rows=load('issue.csv')
+        p=[r for r in rows if r[0]=='P']
+        self.assertEqual(Counter(r[6] for r in p),
+                         {'C':5,'R':2,'其他':12,'否定后其他':1,'无':4,'有':5})
+        self.assertEqual({r[7] for r in p if r[6]=='R'},
+                         {'KL.7.7','Xiang.9.32'})
+        self.assertEqual({r[1] for r in rows if r[0]=='R' and r[6]=='否定'},
+                         {'KL.7.7','Xiang.9.32','JU.7.23'})
+        self.assertEqual(len(rows),84)
+        self.assertEqual([r[7] for r in p if r[1]=='Xiang.14.34'],['Xiang.15.1'])
