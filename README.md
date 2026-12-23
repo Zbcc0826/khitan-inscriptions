@@ -6,7 +6,9 @@
 
 [下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [怎样加载本地字形包](docs/atlas/#从-github-下载的代码怎样加载本地字形图) · [逐行 CSV](docs/atlas/lines.csv)
 
-从耶律玦的封赐数字读起。全库 711 行已编成 [133 个候选段落](docs/atlas/paragraphs.csv)。369 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
+从耶律玦的封赐数字读起。全库 711 行已编成 [133 个候选段落](docs/atlas/paragraphs.csv)。372 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
+
+[第十八批 · 三次“第二子”](docs/atlas/near.md) · [单字替换检索](docs/atlas/near.csv)
 
 [第十七批 · “同知”与共同掌事](docs/atlas/flat.md) · [全库跨篇对应](docs/atlas/flat.csv)
 
