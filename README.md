@@ -2,6 +2,12 @@
 
 [研究札记](docs/research.md) · [给 agent 的指南](AGENTS.md) · [加入新材料](docs/add.md) · [数据字典](docs/schema.md) · [English](docs/quickstart.md)
 
+## [逐行对读 · 26 个录文单元](docs/atlas/)
+
+[下载离线阅读器](https://github.com/Zbcc0826/khitan-inscriptions/raw/refs/heads/main/docs/atlas/reader.html) · [怎样加载本地字形包](docs/atlas/#从-github-下载的代码怎样加载本地字形图) · [逐行 CSV](docs/atlas/lines.csv)
+
+从耶律玦的封赐数字读起。44 行有人工研判，其余为同形索引或待释。点“显示全部”可查 711 行的定位和跨篇平行例。
+
 ## 《耶律凖墓志》里，“诸事”写到哪里？
 
 2017 年的释文中，第 19 行“诸事”上的虚线只划到第二个大字。量过拓片才发现，第二、三字之间和第一、二字之间一样紧。第三字之后，空隙几乎加倍。第 30 行又有同样三个字，后面还跟着第四字。
